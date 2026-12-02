@@ -382,3 +382,5 @@ body.menu-open{overflow:hidden}
 .foot .big{line-height:0}
 .foot .big img{display:block;width:min(100%,1100px);height:auto}
 @media (max-width:640px){.topbar .mark img{height:19px}}
+.topbar .mark img{height:24px}
+@media (max-width:640px){.topbar .mark img{height:22px}}
