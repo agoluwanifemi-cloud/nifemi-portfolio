@@ -226,8 +226,8 @@ const COPY = {
   updates: {
     kicker: "In You · Waitlist",
     title: "You're on the list.",
-    intro: "Thank you for wanting to hear In You. It has been almost seven years in the making, and I can't wait to share it with you. You'll be among the first to know when it's out.",
-    steps: ["You get one email the day In You is released", "Listen, share it, and sing along"],
+    intro: "Thank you for wanting to hear In You. It has been almost seven years in the making, and I can't wait to share it with you. It's out on 27 December, and you'll be among the first to know.",
+    steps: ["You get one email on 27 December, the day In You is released", "Listen, share it, and sing along"],
     alert: "New waitlist sign-up"
   },
   "updates-veil": {
