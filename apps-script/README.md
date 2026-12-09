@@ -90,3 +90,18 @@ Setup: Apps Script → Project Settings → Script properties → add `BOOK_TEXT
 Changing the book text: edit `main.tex` in Overleaf, then run
 `BOOK_TEXT_KEY=<the same key> python3 tools/build-ebook.py path/to/main.tex`
 and bump `?v=` on `BOOK_URL` in `assets/ereader.js`. Keep the key the same, or every reader needs the new one.
+
+## Automatic proposals (Work With Me → Design)
+
+When `PROPOSALS_LIVE` is `true` in `assets/site.js`, every design enquiry gets a tailored proposal PDF by email within a few minutes.
+
+- **Packages, prices and wording:** `proposal.html` (the `SERVICES` block). A price of `null` shows "Price on request".
+- **Currency:** Nigeria ₦, United Kingdom £, Europe €, everywhere else $ (from "Where you're based").
+- **Preview any combination:** `mannorr.com/proposal?demo=brand,visual&country=Nigeria&company=Kiln+Coffee+Co.&name=Ada+Obi`
+  (services: `strategy`, `brand`, `visual`, `growth`).
+- **PDF:** `api/pdf.mjs` on Vercel prints `/proposal` with headless Chrome. It only works for a real enquiry's private token.
+- **Sheet:** the Design tab gets Country, Services, Proposal (Queued / Sent / Retry / Failed) and Token columns. Status moves to "Proposal sent"; set it to "Approved" when the client replies.
+
+Setup after updating Code.gs: run `setup` once (adds the new columns), run `testProposal` once (authorises triggers and emails you a test proposal), then **Deploy → Manage deployments → Edit → New version → Deploy** so the website can read proposals.
+
+To send one again after changing prices: run `resendProposal("DE-0012")`.

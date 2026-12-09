@@ -1,6 +1,8 @@
 /* mannorr.com: shared script for every page */
 (function () {
   /* Google Apps Script web app (MANNORR Database). See apps-script/README.md. */
+  /* Work With Me: when true, design enquiries get an automatic proposal PDF by email (see /proposal and apps-script/Code.gs). */
+  var PROPOSALS_LIVE = false;
   var DB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwkaHoaKJr2C98juyAmhcGF6GqiTQVnZ9B70Ezws0HBSpldg9Uod5BbwGTvxAGfidCeNQ/exec';
   var FALLBACK = 'https://formspree.io/f/mldqqvra';
   var EMAIL = 'hellomannorr@gmail.com';
@@ -83,9 +85,10 @@
 
   /* ---------- Work With Me: lanes and forms ---------- */
   var LANES = {
-    design: { lede: 'Brand identity and direction <span class="red">for teams that care.</span>',
-      offer: [['Brand identity systems', 'Identity'], ['Creative direction', 'Direction'], ['Campaign development', 'Campaign'], ['Design systems', 'Systems']],
-      steps: ['Send an enquiry', 'Discovery call', 'Proposal and timeline', 'Design and review', 'Handover and guidelines'] },
+    design: { lede: 'Strategy, identity and growth <span class="red">for brands that care.</span>',
+      offer: [['Brand strategy', 'Strategy'], ['Brand identity systems', 'Identity'], ['Graphic and visual design', 'Design'], ['Business development', 'Growth']],
+      steps: PROPOSALS_LIVE ? ['Tell me what you need', 'Your tailored proposal arrives by email', 'Reply to approve, then we go into specifics', 'Design and review', 'Handover and guidelines']
+                            : ['Send an enquiry', 'Discovery call', 'Proposal and timeline', 'Design and review', 'Handover and guidelines'] },
     ministry: { lede: 'Worship and teaching <span class="red">for your congregation.</span>',
       offer: [['Worship ministration', 'Song'], ['Teaching and apologetics talks', 'Word'], ['Design in ministry training', 'Workshop']],
       steps: ['Send a request', 'Confirm the date and brief', 'Logistics and travel', 'Ministration'] },
@@ -113,22 +116,30 @@
     window.addEventListener('hashchange', fromHash);
   }
 
-  /* Design budget: naira ranges for clients in Nigeria, euro ranges (matching /packages) for everyone else. */
+  /* Design budget: ranges in the currency the client's proposal will use (₦ Nigeria, £ UK, € Europe, $ everywhere else). */
   var BUDGETS = {
-    ng: ['Under ₦300k', '₦300k – ₦1m', '₦1m+', 'Not sure yet'],
-    intl: ['Under €1,200', '€1,200 – €3,500', '€3,500+', 'Not sure yet']
+    NGN: ['Under ₦500k', '₦500k – ₦1.5m', '₦1.5m+'],
+    GBP: ['Under £1,000', '£1,000 – £3,000', '£3,000+'],
+    EUR: ['Under €1,200', '€1,200 – €3,500', '€3,500+'],
+    USD: ['Under $1,200', '$1,200 – $4,000', '$4,000+']
   };
-  var region = $('d-region'), budget = $('d-budget');
-  if (region && budget) {
-    var inNigeria = false; try { inNigeria = /Lagos/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
-    var setRegion = function (r) {
-      region.value = r;
-      budget.innerHTML = BUDGETS[r].map(function (b) { return '<option>' + b + '</option>'; }).join('');
-      var pk = $('lane-pkg-note'); if (pk) pk.textContent = r === 'ng' ? 'Projects in Nigeria are quoted in naira after a short call.' : 'Guide prices in EUR, USD and GBP.';
+  var CURRENCY = { 'Nigeria': 'NGN', 'United Kingdom': 'GBP', 'Europe': 'EUR' };
+  var country = $('d-country'), budget = $('d-budget');
+  if (country && budget) {
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var guess = /Lagos/.test(tz) ? 'Nigeria' : /London|Belfast/.test(tz) ? 'United Kingdom' : /^Europe\//.test(tz) ? 'Europe'
+      : /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage)/.test(tz) ? 'United States' : /Toronto|Vancouver|Edmonton|Winnipeg|Halifax/.test(tz) ? 'Canada'
+      : /^Africa\//.test(tz) ? 'Africa, outside Nigeria' : '';
+    var setCountry = function (cn) {
+      if (cn) country.value = cn;
+      var cur = CURRENCY[country.value] || 'USD';
+      budget.innerHTML = ['Not sure yet'].concat(BUDGETS[cur]).map(function (b) { return '<option>' + b + '</option>'; }).join('');
+      var pk = $('lane-pkg-note'); if (pk) pk.textContent = cur === 'NGN' ? 'Your proposal is priced in naira.' : 'Your proposal is priced in ' + { GBP: 'pounds', EUR: 'euro', USD: 'US dollars' }[cur] + '.';
     };
-    region.addEventListener('change', function () { setRegion(region.value); });
-    setRegion(inNigeria ? 'ng' : 'intl');
+    country.addEventListener('change', function () { setCountry(); });
+    setCountry(guess);
   }
+  if (PROPOSALS_LIVE && $('d-submit')) { $('d-submit').textContent = 'Get my proposal →'; $('d-promise').hidden = false; }
 
   var NAMES = { name: 'name', email: 'email', phone: 'phone number' };
   document.querySelectorAll('.lane-form').forEach(function (f) {
@@ -140,8 +151,15 @@
       var trapped = !!(f.querySelector('[name=mn_trap_x]') || {}).value;
       var miss = Array.prototype.filter.call(f.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
       if (miss.length) { note.className = 'formnote is-error'; note.textContent = 'Please add your ' + miss.map(function (el) { return NAMES[el.name] || el.name; }).join(', ') + '.'; miss[0].focus(); return; }
+      var boxes = f.querySelectorAll('input[type=checkbox][name=services]'), picked = Array.prototype.filter.call(boxes, function (el) { return el.checked; });
+      if (boxes.length && !picked.length) { note.className = 'formnote is-error'; note.textContent = 'Please choose at least one thing you need.'; boxes[0].focus(); return; }
       var fd = new FormData();
-      Array.prototype.forEach.call(f.querySelectorAll('.field [name]'), function (el) { fd.append(el.name, el.value.trim()); });
+      Array.prototype.forEach.call(f.querySelectorAll('.field [name]'), function (el) { if (el.type !== 'checkbox') fd.append(el.name, el.value.trim()); });
+      if (picked.length) {
+        fd.append('services', picked.map(function (el) { return el.value; }).join(','));
+        fd.append('project', picked.map(function (el) { return el.nextElementSibling.textContent; }).join(', '));
+        if (PROPOSALS_LIVE) fd.append('proposal', '1');
+      }
       btn.disabled = true; btn.classList.add('is-busy'); btn.textContent = 'Sending…';
       note.className = 'formnote is-info'; note.textContent = 'Sending your details. This can take a few seconds.';
       var who = { name: f.querySelector('[name=name]').value.trim(), email: f.querySelector('[name=email]').value.trim() };
@@ -149,6 +167,8 @@
         if (r && r.ok) {
           store('mn_sent', { form: key, name: who.name, email: who.email, ref: r.ref || '' });
           track('Enquiry sent', { lane: key });
+          if (r.proposal) key = 'design-proposal';
+          store('mn_sent', { form: key, name: who.name, email: who.email, ref: r.ref || '' });
           location.href = '/thank-you?f=' + key + (r.ref ? '&ref=' + encodeURIComponent(r.ref) : '');
         } else { note.className = 'formnote is-error'; note.textContent = (r && r.error) || "That didn't send. Please try again, or email " + EMAIL + '.'; }
       }).catch(function () { note.className = 'formnote is-error'; note.textContent = "That didn't send. Please try again, or email " + EMAIL + '.'; })
@@ -179,6 +199,7 @@
 
   /* ---------- thank-you page ---------- */
   var THANKS = {
+    'design-proposal': { kicker: 'Your proposal', title: 'Your proposal is on its way.', intro: 'Thank you for telling me about your project. A proposal made for what you chose, with packages, prices and timelines, is being prepared and will reach your inbox within a few minutes.', steps: ['Open the PDF attached to the email', 'Choose a package and reply to the email to approve it', 'We go into the specifics, then I send the deposit invoice'] },
     design: { kicker: 'Design enquiry', title: 'Your project enquiry is in.', intro: 'Thank you for thinking of me for your project. I read every brief myself and will come back to you with questions or a time to talk.', steps: ['I review your brief', 'A short discovery call', 'A proposal, timeline and next steps'] },
     ministry: { kicker: 'Ministry booking', title: 'Your booking request is in.', intro: "Thank you for inviting me. I'll pray over it, check the date, and get back to you to confirm the details.", steps: ['I check the date and pray over it', 'We confirm the brief and logistics', 'The ministration'] },
     'book-digital': { kicker: 'Our Space · Digital', title: 'Your book is ready to read.', intro: 'Thank you for getting Our Space. Your personal reading link is in your email, and you can start reading right now.', steps: ['Tap Start reading, or use the link in your email', 'Read on any phone, tablet or computer', 'Keep the email so you can come back any time'] },
@@ -198,7 +219,7 @@
       $('ty-intro').textContent = t.intro;
       var rf = $('ty-ref'); rf.hidden = !ref; rf.textContent = ref ? 'Reference ' + ref : '';
       $('ty-steps').innerHTML = t.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('');
-      $('ty-mail').textContent = 'A confirmation is on its way to ' + (sent.email || 'your inbox') + ". If you can't see it in a few minutes, check your spam or promotions folder.";
+      $('ty-mail').textContent = (key === 'design-proposal' ? 'The proposal is on its way to ' : 'A confirmation is on its way to ') + (sent.email || 'your inbox') + ". If you can't see it in a few minutes, check your spam or promotions folder.";
       if (key === 'book-digital' && sent.code && $('ty-read')) { $('ty-read').href = '/read?code=' + encodeURIComponent(sent.code); $('ty-read').hidden = false; }
     }
   }

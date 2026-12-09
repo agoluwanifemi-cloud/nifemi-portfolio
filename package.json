@@ -1,0 +1,10 @@
+{
+  "name": "mannorr-site",
+  "private": true,
+  "description": "mannorr.com. Static site plus one function (api/pdf.js) that prints client proposals to PDF.",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "@sparticuz/chromium": "158.0.1",
+    "puppeteer-core": "26.0.0"
+  }
+}

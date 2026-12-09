@@ -4,7 +4,7 @@
  *
  * What it does
  *  - Receives every form on mannorr.com (POST) and adds one row to the right tab:
- *      Design    design project enquiries
+ *      Design    design project enquiries (each one can get an automatic proposal PDF, see PROPOSALS below)
  *      Ministry  bookings to minister in song or teach
  *      Students  people applying to learn design with you
  *      Updates   people asking to hear when In You is out
@@ -31,11 +31,12 @@ const CONFIG = {
 const FORMS = {
   design: {
     sheet: "Design", prefix: "DE-", label: "Design enquiry", notify: true,
-    statuses: ["New", "Replied", "Call booked", "Proposal sent", "Won", "Lost"],
+    statuses: ["New", "Proposal sent", "Approved", "Replied", "Call booked", "Won", "Lost"],
     required: ["name", "email"],
     columns: [["Reference","ref"],["Received","received"],["Status","status"],["Name","name"],["Email","email"],
               ["Phone","phone"],["WhatsApp","wa"],["Company","company"],["Project","project"],["Budget","budget"],
-              ["Timeline","timeline"],["Message","message"],["Page","page"],["Notes","notes"],["Source","source"]]
+              ["Timeline","timeline"],["Message","message"],["Page","page"],["Notes","notes"],["Source","source"],
+              ["Country","country"],["Services","services"],["Proposal","proposal"],["Token","token"]]
   },
   ministry: {
     sheet: "Ministry", prefix: "MB-", label: "Ministry booking", notify: true,
@@ -64,7 +65,7 @@ const FORMS = {
 
 const STATUS_COLOURS = {
   "New": "#FAD4CF", "Replied": "#D9E7F5", "Contacted": "#D9E7F5", "Call booked": "#E9DDF4",
-  "Proposal sent": "#FCEBC4", "Confirmed": "#FCEBC4", "Accepted": "#E9DDF4", "Paid": "#FCEBC4",
+  "Proposal sent": "#FCEBC4", "Approved": "#D3EBD9", "Confirmed": "#FCEBC4", "Accepted": "#E9DDF4", "Paid": "#FCEBC4",
   "In progress": "#FCEBC4", "Won": "#D3EBD9", "Done": "#D3EBD9", "Completed": "#D3EBD9",
   "Subscribed": "#D3EBD9", "Lost": "#E4E4E4", "Declined": "#E4E4E4", "Unsubscribed": "#E4E4E4"
 };
@@ -82,7 +83,7 @@ function setup() {
     sh.setFrozenRows(1);
     sh.setRowHeight(1, 34);
     headers.forEach((h, c) => {
-      const w = { Reference: 90, Received: 140, Status: 120, Message: 320, Goals: 320, Notes: 240, Email: 210 }[h] || 150;
+      const w = { Reference: 90, Received: 140, Status: 120, Message: 320, Goals: 320, Notes: 240, Email: 210, Token: 80, Proposal: 170 }[h] || 150;
       sh.setColumnWidth(c + 1, w);
     });
     const rc = headers.indexOf("Received") + 1;
@@ -108,6 +109,7 @@ function setup() {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === "read") return json(readBook(p.code, p.mode));
+  if (p.action === "proposal") return json(proposalData(p.t));
   return json({ ok: true, service: "MANNORR database" });
 }
 
@@ -149,13 +151,21 @@ function doPost(e) {
     d.phone = "'+" + phone;   // keep the + as text
   }
 
+  // Design enquiries sent while proposals are live on the site get a proposal PDF by email.
+  const wantsProposal = formKey === "design" && p.proposal === "1";
+  if (formKey === "design") {
+    d.token = ""; d.proposal = "";   // only ever set here, never from the form
+    d.services = String(p.services || "").split(",").map(s => s.trim()).filter(s => PROPOSALS.services.indexOf(s) > -1).join(",");
+    if (wantsProposal && !d.services) return json({ ok: false, error: "Please choose at least one thing you need." });
+  }
+
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     const cache = CacheService.getScriptCache();
     const dupKey = "dup_" + formKey + "_" + Utilities.base64EncodeWebSafe((d.email || phone) + (d.interest ? "|" + d.interest : ""));
     const seen = cache.get(dupKey);
-    if (seen) return json({ ok: true, ref: seen, duplicate: true });
+    if (seen) return json({ ok: true, ref: seen, duplicate: true, proposal: wantsProposal });
 
     const bucket = "rate_" + Math.floor(Date.now() / 600000);
     const count = Number(cache.get(bucket) || 0) + 1;
@@ -169,6 +179,7 @@ function doPost(e) {
     d.received = new Date();
     d.status = form.statuses[0];
     d.notes = "";
+    if (wantsProposal) { d.token = Utilities.getUuid().replace(/-/g, ""); d.proposal = "Queued"; }
     const waText = `Hello ${firstName(d.name)}, this is Nifemi (MANNORR). Thank you for your ${form.label.toLowerCase()} (${d.ref}).`;
     const waUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(waText)}` : "";
     d.wa = waUrl ? `=HYPERLINK("${waUrl}","WhatsApp")` : "";
@@ -177,6 +188,11 @@ function doPost(e) {
     cache.put(dupKey, d.ref, CONFIG.DUPLICATE_WINDOW_SECONDS);
 
     if (form.notify) { try { notifyOwner(form, d, waUrl); } catch (err) { console.error("notify", err); } }
+
+    if (wantsProposal) {
+      try { queueProposals(); cache.put(dupKey, d.ref, CONFIG.DUPLICATE_WINDOW_SECONDS); return json({ ok: true, ref: d.ref, proposal: true }); }
+      catch (err) { console.error("queue", err); }   // if it can't be queued, they still get the usual confirmation below
+    }
 
     const emKey = "em_" + Utilities.base64EncodeWebSafe(d.email || "none");
     if (CONFIG.SEND_CONFIRMATION && form.notify && d.email && !cache.get(emKey)
@@ -431,6 +447,7 @@ function esc(s) {
 function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
+
 
 /* ---------- optional: send yourself a test from the editor ---------- */
 function testStudent() {
@@ -812,4 +829,172 @@ ${pairRows([["Book", "Our Space · " + (isPaper ? "Paperback" : "Digital edition
                   : `Thank you, ${firstName(o.name)}. Start reading Our Space here: ${link}\n\nReference: ${o.ref}`,
     replyTo: CONFIG.NOTIFY_EMAIL, name: CONFIG.OWNER_NAME
   });
+}
+
+
+/* =====================================================================
+   PROPOSALS: an automatic, tailored proposal PDF for every design enquiry
+   1. The Work With Me form sends the services the client chose.
+   2. The row is saved with Proposal = "Queued" and a private token.
+   3. sendProposals() runs a few seconds later: it asks mannorr.com/api/pdf
+      to print mannorr.com/proposal for that token, then emails the PDF to the
+      client (copy to you) and sets Status to "Proposal sent".
+   4. The client approves by replying to the email. Set Status to "Approved".
+   Packages, prices and wording live in proposal.html on the website.
+   ===================================================================== */
+
+const PROPOSALS = {
+  services: ["strategy", "brand", "visual", "growth"],
+  names: { strategy: "Brand strategy", brand: "Brand identity", visual: "Graphic & visual design", growth: "Business development" },
+  pdfUrl: "https://mannorr.com/api/pdf",
+  viewUrl: "https://mannorr.com/proposal",
+  maxTries: 3
+};
+
+function designSheet() { return sheetFor(FORMS.design); }
+function designCol(field) { return FORMS.design.columns.findIndex(c => c[1] === field) + 1; }
+function designRows() {
+  const sh = designSheet(), last = sh.getLastRow(), cols = FORMS.design.columns;
+  if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, cols.length).getValues().map((r, i) => {
+    const o = { _row: i + 2 }; cols.forEach((c, j) => { o[c[1]] = r[j]; }); return o;
+  });
+}
+function setDesign(row, obj) {
+  const sh = designSheet();
+  Object.keys(obj).forEach(k => { const c = designCol(k); if (c) sh.getRange(row, c).setValue(obj[k]); });
+}
+function unq(v) { return String(v == null ? "" : v).replace(/^'/, ""); }
+
+// Called by mannorr.com/proposal and /api/pdf with the private token. Returns only what the proposal shows.
+function proposalData(t) {
+  t = String(t || "");
+  if (!/^[a-f0-9]{32}$/.test(t)) return { ok: false, error: "Not found." };
+  const o = designRows().reverse().find(r => String(r.token) === t);
+  if (!o) return { ok: false, error: "Not found." };
+  return { ok: true, proposal: {
+    ref: unq(o.ref), name: unq(o.name), company: unq(o.company), services: unq(o.services).split(",").filter(Boolean),
+    country: unq(o.country), budget: unq(o.budget), timeline: unq(o.timeline), message: unq(o.message),
+    date: o.received instanceof Date ? o.received.toISOString() : new Date().toISOString()
+  }};
+}
+
+// Runs sendProposals in a few seconds, outside the form request, so the visitor never waits on the PDF.
+function queueProposals(delayMs) {
+  const pending = ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "sendProposals");
+  if (!pending) ScriptApp.newTrigger("sendProposals").timeBased().after(delayMs || 5000).create();
+}
+
+function sendProposals() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "sendProposals").forEach(t => ScriptApp.deleteTrigger(t));
+  const lock = LockService.getDocumentLock();
+  if (!lock.tryLock(5000)) { queueProposals(60000); return; }
+  let retry = false;
+  try {
+    designRows().filter(r => /^(Queued|Retry \d+)$/.test(String(r.proposal))).forEach(o => {
+      try {
+        const pdf = fetchProposalPdf(o.token, o.company || o.name);
+        proposalEmail(o, pdf);
+        proposalCopy(o, pdf);
+        setDesign(o._row, { proposal: "Sent " + Utilities.formatDate(new Date(), "Africa/Lagos", "d MMM yyyy, h:mm a"), status: "Proposal sent" });
+      } catch (err) {
+        console.error("proposal " + o.ref, err);
+        const tries = Number((/Retry (\d+)/.exec(String(o.proposal)) || [0, 0])[1]) + 1;
+        if (tries >= PROPOSALS.maxTries) { setDesign(o._row, { proposal: "Failed" }); proposalFailed(o, err); }
+        else { setDesign(o._row, { proposal: "Retry " + tries }); retry = true; }
+      }
+    });
+  } finally { lock.releaseLock(); }
+  if (retry) queueProposals(120000);
+}
+
+function fetchProposalPdf(token, who) {
+  const r = UrlFetchApp.fetch(PROPOSALS.pdfUrl + "?t=" + encodeURIComponent(token), { muteHttpExceptions: true, followRedirects: true });
+  const type = String(r.getHeaders()["Content-Type"] || r.getHeaders()["content-type"] || "");
+  if (r.getResponseCode() !== 200 || !/pdf/.test(type)) throw new Error("PDF " + r.getResponseCode() + ": " + r.getContentText().slice(0, 200));
+  const name = "MANNORR Proposal - " + unq(who || "Client").replace(/[^\w &.-]+/g, "").trim() + ".pdf";
+  return r.getBlob().setName(name).setContentType("application/pdf");
+}
+
+function serviceNames(o) { return unq(o.services).split(",").filter(Boolean).map(k => PROPOSALS.names[k] || k); }
+function listText(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : (a[0] || ""); }
+
+function proposalEmail(o, pdf) {
+  const first = firstName(unq(o.name)), ref = unq(o.ref), brand = unq(o.company) || "your brand";
+  const what = listText(serviceNames(o)).toLowerCase();
+  const view = PROPOSALS.viewUrl + "?t=" + o.token;
+  const approve = "mailto:" + CONFIG.NOTIFY_EMAIL + "?subject=" + encodeURIComponent("Approved: proposal " + ref) +
+    "&body=" + encodeURIComponent("Hi Nifemi,\n\nI'd like to go ahead with this package: \n\nA good time for a short call: \n\nThanks,\n" + unq(o.name));
+  const steps = ["Open the PDF attached to this email", "Choose a package and reply to approve it", "We go into the specifics on a short call, then I send the deposit invoice"]
+    .map((s, i) => `<tr><td valign="top" style="padding:12px 14px 12px 0;border-top:1px solid ${BRAND.line};font:12px ${BRAND.mono};color:${BRAND.red};width:28px">0${i + 1}</td>
+<td valign="top" style="padding:12px 0;border-top:1px solid ${BRAND.line};font:15px ${BRAND.font};color:${BRAND.ink}">${esc(s)}</td></tr>`).join("");
+  const inner = header("Your proposal", ref) + `
+<tr><td bgcolor="#ffffff" style="background:#ffffff;padding:40px 32px 8px">
+<div style="font:600 36px/1.05 ${BRAND.font};letter-spacing:-1.2px;color:${BRAND.ink}">Hello ${esc(first)}.</div>
+<div style="font:600 36px/1.05 ${BRAND.font};letter-spacing:-1.2px;color:${BRAND.red}">Your proposal is attached.</div>
+<p style="font:16px/1.65 ${BRAND.font};color:#3d3a36;margin:20px 0 0">Thank you for telling me about ${esc(brand)}. I've put together a proposal for ${esc(what)}, with three packages for each, the timeline and the terms. I've marked the package I'd recommend based on what you told me.</p>
+</td></tr>
+<tr><td bgcolor="#ffffff" style="background:#ffffff;padding:24px 32px 4px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+${button(approve, "Approve by email", false)}${button(view, "View it online", true)}
+</tr></table></td></tr>
+<tr><td bgcolor="#ffffff" style="background:#ffffff;padding:24px 32px 4px">
+<div style="font:12px ${BRAND.mono};color:${BRAND.red};padding-bottom:10px">// What happens next</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${steps}</table>
+</td></tr>
+<tr><td bgcolor="#ffffff" style="background:#ffffff;padding:28px 32px 36px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${BRAND.grey}" style="background:${BRAND.grey};border-radius:14px"><tr>
+<td style="padding:18px 20px;font:13px/1.6 ${BRAND.font};color:${BRAND.muted}">To approve, just reply to this email with the package you choose. Questions first? Reply with them, and we can talk before you decide. Your reference is <strong style="color:${BRAND.ink};font-family:${BRAND.mono}">${esc(ref)}</strong>.</td>
+</tr></table>
+<p style="font:15px/1.6 ${BRAND.font};color:${BRAND.ink};margin:28px 0 0">Nifemi Adeniran<br><span style="color:${BRAND.muted}">MANNORR · Brand strategy and design</span></p>
+</td></tr>`;
+  MailApp.sendEmail({
+    to: unq(o.email),
+    subject: `Your proposal from MANNORR · ${brand} · ${ref}`,
+    htmlBody: shell(`Your ${what} proposal is attached. Reply to approve.`, inner),
+    body: `Hello ${first}.\n\nYour proposal for ${brand} is attached: ${what}, with three packages for each, the timeline and the terms.\n\nTo approve, reply to this email with the package you choose. Questions first? Reply with them.\n\nView it online: ${view}\n\nReference: ${ref}\n\nNifemi Adeniran\nMANNORR · mannorr.com`,
+    attachments: [pdf],
+    replyTo: CONFIG.NOTIFY_EMAIL,
+    name: CONFIG.OWNER_NAME
+  });
+}
+
+// Your copy, so you see exactly what the client received.
+function proposalCopy(o, pdf) {
+  MailApp.sendEmail({
+    to: CONFIG.NOTIFY_EMAIL,
+    subject: `Proposal sent · ${unq(o.name)} · ${unq(o.company) || ""} · ${unq(o.ref)}`,
+    body: `The proposal went to ${unq(o.email)} (${listText(serviceNames(o))}; ${unq(o.country)}; budget ${unq(o.budget)}).\n\nWhen they reply to approve, set ${unq(o.ref)} to "Approved" in the Design tab.\n\nOnline: ${PROPOSALS.viewUrl}?t=${o.token}`,
+    attachments: [pdf],
+    replyTo: unq(o.email),
+    name: "mannorr.com"
+  });
+}
+
+function proposalFailed(o, err) {
+  MailApp.sendEmail({
+    to: CONFIG.NOTIFY_EMAIL,
+    subject: `Proposal not sent · ${unq(o.name)} · ${unq(o.ref)}`,
+    body: `The proposal for ${unq(o.name)} (${unq(o.email)}) could not be made after ${PROPOSALS.maxTries} tries.\n\nError: ${err}\n\nYou can open it here and save it as a PDF yourself: ${PROPOSALS.viewUrl}?t=${o.token}\nOr set the Proposal cell back to "Queued" and run sendProposals.`,
+    name: "mannorr.com"
+  });
+}
+
+// Send a proposal again (for example after changing prices): resendProposal("DE-0012")
+function resendProposal(ref) {
+  const o = designRows().find(r => unq(r.ref) === ref);
+  if (!o) throw new Error("No enquiry " + ref);
+  if (!o.token) setDesign(o._row, { token: Utilities.getUuid().replace(/-/g, "") });
+  setDesign(o._row, { proposal: "Queued" });
+  sendProposals();
+}
+
+// Test the whole flow from the editor: makes a test enquiry and emails the proposal to you.
+function testProposal() {
+  const res = doPost({ parameter: {
+    form: "design", proposal: "1", name: "Test Client", email: CONFIG.NOTIFY_EMAIL, company: "Kiln Coffee Co.",
+    services: "brand,visual", project: "Brand identity, Graphic & visual design", country: "Nigeria", budget: "Not sure yet",
+    timeline: "In 1 to 2 months", message: "This is a test from the script editor.", page: "editor"
+  }});
+  console.log(res.getContent());
+  sendProposals();
 }

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposal · MANNORR</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* ---------- fonts (self-hosted so the PDF renderer never waits on Google) ---------- */
+@font-face{font-family:'Inter Tight';font-weight:400;font-display:block;src:url(/fonts/inter-tight-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-weight:400;font-display:block;src:url(/fonts/inter-tight-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-weight:500;font-display:block;src:url(/fonts/inter-tight-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-weight:500;font-display:block;src:url(/fonts/inter-tight-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-weight:600;font-display:block;src:url(/fonts/inter-tight-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-weight:600;font-display:block;src:url(/fonts/inter-tight-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-weight:800;font-display:block;src:url(/fonts/inter-tight-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-weight:800;font-display:block;src:url(/fonts/inter-tight-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Mono';font-weight:400;font-display:block;src:url(/fonts/dm-mono-latin-400-normal.woff2) format('woff2')}
+
+:root{--ink:#111;--dark:#0e0e0e;--paper:#f0efeb;--red:#E4291C;--muted:#6b6660;--soft:#8d8882;--line:#d9d6d0;--bone:#f2f0ec;
+  --sans:'Inter Tight',Helvetica,Arial,sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#2a2a2a;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+@page{size:297mm 210mm;margin:0}
+
+/* screen: pages stacked and scaled to fit; print: one page per sheet */
+#doc{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0 48px}
+.sheet{width:297mm;height:210mm;position:relative;flex:none}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;background:var(--paper);transform-origin:top left}
+@media print{
+  body{background:none}
+  #doc{display:block;padding:0}
+  .sheet{width:297mm!important;height:210mm!important;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  .page{transform:none!important}
+  .bar{display:none!important}
+}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;padding:12px 16px;background:#111;color:var(--bone);font:12px var(--mono);letter-spacing:.06em}
+.bar button{font:600 13px var(--sans);background:var(--red);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.msg{color:var(--bone);font:15px/1.6 var(--sans);max-width:520px;padding:80px 24px;text-align:center}
+
+/* ---------- shared page parts ---------- */
+.k{font:10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.k i{font-style:normal;color:var(--red);margin-right:8px;letter-spacing:0}
+.dk .k{color:#9b968f}
+.cur{font-family:var(--sans);letter-spacing:0}
+.run{position:absolute;left:64px;right:64px;top:34px;display:flex;justify-content:space-between}
+.foot{position:absolute;left:64px;right:64px;bottom:30px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.dk{background:var(--dark);color:var(--bone)}
+.dk .foot{border-top-color:#2a2a2a}
+h2{font:600 34px/1.02 var(--sans);letter-spacing:-.035em}
+.lead{font:400 16px/1.42 var(--sans);letter-spacing:-.01em}
+.p{font:400 11.5px/1.55 var(--sans);color:#3d3a36}
+.dk .p{color:#bdb8b1}
+.sq{list-style:none}
+.sq li{position:relative;padding:7px 0 7px 18px;border-top:1px solid var(--line);font:400 11px/1.38 var(--sans)}
+.sq li:before{content:'';position:absolute;left:0;top:11px;width:8px;height:6px;background:var(--red)}
+.dk .sq li{border-top-color:#2c2c2c;color:#e6e2dc}
+.content{position:absolute;left:64px;right:64px;top:84px;bottom:74px}
+.red{color:var(--red)}
+
+/* ---------- cover / closing grid ---------- */
+.gridbox{position:absolute;left:42px;right:42px;top:42px;bottom:42px;border:1px solid #3a3a3a;
+  background-image:linear-gradient(to right,#2f2f2f 1px,transparent 1px),linear-gradient(to bottom,#2f2f2f 1px,transparent 1px);
+  background-size:calc(100%/8) calc(100%/6);--cw:calc((297mm - 84px)/8);--ch:calc((210mm - 84px)/6)}
+.cell{position:absolute;background:var(--red)}
+.cover .t{position:absolute;font:500 11px var(--sans);color:var(--bone)}
+.cover h1{position:absolute;left:14px;right:14px;font:800 76px/.86 var(--sans);letter-spacing:-.055em;text-transform:uppercase;color:var(--bone)}
+.cover h1 span{color:var(--red)}
+.cover .sub{position:absolute;font:400 13px/1.45 var(--sans);color:var(--bone)}
+.cover .sub span{color:#8d8882}
+
+/* ---------- overview ---------- */
+.ov{display:grid;grid-template-columns:1fr 268px 1fr;gap:40px;height:100%}
+.ov h2{margin:18px 0 18px}
+.ov .lead{margin-bottom:14px}
+.quote{margin-top:16px;border-left:3px solid var(--red);padding:2px 0 2px 14px;font:400 11.5px/1.5 var(--sans);color:var(--ink)}
+.quote .k{display:block;margin-bottom:6px}
+.portrait{width:268px;height:100%;object-fit:cover;object-position:center 18%;display:block;background:#ccc}
+.about h3{font:600 17px var(--sans);letter-spacing:-.02em;margin:16px 0 12px}
+.rows{margin-top:16px}
+.rows div{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font:400 10.5px/1.4 var(--sans)}
+.rows div:last-child{border-bottom:1px solid var(--line)}
+.rows span:first-child{color:var(--muted)}
+
+/* ---------- how I work ---------- */
+.steps{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+.steps div{padding:18px 18px 0 0;margin-left:0;border-right:1px solid var(--line);padding-left:16px}
+.steps div:first-child{padding-left:0}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font:600 34px/1 var(--sans);color:var(--red);letter-spacing:-.03em}
+.steps h4{font:600 15px var(--sans);margin:22px 0 10px;letter-spacing:-.01em}
+.steps p{font:400 10.5px/1.5 var(--sans);color:#3d3a36}
+
+/* ---------- packages ---------- */
+.pk-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.pk-top h2{margin-top:14px}
+.pk-top .p{max-width:380px;justify-self:end}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:absolute;left:0;right:0;top:112px;bottom:0}
+.pc{padding:18px 18px 0;position:relative;border:1px solid var(--line);background:rgba(255,255,255,.35)}
+.pc.rec{background:var(--dark);color:var(--bone);border-color:var(--dark)}
+.pc .badge{position:absolute;right:14px;top:14px;background:var(--red);color:#fff;font:9px/1 var(--mono);letter-spacing:.16em;padding:5px 7px;text-transform:uppercase}
+.price{font:800 30px/1 var(--sans);letter-spacing:-.045em;margin:12px 0 8px}
+.price small{font:500 11px var(--sans);letter-spacing:0;color:var(--muted);margin-left:4px}
+.pc.rec .price small{color:#9b968f}
+.price.ask{font-size:22px;letter-spacing:-.03em}
+.tag{font:400 11px/1.45 var(--sans);color:var(--muted);min-height:32px;margin-bottom:10px}
+.pc.rec .tag{color:#aaa49d}
+.pc.rec .sq li{border-top-color:#2c2c2c;color:#e6e2dc}
+.meta{position:absolute;left:18px;right:18px;bottom:14px;font:10px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;border-top:1px solid var(--line);padding-top:9px}
+.pc.rec .meta{border-top-color:#2c2c2c;color:#9b968f}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse}
+th{font:9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px 9px 0;border-bottom:1px solid var(--ink);font-weight:400}
+td{font:400 11px/1.35 var(--sans);padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;padding-right:0;padding-left:10px;white-space:nowrap}
+tr.svc td{font:600 12px var(--sans);padding-top:16px;border-bottom:1px solid var(--line)}
+tr.isrec td:nth-child(2){font-weight:600}
+tbody td:nth-child(2){white-space:nowrap}
+.pill{display:inline-block;background:var(--red);color:#fff;font:8px/1 var(--mono);letter-spacing:.14em;padding:3px 5px;margin-left:6px;vertical-align:2px;text-transform:uppercase}
+
+/* ---------- terms ---------- */
+.cols3{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:36px;margin-top:26px}
+.terms div{display:grid;grid-template-columns:80px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font:400 10.5px/1.45 var(--sans)}
+.terms div b{font-weight:600}
+
+/* ---------- closing ---------- */
+.close h1{position:absolute;font:800 64px/.9 var(--sans);letter-spacing:-.05em;text-transform:uppercase;color:var(--bone)}
+.close h1 span{color:var(--red);display:block}
+.next div{display:grid;grid-template-columns:28px 1fr;padding:9px 0;border-top:1px solid #2f2f2f;font:400 11px/1.45 var(--sans);color:#e6e2dc}
+.next div b{color:var(--red);font:400 10px var(--mono);padding-top:2px}
+</style>
+</head>
+<body>
+<div id="doc"><p class="msg">Loading proposal…</p></div>
+
+<script>
+/* =====================================================================
+   MANNORR proposal template
+   Edit packages and prices in SERVICES below. A price of null shows
+   "Price on request". {c} is replaced with the client's brand name.
+   ===================================================================== */
+var DB = 'https://script.google.com/macros/s/AKfycbwkaHoaKJr2C98juyAmhcGF6GqiTQVnZ9B70Ezws0HBSpldg9Uod5BbwGTvxAGfidCeNQ/exec';
+
+/* Where the client is based → which currency they see. */
+var CURRENCY = { 'Nigeria': 'NGN', 'United Kingdom': 'GBP', 'Europe': 'EUR' };   // everything else: USD
+var SYMBOL = { NGN: '₦', GBP: '£', EUR: '€', USD: '$' };
+
+var SERVICES = {
+  brand: {
+    name: 'Brand identity',
+    headline: 'A brand built from the ground up',
+    lead: 'I will build the {c} brand from the ground up, in one of three packages{range}.',
+    context: 'Each package covers strategy, the visual identity and the assets to launch it. The top package adds a website, or a revision of the current site if {c} already has one.',
+    pkgTitle: 'Three ways to build the brand',
+    pkgNote: 'Each package includes everything in the one before it. All three start with strategy, so the design has a reason behind it.',
+    needs: ['Existing logos, photos, videos and the current website and social links', 'A short list of brands {c} admires, and its main competitors'],
+    steps: [['Discovery', 'A call and a short questionnaire on the business, the audience, the services and the competition.'],
+            ['Strategy', 'Positioning, personality and voice, agreed in writing before design starts.'],
+            ['Identity design', 'Two logo directions, then colour, type and graphic elements built around the one you choose.'],
+            ['Application', 'The identity applied to the assets in your package: print, social and web.'],
+            ['Handover', 'Organised final files, guidelines, and a walkthrough with your team.']],
+    packages: [
+      { name: 'Essential', price: { NGN: 350000, GBP: null, EUR: null, USD: null }, revisions: '2 rounds', time: '3 weeks',
+        tag: 'A complete core identity for launching with confidence.',
+        items: ['Discovery call and brand questionnaire', 'Brand positioning one-pager: who {c} serves, what it stands for, how it speaks',
+                'Logo suite: primary, secondary, icon mark and wordmark, from two initial directions', 'Colour palette and typography',
+                "Brand guide (12 pages): logo use, colour, type, do's and don'ts", 'Stationery: business card, letterhead and email signature',
+                'Social starter kit: profile picture, banners and 3 post templates', 'Final files in AI, SVG, PNG and PDF'] },
+      { name: 'Studio', rec: true, price: { NGN: 550000, GBP: null, EUR: null, USD: null }, revisions: '3 rounds', time: '5 weeks',
+        tag: 'The full system, so {c} looks the same everywhere. Everything in Essential, plus:',
+        items: ['90-minute brand strategy session with your team', 'Brand architecture for sub-brands and services', 'Full brand guidelines (30+ pages)',
+                'Graphic system: patterns, frames and layout rules', 'Extended social kit: 12 templates for posts, stories and covers',
+                'Collateral: rate card, invoice, quote and presentation templates', 'Signage and merch designs: wall logo, T-shirt, cap and tote',
+                'Animated logo sting (5 seconds) for videos'] },
+      { name: 'Signature', price: { NGN: 800000, GBP: null, EUR: null, USD: null }, revisions: '4 rounds', time: '8 weeks',
+        tag: 'The brand, launched and online. Everything in Studio, plus:',
+        items: ['A new 5-page website, or a full revision of the current one', 'Enquiry or booking form, with every submission saved to a Google Sheet you own',
+                'Mobile-ready build, basic SEO and Google Business Profile setup', 'Company profile deck (10 to 12 slides) for partners and clients',
+                'Launch pack: a reveal video and 6 launch posts', 'Domain and hosting setup support', '30 days of support after launch'] }
+    ]
+  },
+  visual: {
+    name: 'Graphic & visual design',
+    headline: 'Design that keeps up with you',
+    lead: 'I will design the visuals {c} needs to show up well, in one of three packages{range}.',
+    context: 'Every package starts from your brand, so each flyer, post and banner looks like it came from the same place. The top package makes me your ongoing design partner.',
+    pkgTitle: 'Three ways to show up well',
+    pkgNote: 'Start with one campaign, build a system your team can reuse, or hand the design over to me every month.',
+    needs: ['Your logo, brand colours and fonts', 'Photos and copy for each design, or a note on what it should say'],
+    steps: [['Brief', 'A short call on the message, the audience, the dates and where each design will live.'],
+            ['Direction', 'One key visual and layout direction, agreed before the full set is made.'],
+            ['Design', 'Every piece in your package designed from that direction, sized for each channel.'],
+            ['Review', 'Feedback rounds on the full set, so changes are made once and everywhere.'],
+            ['Handover', 'Final files named and organised, with editable templates where your package includes them.']],
+    packages: [
+      { name: 'Campaign', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '2 rounds', time: '2 weeks',
+        tag: 'One campaign, designed end to end.',
+        items: ['Brief call to agree the message, audience and dates', 'Key visual for the campaign', '10 adapted designs: flyers, posts, stories and banners',
+                'Print-ready files for one printed piece', 'Headline and caption suggestions for each post', 'Final files in PNG, JPG and PDF'] },
+      { name: 'Visual system', rec: true, price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '3 rounds', time: '4 weeks',
+        tag: 'Templates your team can reuse, so every post stays on brand. Everything in Campaign, plus:',
+        items: ['Visual audit of your current posts and print', 'Content pillars, with a layout for each', '20 editable templates in Canva or Photoshop',
+                'Photo and graphic style guide', 'Event, announcement and quote formats', 'Handover session to train your team'] },
+      { name: 'Design partner', per: 'month', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: 'Within scope', time: 'Monthly',
+        tag: 'Ongoing design, every month. Everything in Visual system, plus:',
+        items: ['Up to 20 designs each month', '48-hour turnaround on urgent requests', 'Monthly planning call and content calendar',
+                'Print and event design included', 'Priority booking for campaigns and launches', 'Minimum 3 months, billed monthly'] }
+    ]
+  },
+  strategy: {
+    name: 'Brand strategy',
+    headline: 'Clarity before creativity',
+    lead: 'I will help {c} get clear on what it stands for and how to say it, in one of three packages{range}.',
+    context: 'Strategy is the part most brands skip. It decides who you serve, why they should choose you and what you say, so every design and post after it has a reason.',
+    pkgTitle: 'Three ways to get clear',
+    pkgNote: 'A focused session, a full brand foundation, or the foundation plus a plan to take it to market.',
+    needs: ['Time with the founder or leadership for the workshop', 'Any existing research, reviews or customer feedback'],
+    steps: [['Discovery', 'A questionnaire and a call on the business, the audience and where you want to go.'],
+            ['Research', 'The market, your audience and your competitors, so the strategy rests on evidence.'],
+            ['Workshop', 'A working session to test positioning and messages with you before anything is written up.'],
+            ['Strategy', 'Positioning, audience, messaging and voice, written up in one clear document.'],
+            ['Handover', 'A walkthrough with your team, so everyone can use the strategy from day one.']],
+    packages: [
+      { name: 'Strategy session', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '1 round', time: '1 week',
+        tag: 'One focused session to sharpen the direction.',
+        items: ['Pre-session questionnaire', '2-hour strategy workshop, online or in person', 'Positioning: who you serve and why they should choose you',
+                'Audience snapshot and your top 3 messages', 'Written summary with clear next steps'] },
+      { name: 'Brand strategy', rec: true, price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '2 rounds', time: '3 weeks',
+        tag: 'The full foundation for the brand. Everything in the session, plus:',
+        items: ['Research: market, audience and 5 competitors', 'Positioning statement and brand promise', 'Audience profiles (up to 3)',
+                'Messaging framework: tagline, key messages and elevator pitch', 'Brand story and personality', "Voice and tone guide with do's and don'ts",
+                'Strategy document (20+ pages)'] },
+      { name: 'Strategy and roadmap', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '3 rounds', time: '5 weeks',
+        tag: 'The foundation, plus the plan to take it to market. Everything in Brand strategy, plus:',
+        items: ['90-day marketing roadmap', 'Content pillars and a monthly content plan', 'Channel plan: where to show up and how often',
+                'Launch or relaunch plan', 'KPIs to track, with a simple tracker', '2 follow-up calls in the first 90 days'] }
+    ]
+  },
+  growth: {
+    name: 'Business development',
+    headline: 'A clear plan to grow',
+    lead: 'I will help {c} find and win more of the right clients, in one of three packages{range}.',
+    context: 'Growth comes from a clear offer, the right price and a simple way to sell it. Each package looks at all three and ends in actions, not a report that sits in a drawer.',
+    pkgTitle: 'Three ways to grow',
+    pkgNote: 'An honest audit, a complete growth plan, or the plan with me beside you while it runs.',
+    needs: ['Your current prices, offers and recent sales numbers', 'Time with whoever handles sales and enquiries'],
+    steps: [['Discovery', 'A call and a questionnaire on the business, your clients, your numbers and your goals.'],
+            ['Audit', 'Your offer, pricing, channels and sales process, compared with the market.'],
+            ['Plan', 'The changes that will move the numbers, in order of impact.'],
+            ['Tools', 'The scripts, templates and trackers your team needs to carry the plan out.'],
+            ['Review', 'A walkthrough of the plan, and check-ins on the results where your package includes them.']],
+    packages: [
+      { name: 'Growth audit', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '1 round', time: '2 weeks',
+        tag: 'A clear look at what is working and what is not.',
+        items: ['Discovery call and business questionnaire', 'Review of your offer, pricing, channels and sales process', 'Competitor and market snapshot',
+                'Written report with the top 10 actions', '1-hour call to walk through the findings'] },
+      { name: 'Growth plan', rec: true, price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '2 rounds', time: '4 weeks',
+        tag: 'A complete plan to win more of the right clients. Everything in the audit, plus:',
+        items: ['Ideal client profile', 'Offer design and package structure', 'Pricing recommendation', 'Sales process, scripts and follow-up templates',
+                'Proposal and pitch deck template', 'Partnership and outreach strategy', '90-day growth plan'] },
+      { name: 'Growth partner', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: 'Ongoing', time: '3 months',
+        tag: 'The plan, plus me beside you while it runs. Everything in Growth plan, plus:',
+        items: ['Monthly strategy session for 3 months', 'Outreach and partnership introductions where I can', 'KPI tracker and a monthly review',
+                'Pitch and proposal reviews before they go out', 'WhatsApp support between sessions'] }
+    ]
+  }
+};
+var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 50 188 140.1" style="display:block;width:100%;height:auto"><polygon points="30.00,53.97 87.24,53.97 159.31,126.03 159.31,186.03 121.72,186.03 121.72,144.66 68.62,91.55 68.62,186.03 30.00,186.03" fill="#f2f0ec"/><polygon points="130.34,53.97 159.66,53.97 210.00,104.31 210.00,186.03 172.41,186.03 172.41,121.55 130.34,79.48" fill="#f2f0ec"/></svg>';
+var ORDER = ['strategy', 'brand', 'visual', 'growth'];
+
+/* ===================================================================== */
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function short(company) { return String(company || '').replace(/[,.\s]+(limited|ltd\.?|llc|inc\.?|plc|co\.?)$/i, '').trim(); }
+function money(n, cur) { return '<span class="cur">' + SYMBOL[cur] + Number(n).toLocaleString('en-US') + '</span>'; }
+function moneyText(n, cur) { return SYMBOL[cur] + Number(n).toLocaleString('en-US'); }
+
+function render(d) {
+  var cur = d.currency || CURRENCY[d.country] || 'USD';
+  var keys = ORDER.filter(function (k) { return (d.services || []).indexOf(k) > -1; });
+  if (!keys.length) keys = ['brand'];
+  var svc = keys.map(function (k) { return SERVICES[k]; });
+  var brandName = short(d.company) || d.name || 'your brand';
+  var c = short(d.company) || 'your brand';
+  var sub = function (s) { return esc(s).replace(/\{c\}/g, esc(c)); };
+  var date = new Date(d.date || Date.now());
+  var dd = ('0' + date.getDate()).slice(-2) + '.' + ('0' + (date.getMonth() + 1)).slice(-2) + '.' + date.getFullYear();
+  var runL = 'MANNORR · ' + esc(brandName);
+  var total = 0, pages = [];
+  var priceOf = function (p) { return p.price && p.price[cur] != null ? p.price[cur] : null; };
+  var priceHtml = function (p, cls) {
+    var v = priceOf(p);
+    return v == null ? '<div class="price ask ' + (cls || '') + '">Price on request</div>'
+                     : '<div class="price ' + (cls || '') + '">' + money(v, cur) + (p.per ? '<small>/ ' + p.per + '</small>' : '') + '</div>';
+  };
+  var range = function (s) {
+    var v = s.packages.map(priceOf);
+    if (v.some(function (x) { return x == null; }) || s.packages.some(function (p) { return p.per; })) return '';
+    return ' from ' + moneyText(Math.min.apply(null, v), cur) + ' to ' + moneyText(Math.max.apply(null, v), cur);
+  };
+  /* recommendation: budget band → package, otherwise the one marked rec */
+  var band = /not sure/i.test(d.budget || '') || !d.budget ? -1 : /under/i.test(d.budget) ? 0 : /\+\s*$/.test(d.budget) ? 2 : 1;
+  var pick = svc.map(function (s) {
+    var i = band > -1 ? band : s.packages.findIndex(function (p) { return p.rec; });
+    return s.packages[Math.max(0, i)];
+  });
+  var label = svc.map(function (s) { return s.name; });
+  var kickerSvc = keys.length > 2 ? 'Brand and growth' : label.join(' + ');
+
+  function page(cls, inner, n) {
+    return '<section class="sheet"><div class="page ' + cls + '">' + inner + '</div></section>';
+  }
+  function chrome(n, dark) {
+    return '<div class="run"><span class="k">' + runL + '</span><span class="k">' + ('0' + n).slice(-2) + '</span></div>' +
+           '<div class="foot"><span class="k">mannorr.com</span><span class="k">@_mannorr</span></div>';
+  }
+  var n = 1;
+
+  /* 01 cover */
+  var words = String(brandName).toUpperCase().split(/\s+/);
+  var title = words.length > 1 ? esc(words.slice(0, -1).join(' ')) + ' <span>' + esc(words[words.length - 1]) + '</span>' : '<span>' + esc(words[0]) + '</span>';
+  pages.push(page('dk cover', '<div class="gridbox">' +
+    '<span class="t" style="left:14px;top:14px">MANNORR</span><span class="t" style="right:14px;top:14px">' + dd + '</span>' +
+    '<div class="cell" style="left:0;top:var(--ch);width:var(--cw);height:var(--ch);display:grid;place-items:center">' + '<span style="width:34px">' + MARK + '</span>' + '</div>' +
+    '<span class="k" style="position:absolute;left:14px;top:calc(var(--ch)*2 + 16px)"><i>//</i>Proposal · ' + esc(kickerSvc) + '</span>' +
+    '<h1 id="ct" style="top:calc(var(--ch)*3 - 2px)">' + title + '</h1>' +
+    '<div class="sub" style="left:14px;top:calc(var(--ch)*4 + 52px)">' + esc(keys.length > 1 ? 'Proposal: ' + label.join(', ') : label[0] + ' proposal') + '<br><span>Prepared for ' + esc(d.name || brandName) + (d.ref ? ' · ' + esc(d.ref) : '') + '</span></div>' +
+    '<div class="cell" style="left:calc(var(--cw)*6);top:calc(var(--ch)*4);width:calc(var(--cw)*2);height:var(--ch)"></div>' +
+    '<span class="t" style="left:14px;bottom:14px">Designed by MANNORR</span><span class="t" style="right:14px;bottom:14px">mannorr.com</span>' +
+    '</div>')); n++;
+
+  /* 02 overview + about */
+  var headline = keys.length === 1 ? svc[0].headline : 'One partner, from strategy to launch';
+  var lead = keys.length === 1 ? sub(svc[0].lead.replace('{range}', range(svc[0])))
+    : 'This proposal covers ' + esc(label.slice(0, -1).join(', ') + ' and ' + label[label.length - 1]).toLowerCase().replace(/^./, function (x) { return x.toUpperCase(); }) + ' for ' + esc(c) + '. Each has three packages, so you can choose the level that fits.';
+  var ctx = svc.slice(0, 2).map(function (s) { return '<p class="p" style="margin-top:10px">' + sub(s.context) + '</p>'; }).join('');
+  var msg = String(d.message || '').trim();
+  if (msg.length > 360) msg = msg.slice(0, 357).replace(/\s+\S*$/, '') + '…';
+  pages.push(page('', chrome(n) + '<div class="content"><div class="ov">' +
+    '<div><span class="k"><i>//</i>Overview</span><h2>' + esc(headline) + '</h2><p class="lead">' + lead + '</p>' + ctx +
+      (msg ? '<div class="quote"><span class="k">What you told me</span>' + esc(msg) + '</div>' : '') + '</div>' +
+    '<div><img class="portrait" src="/images/proposal-portrait.jpg" alt="Nifemi Adeniran"></div>' +
+    '<div class="about"><span class="k"><i>//</i>About MANNORR</span><h3>Nifemi Adeniran</h3>' +
+      '<p class="p">MANNORR is Nifemi Adeniran, a brand designer and strategist based in Lagos and Dublin. For more than 8 years I have built identities, campaigns and design systems for businesses, creators, churches and media brands.</p>' +
+      '<p class="p" style="margin-top:10px">I start with strategy, not style: what the brand stands for and who it serves, then one clear system the team can use everywhere.</p>' +
+      '<div class="rows"><div><span>Services</span><span>Brand strategy, brand identity, graphic and visual design, business development</span></div>' +
+      '<div><span>Education</span><span>MSc Interactive Digital Media, Griffith College Dublin</span></div>' +
+      '<div><span>Contact</span><span>hellomannorr@gmail.com</span></div></div></div>' +
+    '</div></div>')); n++;
+
+  /* 03 how I work */
+  var steps = svc[0].steps;
+  pages.push(page('', chrome(n) + '<div class="content"><span class="k"><i>//</i>How I work</span>' +
+    '<h2 style="margin-top:16px">Five steps, strategy first</h2><p class="lead" style="margin-top:14px;max-width:560px">Every package follows the same five steps, so we agree the direction before any ' + (keys[0] === 'growth' || keys[0] === 'strategy' ? 'plan is written' : 'design starts') + '.</p>' +
+    '<div class="steps">' + steps.map(function (s, i) { return '<div><b>0' + (i + 1) + '</b><h4>' + esc(s[0]) + '</h4><p>' + esc(s[1]) + '</p></div>'; }).join('') + '</div>' +
+    '</div>')); n++;
+
+  /* packages, one page per service */
+  svc.forEach(function (s, si) {
+    pages.push(page('', chrome(n) + '<div class="content">' +
+      '<div class="pk-top"><div><span class="k"><i>//</i>Packages · ' + esc(s.name) + '</span><h2>' + esc(s.pkgTitle) + '</h2></div><p class="p">' + sub(s.pkgNote) + '</p></div>' +
+      '<div class="pk">' + s.packages.map(function (p, i) {
+        var rec = p === pick[si];
+        return '<div class="pc' + (rec ? ' rec' : '') + '">' + (rec ? '<span class="badge">Recommended</span>' : '') +
+          '<span class="k"><i>//</i>0' + (i + 1) + ' · ' + esc(p.name) + '</span>' + priceHtml(p) +
+          '<p class="tag">' + sub(p.tag) + '</p><ul class="sq">' + p.items.map(function (x) { return '<li>' + sub(x) + '</li>'; }).join('') + '</ul>' +
+          '<div class="meta">' + esc(p.revisions) + ' of revisions · ' + esc(p.time) + '</div></div>';
+      }).join('') + '</div></div>')); n++;
+  });
+
+  /* at a glance */
+  var rows = svc.map(function (s, si) {
+    return '<tr class="svc"><td colspan="6">' + esc(s.name) + '</td></tr>' + s.packages.map(function (p) {
+      var v = priceOf(p), rec = p === pick[si];
+      return '<tr' + (rec ? ' class="isrec"' : '') + '><td style="width:20px"></td><td>' + esc(p.name) + (rec ? '<span class="pill">Recommended</span>' : '') + '</td><td>' + sub(p.tag.replace(/ Everything in .*$/, '')) + '</td>' +
+        '<td>' + esc(p.time) + '</td><td class="n">' + (v == null ? 'On request' : money(v, cur) + (p.per ? ' / ' + p.per : '')) + '</td>' +
+        '<td class="n">' + (v == null ? '—' : p.per ? 'Monthly' : money(Math.round(v * 0.6), cur)) + '</td></tr>';
+    }).join('');
+  }).join('');
+  pages.push(page('', chrome(n) + '<div class="content" style="display:grid;grid-template-columns:230px 1fr;gap:40px">' +
+    '<div><span class="k"><i>//</i>At a glance</span><h2 style="margin-top:16px">Packages compared</h2><p class="p" style="margin-top:16px">Prices are in ' +
+      { NGN: 'naira', GBP: 'pounds sterling', EUR: 'euro', USD: 'US dollars' }[cur] + '. The deposit is 60% of the package price, paid before work starts.</p></div>' +
+    '<div><table><thead><tr><th></th><th>Package</th><th>For</th><th>Timeline</th><th class="n">Price</th><th class="n">Deposit 60%</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '</div>')); n++;
+
+  /* timeline and terms */
+  var weeks = [];
+  svc.forEach(function (s) { s.packages.forEach(function (p) { var m = /^(\d+) week/.exec(p.time); if (m) weeks.push(+m[1]); }); });
+  var span = weeks.length ? (Math.min.apply(null, weeks) === Math.max.apply(null, weeks) ? Math.min.apply(null, weeks) + ' weeks' : Math.min.apply(null, weeks) + ' to ' + Math.max.apply(null, weeks) + ' weeks') : 'the time set out per package';
+  var needs = ['One person who collects feedback and signs off each stage'];
+  svc.forEach(function (s) { s.needs.forEach(function (x) { needs.push(x); }); });
+  if (d.timeline && !/flexible|not sure/i.test(d.timeline)) needs.push('Your target date (you told me: ' + d.timeline.toLowerCase() + '), so I can plan the schedule around it');
+  pages.push(page('', chrome(n) + '<div class="content"><span class="k"><i>//</i>Timeline and terms</span>' +
+    '<h2 style="margin-top:16px">How the project runs</h2><p class="lead" style="margin-top:14px;max-width:640px">Work starts the week the deposit clears and runs ' + span + ', depending on the package. Timelines assume feedback within 3 working days of each review.</p>' +
+    '<div class="cols3">' +
+      '<div><span class="k"><i>//</i>What I need from you</span><ul class="sq" style="margin-top:12px">' + needs.slice(0, 7).map(function (x) { return '<li>' + sub(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div><span class="k"><i>//</i>Payment</span><div class="terms" style="margin-top:12px">' +
+        '<div><b>Deposit</b><span>60% before work starts.</span></div><div><b>Balance</b><span>40% before final files are released. Previews are watermarked until then.</span></div>' +
+        (svc.some(function (s) { return s.packages.some(function (p) { return p.per; }); }) ? '<div><b>Monthly</b><span>Monthly packages are paid at the start of each month.</span></div>' : '') +
+        '<div><b>Currency</b><span>All prices are in ' + { NGN: 'naira', GBP: 'pounds sterling', EUR: 'euro', USD: 'US dollars' }[cur] + '.</span></div></div></div>' +
+      '<div><span class="k"><i>//</i>Terms</span><div class="terms" style="margin-top:12px">' +
+        '<div><b>Revisions</b><span>The rounds listed per package. Extra rounds and new items are quoted in writing first.</span></div>' +
+        '<div><b>Ownership</b><span>' + esc(c.charAt(0).toUpperCase() + c.slice(1)) + ' owns the final work once the balance is paid. MANNORR may show the work in its portfolio.</span></div>' +
+        '<div><b>Not included</b><span>Printing, domain and hosting fees, photography and paid ads. If you want me to manage these, they are billed at cost.</span></div>' +
+        '<div><b>Validity</b><span>This proposal is valid for 30 days from ' + dd + '.</span></div></div></div>' +
+    '</div></div>')); n++;
+
+  /* closing: recommendation + next steps */
+  var recName = pick.map(function (p) { return p.name; });
+  var recPrice = pick.map(priceOf);
+  var known = recPrice.every(function (v) { return v != null; }) && !pick.some(function (p) { return p.per; });
+  var sum = known ? recPrice.reduce(function (a, b) { return a + b; }, 0) : null;
+  var bigTitle = keys.length === 1 ? esc(recName[0]) : 'My picks';
+  var why = keys.length === 1
+    ? sub(pick[0].tag.replace(/ Everything in .*$/, '')) + ' It is the package I would choose for ' + esc(c) + ' based on what you told me.'
+    : '<span style="display:block;font-size:12px;color:#9b968f;margin-bottom:8px">Based on what you told me:</span>' + svc.map(function (s, i) {
+        var v = recPrice[i];
+        return '<span style="display:grid;grid-template-columns:1fr auto;gap:16px;padding:8px 0;border-top:1px solid #2f2f2f"><span><b style="font-weight:600">' + esc(recName[i]) + '</b> <span style="color:#9b968f">· ' + esc(s.name) + '</span></span><span>' +
+          (v == null ? 'On request' : money(v, cur) + (pick[i].per ? ' / ' + pick[i].per : '')) + '</span></span>';
+      }).join('');
+  pages.push(page('dk close', '<div class="gridbox">' +
+    '<span class="t" style="position:absolute;left:14px;top:14px;font:500 11px var(--sans)">MANNORR</span><span style="position:absolute;right:14px;top:14px;font:500 11px var(--sans)">' + ('0' + n).slice(-2) + '</span>' +
+    '<span class="k" style="position:absolute;left:14px;top:calc(var(--ch) + 16px)"><i>//</i>My recommendation</span>' +
+    '<h1 style="left:14px;top:calc(var(--ch) + 50px);max-width:calc(var(--cw)*4.6)">' + bigTitle + (sum != null ? '<span>' + moneyText(sum, cur) + '</span>' : keys.length === 1 && recPrice[0] != null ? '<span>' + moneyText(recPrice[0], cur) + (pick[0].per ? '/mo' : '') + '</span>' : '') + '</h1>' +
+    '<p style="position:absolute;left:14px;top:calc(var(--ch)*3 + 30px);width:calc(var(--cw)*4.4);font:400 15px/1.45 var(--sans);color:var(--bone)">' + why + '</p>' +
+    '<span class="k" style="position:absolute;left:calc(var(--cw)*5 + 14px);top:calc(var(--ch) + 16px)"><i>//</i>Next steps</span>' +
+    '<div class="next" style="position:absolute;left:calc(var(--cw)*5 + 14px);right:14px;top:calc(var(--ch) + 44px)">' +
+      '<div><b>01</b><span>Choose a package and reply to the email this proposal came with to approve it.</span></div>' +
+      '<div><b>02</b><span>We go into the specifics on a short call, then I send the deposit invoice and a questionnaire.</span></div>' +
+      '<div><b>03</b><span>Once the deposit clears, we book the discovery session and set the start date.</span></div></div>' +
+    '<span style="position:absolute;left:14px;bottom:16px;width:30px">' + MARK + '</span>' +
+    '<span style="position:absolute;right:14px;bottom:14px;text-align:right;font:500 11px/1.5 var(--sans)">hellomannorr@gmail.com<br>mannorr.com · @_mannorr</span>' +
+    '</div>'));
+
+  var doc = document.getElementById('doc');
+  doc.innerHTML = (window.__PROPOSAL ? '' : '<div class="bar"><span>MANNORR · PROPOSAL' + (d.ref ? ' · ' + esc(d.ref) : '') + '</span><button type="button" onclick="window.print()">Download PDF</button></div>') + pages.join('');
+  fitCover();
+  fit();
+}
+
+/* shrink the cover title until it fits on two lines */
+function fitCover() {
+  var h = document.getElementById('ct'); if (!h) return;
+  var size = 76;
+  while (size > 30 && (h.scrollWidth > h.clientWidth + 1 || h.offsetHeight > size * 0.86 * 2 + 4)) { size -= 2; h.style.fontSize = size + 'px'; }
+}
+/* screen only: scale the pages down to the window width */
+function fit() {
+  if (window.__PROPOSAL) return;
+  var full = 297 * 96 / 25.4, s = Math.min(1, (window.innerWidth - 24) / full);
+  document.querySelectorAll('.sheet').forEach(function (sh) {
+    sh.style.width = full * s + 'px'; sh.style.height = full * 210 / 297 * s + 'px';
+    sh.firstChild.style.transform = 'scale(' + s + ')';
+  });
+}
+window.addEventListener('resize', fit);
+window.addEventListener('beforeprint', function () { document.querySelectorAll('.sheet').forEach(function (sh) { sh.style.width = ''; sh.style.height = ''; }); });
+window.addEventListener('afterprint', fit);
+
+function ready() {
+  var imgs = Array.prototype.map.call(document.images, function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); });
+  return Promise.all([document.fonts ? document.fonts.ready : 0].concat(imgs)).then(function () { fitCover(); window.__ready = true; });
+}
+function fail(text) {
+  document.getElementById('doc').innerHTML = '<p class="msg">' + esc(text) + '</p>';
+  window.__error = text;
+}
+
+(function start() {
+  var q = new URLSearchParams(location.search);
+  if (window.__PROPOSAL) { render(window.__PROPOSAL); return ready(); }
+  if (q.get('t')) {
+    return fetch(DB + '?action=proposal&t=' + encodeURIComponent(q.get('t'))).then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error(r.error || 'Not found'); render(r.proposal); return ready(); })
+      .catch(function () { fail('This proposal link has expired or is not valid. Email hellomannorr@gmail.com and I will send it again.'); });
+  }
+  /* preview: /proposal?demo=brand,visual&country=Nigeria&company=Kiln+Coffee+Co.&name=Ada+Obi&budget=Not+sure+yet */
+  render({
+    ref: 'DE-0000', name: q.get('name') || 'Ada Obi', company: q.get('company') || 'Kiln Coffee Co.',
+    services: (q.get('demo') || 'brand').split(','), country: q.get('country') || 'Nigeria', currency: q.get('cur') || '',
+    budget: q.get('budget') || 'Not sure yet', timeline: q.get('timeline') || 'In 1 to 2 months',
+    message: q.get('message') != null ? q.get('message') : 'We are opening our second cafe in Lekki next year and want a brand that feels warm, local and premium, and works on cups, signage and Instagram.',
+    date: new Date().toISOString()
+  });
+  ready();
+})();
+</script>
+</body>
+</html>
