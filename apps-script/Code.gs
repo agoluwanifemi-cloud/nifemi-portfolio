@@ -17,7 +17,7 @@
 
 const CONFIG = {
   NOTIFY_EMAIL: "hellomannorr@gmail.com",
-  OWNER_NAME: "Nifemi Adeniran · MANNORR",
+  OWNER_NAME: "MANNORR",
   SEND_CONFIRMATION: true,          // thank-you email to the person, when they give an email
   DEFAULT_COUNTRY_CODE: "234",      // turns 0803… into 234803… for WhatsApp
   DUPLICATE_WINDOW_SECONDS: 120,    // same email + same form within this window = same submission
@@ -180,7 +180,7 @@ function doPost(e) {
     d.status = form.statuses[0];
     d.notes = "";
     if (wantsProposal) { d.token = Utilities.getUuid().replace(/-/g, ""); d.proposal = "Queued"; }
-    const waText = `Hello ${firstName(d.name)}, this is Nifemi (MANNORR). Thank you for your ${form.label.toLowerCase()} (${d.ref}).`;
+    const waText = `Hello ${firstName(d.name)}, this is MANNORR. Thank you for your ${form.label.toLowerCase()} (${d.ref}).`;
     const waUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(waText)}` : "";
     d.wa = waUrl ? `=HYPERLINK("${waUrl}","WhatsApp")` : "";
 
@@ -393,13 +393,13 @@ ${detailRows(form, d, ["ref", "received", "status", "wa", "notes", "page", "phon
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${BRAND.grey}" style="background:${BRAND.grey};border-radius:14px"><tr>
 <td style="padding:18px 20px;font:13px/1.6 ${BRAND.font};color:${BRAND.muted}">Your reference is <strong style="color:${BRAND.ink};font-family:${BRAND.mono}">${esc(d.ref)}</strong>. Reply to this email any time and it comes straight to me.</td>
 </tr></table>
-<p style="font:15px/1.6 ${BRAND.font};color:${BRAND.ink};margin:28px 0 0">Nifemi Adeniran<br><span style="color:${BRAND.muted}">Designer · Preacher · Songwriter</span></p>
+<p style="font:15px/1.6 ${BRAND.font};color:${BRAND.ink};margin:28px 0 0">MANNORR<br><span style="color:${BRAND.muted}">Designer · Preacher · Songwriter</span></p>
 </td></tr>`;
   MailApp.sendEmail({
     to: d.email,
     subject: `${c.title.replace(/\.$/, "")} · ${d.ref}`,
     htmlBody: shell(`${c.title} Reference ${d.ref}.`, inner),
-    body: `Thank you${d.name ? ", " + firstName(d.name) : ""}. ${c.title}\n\n${c.intro}\n\nWhat happens next:\n${c.steps.map((s, i) => (i + 1) + ". " + s).join("\n")}\n\nReference: ${d.ref}\n\nNifemi Adeniran\nmannorr.com`,
+    body: `Thank you${d.name ? ", " + firstName(d.name) : ""}. ${c.title}\n\n${c.intro}\n\nWhat happens next:\n${c.steps.map((s, i) => (i + 1) + ". " + s).join("\n")}\n\nReference: ${d.ref}\n\nMANNORR\nmannorr.com`,
     replyTo: CONFIG.NOTIFY_EMAIL,
     name: CONFIG.OWNER_NAME
   });
@@ -763,7 +763,7 @@ function orderEmails(o) {
   sendBookEmail(o, false);
   const isPaper = o.format === "paperback";
   const phone = String(o.phone || "").replace(/^'/, "").replace(/\D/g, "");
-  const wa = phone ? `https://wa.me/${phone}?text=${encodeURIComponent("Hello " + firstName(o.name) + ", this is Nifemi (MANNORR). Thank you for ordering Our Space (" + o.ref + ").")}` : "";
+  const wa = phone ? `https://wa.me/${phone}?text=${encodeURIComponent("Hello " + firstName(o.name) + ", this is MANNORR. Thank you for ordering Our Space (" + o.ref + ").")}` : "";
   const inner = header(isPaper ? "Paperback order" : "E-book sale", o.ref) + `
 <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:32px 32px 8px">
 <div style="font:12px ${BRAND.mono};color:${BRAND.muted}">Our Space · ${isPaper ? "Paperback to deliver" : "Digital edition"} · paid ${esc(naira(o.total))}</div>
@@ -819,7 +819,7 @@ ${pairRows([["Book", "Our Space · " + (isPaper ? "Paperback" : "Digital edition
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${BRAND.grey}" style="background:${BRAND.grey};border-radius:14px"><tr>
 <td style="padding:18px 20px;font:13px/1.6 ${BRAND.font};color:${BRAND.muted}">Your order reference is <strong style="color:${BRAND.ink};font-family:${BRAND.mono}">${esc(o.ref)}</strong>. Reply to this email any time and it comes straight to me.</td>
 </tr></table>
-<p style="font:15px/1.6 ${BRAND.font};color:${BRAND.ink};margin:28px 0 0">Nifemi Adeniran<br><span style="color:${BRAND.muted}">Author, Our Space</span></p>
+<p style="font:15px/1.6 ${BRAND.font};color:${BRAND.ink};margin:28px 0 0">MANNORR<br><span style="color:${BRAND.muted}">Author, Our Space</span></p>
 </td></tr>`;
   MailApp.sendEmail({
     to: o.email,
@@ -924,7 +924,7 @@ function proposalEmail(o, pdf) {
   const what = listText(serviceNames(o)).toLowerCase();
   const view = PROPOSALS.viewUrl + "?t=" + o.token;
   const approve = "mailto:" + CONFIG.NOTIFY_EMAIL + "?subject=" + encodeURIComponent("Approved: proposal " + ref) +
-    "&body=" + encodeURIComponent("Hi Nifemi,\n\nI'd like to go ahead with this package: \n\nA good time for a short call: \n\nThanks,\n" + unq(o.name));
+    "&body=" + encodeURIComponent("Hi MANNORR,\n\nI'd like to go ahead with this package: \n\nA good time for a short call: \n\nThanks,\n" + unq(o.name));
   const steps = ["Open the PDF attached to this email", "Choose a package and reply to approve it", "We go into the specifics on a short call, then I send the deposit invoice"]
     .map((s, i) => `<tr><td valign="top" style="padding:12px 14px 12px 0;border-top:1px solid ${BRAND.line};font:12px ${BRAND.mono};color:${BRAND.red};width:28px">0${i + 1}</td>
 <td valign="top" style="padding:12px 0;border-top:1px solid ${BRAND.line};font:15px ${BRAND.font};color:${BRAND.ink}">${esc(s)}</td></tr>`).join("");
@@ -945,13 +945,13 @@ ${button(approve, "Approve by email", false)}${button(view, "View it online", tr
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${BRAND.grey}" style="background:${BRAND.grey};border-radius:14px"><tr>
 <td style="padding:18px 20px;font:13px/1.6 ${BRAND.font};color:${BRAND.muted}">To approve, just reply to this email with the package you choose. Questions first? Reply with them, and we can talk before you decide. Your reference is <strong style="color:${BRAND.ink};font-family:${BRAND.mono}">${esc(ref)}</strong>.</td>
 </tr></table>
-<p style="font:15px/1.6 ${BRAND.font};color:${BRAND.ink};margin:28px 0 0">Nifemi Adeniran<br><span style="color:${BRAND.muted}">MANNORR · Brand strategy and design</span></p>
+<p style="font:15px/1.6 ${BRAND.font};color:${BRAND.ink};margin:28px 0 0">MANNORR<br><span style="color:${BRAND.muted}">Brand strategy and design</span></p>
 </td></tr>`;
   MailApp.sendEmail({
     to: unq(o.email),
     subject: `Your proposal from MANNORR · ${brand} · ${ref}`,
     htmlBody: shell(`Your ${what} proposal is attached. Reply to approve.`, inner),
-    body: `Hello ${first}.\n\nYour ${what} proposal for ${brand} is attached, with three packages, the timeline and the terms.\n\nTo approve, reply to this email with the package you choose. Questions first? Reply with them.\n\nView it online: ${view}\n\nReference: ${ref}\n\nNifemi Adeniran\nMANNORR · mannorr.com`,
+    body: `Hello ${first}.\n\nYour ${what} proposal for ${brand} is attached, with three packages, the timeline and the terms.\n\nTo approve, reply to this email with the package you choose. Questions first? Reply with them.\n\nView it online: ${view}\n\nReference: ${ref}\n\nMANNORR\nmannorr.com`,
     attachments: [pdf],
     replyTo: CONFIG.NOTIFY_EMAIL,
     name: CONFIG.OWNER_NAME
