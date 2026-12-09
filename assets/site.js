@@ -2,7 +2,7 @@
 (function () {
   /* Google Apps Script web app (MANNORR Database). See apps-script/README.md. */
   /* Work With Me: when true, design enquiries get an automatic proposal PDF by email (see /proposal and apps-script/Code.gs). */
-  var PROPOSALS_LIVE = false;
+  var PROPOSALS_LIVE = true;
   var DB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwkaHoaKJr2C98juyAmhcGF6GqiTQVnZ9B70Ezws0HBSpldg9Uod5BbwGTvxAGfidCeNQ/exec';
   var FALLBACK = 'https://formspree.io/f/mldqqvra';
   var EMAIL = 'hellomannorr@gmail.com';
