@@ -396,3 +396,28 @@ body.menu-open{overflow:hidden}
 .chips label:hover span{border-color:var(--bone)}
 .chips input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
 .chips input:focus-visible+span{outline:2px solid var(--bone);outline-offset:2px}
+
+/* Packages page */
+.cur-switch{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.cur-switch button{font:500 14px var(--f-sans);color:var(--bone);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.cur-switch button:hover{border-color:var(--bone)}
+.cur-switch button[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.pkg-head{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;align-items:end;margin-bottom:40px}
+.pkg-head .mono{grid-column:1/-1}
+.pkg-head h2{color:var(--bone);font-size:clamp(40px,5.6vw,80px)}
+.pkg-ctx{color:var(--dim);font-size:17px;line-height:1.5;max-width:46ch}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pkg-card{position:relative;border:1px solid var(--line);border-radius:18px;padding:28px 24px 24px;display:flex;flex-direction:column}
+.pkg-card.is-rec{border-color:var(--red)}
+.pkg-badge{position:absolute;top:24px;right:20px;background:var(--red);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:999px}
+.pkg-card h3{font-size:22px;letter-spacing:-.02em;color:var(--bone)}
+.pkg-price{font-size:clamp(32px,3.4vw,44px);font-weight:600;letter-spacing:-.045em;margin:18px 0 10px;color:var(--bone)}
+.pkg-price small{font-size:15px;font-weight:400;letter-spacing:0;color:var(--dim)}
+.pkg-tag{color:var(--dim);font-size:15px;line-height:1.45;margin:0 0 18px}
+.pkg-items{list-style:none;margin:0 0 24px;padding:0;flex:1}
+.pkg-items li{position:relative;padding:10px 0 10px 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.pkg-items li:before{content:'';position:absolute;left:0;top:16px;width:9px;height:7px;background:var(--red)}
+.pkg-meta{border-top:1px solid var(--line);padding-top:14px;margin:0}
+.page-packages .btn-row{margin-top:32px}
+.pkg-terms .lede{margin:16px 0 0;max-width:40ch}
+@media (max-width:960px){.pkg-grid{grid-template-columns:1fr}.pkg-head{grid-template-columns:1fr}}

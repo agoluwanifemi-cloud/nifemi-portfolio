@@ -125,7 +125,11 @@
     var guess = /Lagos/.test(tz) ? 'Nigeria' : /London|Belfast/.test(tz) ? 'United Kingdom' : /^Europe\//.test(tz) ? 'Europe'
       : /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage)/.test(tz) ? 'United States' : /Toronto|Vancouver|Edmonton|Winnipeg|Halifax/.test(tz) ? 'Canada'
       : /^Africa\//.test(tz) ? 'Africa, outside Nigeria' : '';
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('country') && Array.prototype.some.call(country.options, function (o) { return o.value === qs.get('country'); })) guess = qs.get('country');
     if (guess) country.value = guess;
+    var preset = document.querySelector('#form-design input[name=services][value="' + (qs.get('service') || '').replace(/[^a-z]/g, '') + '"]');
+    if (preset) preset.checked = true;
     var service = function () { var r = document.querySelector('#form-design input[name=services]:checked'); return r ? r.value : 'brand'; };
     var opts = function (list) { return list.map(function (b) { return '<option>' + b + '</option>'; }).join(''); };
     var refresh = function (stageToo) {
