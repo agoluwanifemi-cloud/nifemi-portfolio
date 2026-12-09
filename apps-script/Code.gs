@@ -36,7 +36,7 @@ const FORMS = {
     columns: [["Reference","ref"],["Received","received"],["Status","status"],["Name","name"],["Email","email"],
               ["Phone","phone"],["WhatsApp","wa"],["Company","company"],["Project","project"],["Budget","budget"],
               ["Timeline","timeline"],["Message","message"],["Page","page"],["Notes","notes"],["Source","source"],
-              ["Country","country"],["Services","services"],["Proposal","proposal"],["Token","token"]]
+              ["Country","country"],["Services","services"],["Proposal","proposal"],["Token","token"],["Stage","stage"]]
   },
   ministry: {
     sheet: "Ministry", prefix: "MB-", label: "Ministry booking", notify: true,
@@ -155,7 +155,7 @@ function doPost(e) {
   const wantsProposal = formKey === "design" && p.proposal === "1";
   if (formKey === "design") {
     d.token = ""; d.proposal = "";   // only ever set here, never from the form
-    d.services = String(p.services || "").split(",").map(s => s.trim()).filter(s => PROPOSALS.services.indexOf(s) > -1).join(",");
+    d.services = String(p.services || "").split(",").map(s => s.trim()).filter(s => PROPOSALS.services.indexOf(s) > -1).slice(0, 1).join(",");   // one service per proposal
     if (wantsProposal && !d.services) return json({ ok: false, error: "Please choose at least one thing you need." });
   }
 
@@ -834,13 +834,13 @@ ${pairRows([["Book", "Our Space · " + (isPaper ? "Paperback" : "Digital edition
 
 /* =====================================================================
    PROPOSALS: an automatic, tailored proposal PDF for every design enquiry
-   1. The Work With Me form sends the services the client chose.
+   1. The Work With Me form sends the one service the client chose (one proposal per service).
    2. The row is saved with Proposal = "Queued" and a private token.
    3. sendProposals() runs a few seconds later: it asks mannorr.com/api/pdf
       to print mannorr.com/proposal for that token, then emails the PDF to the
       client (copy to you) and sets Status to "Proposal sent".
    4. The client approves by replying to the email. Set Status to "Approved".
-   Packages, prices and wording live in proposal.html on the website.
+   Packages, prices and wording live in packages-data.js on the website.
    ===================================================================== */
 
 const PROPOSALS = {
@@ -874,7 +874,7 @@ function proposalData(t) {
   if (!o) return { ok: false, error: "Not found." };
   return { ok: true, proposal: {
     ref: unq(o.ref), name: unq(o.name), company: unq(o.company), services: unq(o.services).split(",").filter(Boolean),
-    country: unq(o.country), budget: unq(o.budget), timeline: unq(o.timeline), message: unq(o.message),
+    country: unq(o.country), stage: unq(o.stage), budget: unq(o.budget), timeline: unq(o.timeline), message: unq(o.message),
     date: o.received instanceof Date ? o.received.toISOString() : new Date().toISOString()
   }};
 }
@@ -932,7 +932,7 @@ function proposalEmail(o, pdf) {
 <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:40px 32px 8px">
 <div style="font:600 36px/1.05 ${BRAND.font};letter-spacing:-1.2px;color:${BRAND.ink}">Hello ${esc(first)}.</div>
 <div style="font:600 36px/1.05 ${BRAND.font};letter-spacing:-1.2px;color:${BRAND.red}">Your proposal is attached.</div>
-<p style="font:16px/1.65 ${BRAND.font};color:#3d3a36;margin:20px 0 0">Thank you for telling me about ${esc(brand)}. I've put together a proposal for ${esc(what)}, with three packages for each, the timeline and the terms. I've marked the package I'd recommend based on what you told me.</p>
+<p style="font:16px/1.65 ${BRAND.font};color:#3d3a36;margin:20px 0 0">Thank you for telling me about ${esc(brand)}. I've put together a ${esc(what)} proposal for you, with three packages, the timeline and the terms. I've marked the package I'd recommend based on what you told me.</p>
 </td></tr>
 <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:24px 32px 4px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 ${button(approve, "Approve by email", false)}${button(view, "View it online", true)}
@@ -951,7 +951,7 @@ ${button(approve, "Approve by email", false)}${button(view, "View it online", tr
     to: unq(o.email),
     subject: `Your proposal from MANNORR · ${brand} · ${ref}`,
     htmlBody: shell(`Your ${what} proposal is attached. Reply to approve.`, inner),
-    body: `Hello ${first}.\n\nYour proposal for ${brand} is attached: ${what}, with three packages for each, the timeline and the terms.\n\nTo approve, reply to this email with the package you choose. Questions first? Reply with them.\n\nView it online: ${view}\n\nReference: ${ref}\n\nNifemi Adeniran\nMANNORR · mannorr.com`,
+    body: `Hello ${first}.\n\nYour ${what} proposal for ${brand} is attached, with three packages, the timeline and the terms.\n\nTo approve, reply to this email with the package you choose. Questions first? Reply with them.\n\nView it online: ${view}\n\nReference: ${ref}\n\nNifemi Adeniran\nMANNORR · mannorr.com`,
     attachments: [pdf],
     replyTo: CONFIG.NOTIFY_EMAIL,
     name: CONFIG.OWNER_NAME
@@ -963,7 +963,7 @@ function proposalCopy(o, pdf) {
   MailApp.sendEmail({
     to: CONFIG.NOTIFY_EMAIL,
     subject: `Proposal sent · ${unq(o.name)} · ${unq(o.company) || ""} · ${unq(o.ref)}`,
-    body: `The proposal went to ${unq(o.email)} (${listText(serviceNames(o))}; ${unq(o.country)}; budget ${unq(o.budget)}).\n\nWhen they reply to approve, set ${unq(o.ref)} to "Approved" in the Design tab.\n\nOnline: ${PROPOSALS.viewUrl}?t=${o.token}`,
+    body: `The proposal went to ${unq(o.email)} (${listText(serviceNames(o))}; ${unq(o.stage)}; ${unq(o.country)}; budget ${unq(o.budget)}).\n\nWhen they reply to approve, set ${unq(o.ref)} to "Approved" in the Design tab.\n\nOnline: ${PROPOSALS.viewUrl}?t=${o.token}`,
     attachments: [pdf],
     replyTo: unq(o.email),
     name: "mannorr.com"
@@ -992,7 +992,7 @@ function resendProposal(ref) {
 function testProposal() {
   const res = doPost({ parameter: {
     form: "design", proposal: "1", name: "Test Client", email: CONFIG.NOTIFY_EMAIL, company: "Kiln Coffee Co.",
-    services: "brand,visual", project: "Brand identity, Graphic & visual design", country: "Nigeria", budget: "Not sure yet",
+    services: "brand", project: "Brand identity", stage: "A rebrand of an existing brand", country: "Nigeria", budget: "Not sure yet",
     timeline: "In 1 to 2 months", message: "This is a test from the script editor.", page: "editor"
   }});
   console.log(res.getContent());

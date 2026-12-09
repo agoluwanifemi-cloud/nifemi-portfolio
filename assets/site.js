@@ -116,28 +116,28 @@
     window.addEventListener('hashchange', fromHash);
   }
 
-  /* Design budget: ranges in the currency the client's proposal will use (₦ Nigeria, £ UK, € Europe, $ everywhere else). */
-  var BUDGETS = {
-    NGN: ['Under ₦500k', '₦500k – ₦1.5m', '₦1.5m+'],
-    GBP: ['Under £1,000', '£1,000 – £3,000', '£3,000+'],
-    EUR: ['Under €1,200', '€1,200 – €3,500', '€3,500+'],
-    USD: ['Under $1,200', '$1,200 – $4,000', '$4,000+']
-  };
-  var CURRENCY = { 'Nigeria': 'NGN', 'United Kingdom': 'GBP', 'Europe': 'EUR' };
-  var country = $('d-country'), budget = $('d-budget');
-  if (country && budget) {
+  /* Design form: the budget options are the chosen service's packages in the client's currency
+     (₦ Nigeria, £ UK, € Europe, $ everywhere else), and "Where you are now" depends on the service.
+     Both come from /packages-data.js, the same file the proposal PDF uses. */
+  var country = $('d-country'), budget = $('d-budget'), stageSel = $('d-stage');
+  if (country && budget && typeof SERVICES !== 'undefined') {
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     var guess = /Lagos/.test(tz) ? 'Nigeria' : /London|Belfast/.test(tz) ? 'United Kingdom' : /^Europe\//.test(tz) ? 'Europe'
       : /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage)/.test(tz) ? 'United States' : /Toronto|Vancouver|Edmonton|Winnipeg|Halifax/.test(tz) ? 'Canada'
       : /^Africa\//.test(tz) ? 'Africa, outside Nigeria' : '';
-    var setCountry = function (cn) {
-      if (cn) country.value = cn;
-      var cur = CURRENCY[country.value] || 'USD';
-      budget.innerHTML = ['Not sure yet'].concat(BUDGETS[cur]).map(function (b) { return '<option>' + b + '</option>'; }).join('');
-      var pk = $('lane-pkg-note'); if (pk) pk.textContent = cur === 'NGN' ? 'Your proposal is priced in naira.' : 'Your proposal is priced in ' + { GBP: 'pounds', EUR: 'euro', USD: 'US dollars' }[cur] + '.';
+    if (guess) country.value = guess;
+    var service = function () { var r = document.querySelector('#form-design input[name=services]:checked'); return r ? r.value : 'brand'; };
+    var opts = function (list) { return list.map(function (b) { return '<option>' + b + '</option>'; }).join(''); };
+    var refresh = function (stageToo) {
+      var cur = CURRENCY[country.value] || 'USD', keep = budget.selectedIndex;
+      budget.innerHTML = opts(['Not sure yet'].concat(budgetOptions(service(), cur)));
+      if (!stageToo && keep > 0) budget.selectedIndex = keep;
+      var pk = $('lane-pkg-note'); if (pk) pk.textContent = 'Your proposal will be priced in ' + { NGN: 'naira', GBP: 'pounds', EUR: 'euro', USD: 'US dollars' }[cur] + '.';
+      if (stageToo && stageSel) stageSel.innerHTML = opts(SERVICES[service()].stages.map(function (x) { return x[0]; }));
     };
-    country.addEventListener('change', function () { setCountry(); });
-    setCountry(guess);
+    country.addEventListener('change', function () { refresh(false); });
+    document.querySelectorAll('#form-design input[name=services]').forEach(function (r) { r.addEventListener('change', function () { refresh(true); }); });
+    refresh(true);
   }
   if (PROPOSALS_LIVE && $('d-submit')) { $('d-submit').textContent = 'Get my proposal →'; $('d-promise').hidden = false; }
 
@@ -151,10 +151,10 @@
       var trapped = !!(f.querySelector('[name=mn_trap_x]') || {}).value;
       var miss = Array.prototype.filter.call(f.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
       if (miss.length) { note.className = 'formnote is-error'; note.textContent = 'Please add your ' + miss.map(function (el) { return NAMES[el.name] || el.name; }).join(', ') + '.'; miss[0].focus(); return; }
-      var boxes = f.querySelectorAll('input[type=checkbox][name=services]'), picked = Array.prototype.filter.call(boxes, function (el) { return el.checked; });
-      if (boxes.length && !picked.length) { note.className = 'formnote is-error'; note.textContent = 'Please choose at least one thing you need.'; boxes[0].focus(); return; }
+      var boxes = f.querySelectorAll('input[name=services]'), picked = Array.prototype.filter.call(boxes, function (el) { return el.checked; });
+      if (boxes.length && !picked.length) { note.className = 'formnote is-error'; note.textContent = 'Please choose what you need.'; boxes[0].focus(); return; }
       var fd = new FormData();
-      Array.prototype.forEach.call(f.querySelectorAll('.field [name]'), function (el) { if (el.type !== 'checkbox') fd.append(el.name, el.value.trim()); });
+      Array.prototype.forEach.call(f.querySelectorAll('.field [name]'), function (el) { if (el.type !== 'checkbox' && el.type !== 'radio') fd.append(el.name, el.value.trim()); });
       if (picked.length) {
         fd.append('services', picked.map(function (el) { return el.value; }).join(','));
         fd.append('project', picked.map(function (el) { return el.nextElementSibling.textContent; }).join(', '));
@@ -199,7 +199,7 @@
 
   /* ---------- thank-you page ---------- */
   var THANKS = {
-    'design-proposal': { kicker: 'Your proposal', title: 'Your proposal is on its way.', intro: 'Thank you for telling me about your project. A proposal made for what you chose, with packages, prices and timelines, is being prepared and will reach your inbox within a few minutes.', steps: ['Open the PDF attached to the email', 'Choose a package and reply to the email to approve it', 'We go into the specifics, then I send the deposit invoice'] },
+    'design-proposal': { kicker: 'Your proposal', title: 'Your proposal is on its way.', intro: 'Thank you for telling me about your project. A proposal made for the service you chose, with its packages, prices and timeline, is being prepared and will reach your inbox within a few minutes.', steps: ['Open the PDF attached to the email', 'Choose a package and reply to the email to approve it', 'We go into the specifics, then I send the deposit invoice'] },
     design: { kicker: 'Design enquiry', title: 'Your project enquiry is in.', intro: 'Thank you for thinking of me for your project. I read every brief myself and will come back to you with questions or a time to talk.', steps: ['I review your brief', 'A short discovery call', 'A proposal, timeline and next steps'] },
     ministry: { kicker: 'Ministry booking', title: 'Your booking request is in.', intro: "Thank you for inviting me. I'll pray over it, check the date, and get back to you to confirm the details.", steps: ['I check the date and pray over it', 'We confirm the brief and logistics', 'The ministration'] },
     'book-digital': { kicker: 'Our Space · Digital', title: 'Your book is ready to read.', intro: 'Thank you for getting Our Space. Your personal reading link is in your email, and you can start reading right now.', steps: ['Tap Start reading, or use the link in your email', 'Read on any phone, tablet or computer', 'Keep the email so you can come back any time'] },

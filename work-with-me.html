@@ -21,8 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261209a">
-<script defer src="/assets/site.js?v=20261209a"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261209b">
+<script defer src="/packages-data.js?v=20261209b"></script>
+<script defer src="/assets/site.js?v=20261209b"></script>
 </head>
 <body data-page="work-with-me">
 <a class="skip" href="#main">Skip to content</a>
@@ -80,18 +81,19 @@
           <div class="field"><label for="d-name">Your name</label><input id="d-name" name="name" type="text" placeholder="Full name" required></div>
           <div class="field"><label for="d-email">Email</label><input id="d-email" name="email" type="email" placeholder="you@company.com" required></div>
           <div class="field"><label for="d-company">Company or brand</label><input id="d-company" name="company" type="text" placeholder="Kiln Coffee Co."></div>
-          <fieldset class="field full chips" id="d-services"><legend>What you need <span class="dim">(choose one or more)</span></legend>
-            <label><input type="checkbox" name="services" value="strategy"><span>Brand strategy</span></label>
-            <label><input type="checkbox" name="services" value="brand" checked><span>Brand identity</span></label>
-            <label><input type="checkbox" name="services" value="visual"><span>Graphic &amp; visual design</span></label>
-            <label><input type="checkbox" name="services" value="growth"><span>Business development</span></label>
+          <fieldset class="field full chips" id="d-services"><legend>What you need <span class="dim">(choose one)</span></legend>
+            <label><input type="radio" name="services" value="strategy"><span>Brand strategy</span></label>
+            <label><input type="radio" name="services" value="brand" checked><span>Brand identity</span></label>
+            <label><input type="radio" name="services" value="visual"><span>Graphic &amp; visual design</span></label>
+            <label><input type="radio" name="services" value="growth"><span>Business development</span></label>
           </fieldset>
+          <div class="field full"><label for="d-stage">Where you are now</label><select id="d-stage" name="stage"></select></div>
           <div class="field"><label for="d-country">Where you're based</label><select id="d-country" name="country"><option>Nigeria</option><option>United Kingdom</option><option>Europe</option><option>United States</option><option>Canada</option><option>Africa, outside Nigeria</option><option>Somewhere else</option></select></div>
           <div class="field"><label for="d-budget">Budget range</label><select id="d-budget" name="budget"><option>Not sure yet</option></select></div>
           <div class="field full"><label for="d-timeline">When you'd like to start</label><select id="d-timeline" name="timeline"><option>As soon as possible</option><option>In 1 to 2 months</option><option>In 3 months or more</option><option>Flexible</option></select></div>
           <div class="field full"><label for="d-msg">Tell me about the project</label><textarea id="d-msg" name="message" placeholder="What you're building, who it's for, and what you want to change."></textarea></div>
           <div class="field full" style="justify-items:start"><button class="btn solid" type="submit" id="d-submit">Send enquiry →</button></div>
-          <p class="mono dim full" id="d-promise" hidden>Your tailored proposal arrives by email within a few minutes, with packages and prices for what you chose.</p>
+          <p class="mono dim full" id="d-promise" hidden>Your proposal for the service you chose arrives by email within a few minutes, with its packages and prices.</p>
           <p class="formnote" aria-live="polite"></p>
         </form>
 

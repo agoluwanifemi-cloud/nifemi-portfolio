@@ -137,140 +137,16 @@ tbody td:nth-child(2){white-space:nowrap}
 <body>
 <div id="doc"><p class="msg">Loading proposal…</p></div>
 
+<script src="/packages-data.js?v=20261209b"></script>
 <script>
 /* =====================================================================
-   MANNORR proposal template
-   Edit packages and prices in SERVICES below. A price of null shows
-   "Price on request". {c} is replaced with the client's brand name.
+   MANNORR proposal template: one proposal per service the client asked for.
+   Packages, prices and wording live in /packages-data.js.
    ===================================================================== */
 var DB = 'https://script.google.com/macros/s/AKfycbwkaHoaKJr2C98juyAmhcGF6GqiTQVnZ9B70Ezws0HBSpldg9Uod5BbwGTvxAGfidCeNQ/exec';
 
-/* Where the client is based → which currency they see. */
-var CURRENCY = { 'Nigeria': 'NGN', 'United Kingdom': 'GBP', 'Europe': 'EUR' };   // everything else: USD
-var SYMBOL = { NGN: '₦', GBP: '£', EUR: '€', USD: '$' };
-
-var SERVICES = {
-  brand: {
-    name: 'Brand identity',
-    headline: 'A brand built from the ground up',
-    lead: 'I will build the {c} brand from the ground up, in one of three packages{range}.',
-    context: 'Each package covers strategy, the visual identity and the assets to launch it. The top package adds a website, or a revision of the current site if {c} already has one.',
-    pkgTitle: 'Three ways to build the brand',
-    pkgNote: 'Each package includes everything in the one before it. All three start with strategy, so the design has a reason behind it.',
-    needs: ['Existing logos, photos, videos and the current website and social links', 'A short list of brands {c} admires, and its main competitors'],
-    steps: [['Discovery', 'A call and a short questionnaire on the business, the audience, the services and the competition.'],
-            ['Strategy', 'Positioning, personality and voice, agreed in writing before design starts.'],
-            ['Identity design', 'Two logo directions, then colour, type and graphic elements built around the one you choose.'],
-            ['Application', 'The identity applied to the assets in your package: print, social and web.'],
-            ['Handover', 'Organised final files, guidelines, and a walkthrough with your team.']],
-    packages: [
-      { name: 'Essential', price: { NGN: 350000, GBP: null, EUR: null, USD: null }, revisions: '2 rounds', time: '3 weeks',
-        tag: 'A complete core identity for launching with confidence.',
-        items: ['Discovery call and brand questionnaire', 'Brand positioning one-pager: who {c} serves, what it stands for, how it speaks',
-                'Logo suite: primary, secondary, icon mark and wordmark, from two initial directions', 'Colour palette and typography',
-                "Brand guide (12 pages): logo use, colour, type, do's and don'ts", 'Stationery: business card, letterhead and email signature',
-                'Social starter kit: profile picture, banners and 3 post templates', 'Final files in AI, SVG, PNG and PDF'] },
-      { name: 'Studio', rec: true, price: { NGN: 550000, GBP: null, EUR: null, USD: null }, revisions: '3 rounds', time: '5 weeks',
-        tag: 'The full system, so {c} looks the same everywhere. Everything in Essential, plus:',
-        items: ['90-minute brand strategy session with your team', 'Brand architecture for sub-brands and services', 'Full brand guidelines (30+ pages)',
-                'Graphic system: patterns, frames and layout rules', 'Extended social kit: 12 templates for posts, stories and covers',
-                'Collateral: rate card, invoice, quote and presentation templates', 'Signage and merch designs: wall logo, T-shirt, cap and tote',
-                'Animated logo sting (5 seconds) for videos'] },
-      { name: 'Signature', price: { NGN: 800000, GBP: null, EUR: null, USD: null }, revisions: '4 rounds', time: '8 weeks',
-        tag: 'The brand, launched and online. Everything in Studio, plus:',
-        items: ['A new 5-page website, or a full revision of the current one', 'Enquiry or booking form, with every submission saved to a Google Sheet you own',
-                'Mobile-ready build, basic SEO and Google Business Profile setup', 'Company profile deck (10 to 12 slides) for partners and clients',
-                'Launch pack: a reveal video and 6 launch posts', 'Domain and hosting setup support', '30 days of support after launch'] }
-    ]
-  },
-  visual: {
-    name: 'Graphic & visual design',
-    headline: 'Design that keeps up with you',
-    lead: 'I will design the visuals {c} needs to show up well, in one of three packages{range}.',
-    context: 'Every package starts from your brand, so each flyer, post and banner looks like it came from the same place. The top package makes me your ongoing design partner.',
-    pkgTitle: 'Three ways to show up well',
-    pkgNote: 'Start with one campaign, build a system your team can reuse, or hand the design over to me every month.',
-    needs: ['Your logo, brand colours and fonts', 'Photos and copy for each design, or a note on what it should say'],
-    steps: [['Brief', 'A short call on the message, the audience, the dates and where each design will live.'],
-            ['Direction', 'One key visual and layout direction, agreed before the full set is made.'],
-            ['Design', 'Every piece in your package designed from that direction, sized for each channel.'],
-            ['Review', 'Feedback rounds on the full set, so changes are made once and everywhere.'],
-            ['Handover', 'Final files named and organised, with editable templates where your package includes them.']],
-    packages: [
-      { name: 'Campaign', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '2 rounds', time: '2 weeks',
-        tag: 'One campaign, designed end to end.',
-        items: ['Brief call to agree the message, audience and dates', 'Key visual for the campaign', '10 adapted designs: flyers, posts, stories and banners',
-                'Print-ready files for one printed piece', 'Headline and caption suggestions for each post', 'Final files in PNG, JPG and PDF'] },
-      { name: 'Visual system', rec: true, price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '3 rounds', time: '4 weeks',
-        tag: 'Templates your team can reuse, so every post stays on brand. Everything in Campaign, plus:',
-        items: ['Visual audit of your current posts and print', 'Content pillars, with a layout for each', '20 editable templates in Canva or Photoshop',
-                'Photo and graphic style guide', 'Event, announcement and quote formats', 'Handover session to train your team'] },
-      { name: 'Design partner', per: 'month', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: 'Within scope', time: 'Monthly',
-        tag: 'Ongoing design, every month. Everything in Visual system, plus:',
-        items: ['Up to 20 designs each month', '48-hour turnaround on urgent requests', 'Monthly planning call and content calendar',
-                'Print and event design included', 'Priority booking for campaigns and launches', 'Minimum 3 months, billed monthly'] }
-    ]
-  },
-  strategy: {
-    name: 'Brand strategy',
-    headline: 'Clarity before creativity',
-    lead: 'I will help {c} get clear on what it stands for and how to say it, in one of three packages{range}.',
-    context: 'Strategy is the part most brands skip. It decides who you serve, why they should choose you and what you say, so every design and post after it has a reason.',
-    pkgTitle: 'Three ways to get clear',
-    pkgNote: 'A focused session, a full brand foundation, or the foundation plus a plan to take it to market.',
-    needs: ['Time with the founder or leadership for the workshop', 'Any existing research, reviews or customer feedback'],
-    steps: [['Discovery', 'A questionnaire and a call on the business, the audience and where you want to go.'],
-            ['Research', 'The market, your audience and your competitors, so the strategy rests on evidence.'],
-            ['Workshop', 'A working session to test positioning and messages with you before anything is written up.'],
-            ['Strategy', 'Positioning, audience, messaging and voice, written up in one clear document.'],
-            ['Handover', 'A walkthrough with your team, so everyone can use the strategy from day one.']],
-    packages: [
-      { name: 'Strategy session', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '1 round', time: '1 week',
-        tag: 'One focused session to sharpen the direction.',
-        items: ['Pre-session questionnaire', '2-hour strategy workshop, online or in person', 'Positioning: who you serve and why they should choose you',
-                'Audience snapshot and your top 3 messages', 'Written summary with clear next steps'] },
-      { name: 'Brand strategy', rec: true, price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '2 rounds', time: '3 weeks',
-        tag: 'The full foundation for the brand. Everything in the session, plus:',
-        items: ['Research: market, audience and 5 competitors', 'Positioning statement and brand promise', 'Audience profiles (up to 3)',
-                'Messaging framework: tagline, key messages and elevator pitch', 'Brand story and personality', "Voice and tone guide with do's and don'ts",
-                'Strategy document (20+ pages)'] },
-      { name: 'Strategy and roadmap', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '3 rounds', time: '5 weeks',
-        tag: 'The foundation, plus the plan to take it to market. Everything in Brand strategy, plus:',
-        items: ['90-day marketing roadmap', 'Content pillars and a monthly content plan', 'Channel plan: where to show up and how often',
-                'Launch or relaunch plan', 'KPIs to track, with a simple tracker', '2 follow-up calls in the first 90 days'] }
-    ]
-  },
-  growth: {
-    name: 'Business development',
-    headline: 'A clear plan to grow',
-    lead: 'I will help {c} find and win more of the right clients, in one of three packages{range}.',
-    context: 'Growth comes from a clear offer, the right price and a simple way to sell it. Each package looks at all three and ends in actions, not a report that sits in a drawer.',
-    pkgTitle: 'Three ways to grow',
-    pkgNote: 'An honest audit, a complete growth plan, or the plan with me beside you while it runs.',
-    needs: ['Your current prices, offers and recent sales numbers', 'Time with whoever handles sales and enquiries'],
-    steps: [['Discovery', 'A call and a questionnaire on the business, your clients, your numbers and your goals.'],
-            ['Audit', 'Your offer, pricing, channels and sales process, compared with the market.'],
-            ['Plan', 'The changes that will move the numbers, in order of impact.'],
-            ['Tools', 'The scripts, templates and trackers your team needs to carry the plan out.'],
-            ['Review', 'A walkthrough of the plan, and check-ins on the results where your package includes them.']],
-    packages: [
-      { name: 'Growth audit', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '1 round', time: '2 weeks',
-        tag: 'A clear look at what is working and what is not.',
-        items: ['Discovery call and business questionnaire', 'Review of your offer, pricing, channels and sales process', 'Competitor and market snapshot',
-                'Written report with the top 10 actions', '1-hour call to walk through the findings'] },
-      { name: 'Growth plan', rec: true, price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: '2 rounds', time: '4 weeks',
-        tag: 'A complete plan to win more of the right clients. Everything in the audit, plus:',
-        items: ['Ideal client profile', 'Offer design and package structure', 'Pricing recommendation', 'Sales process, scripts and follow-up templates',
-                'Proposal and pitch deck template', 'Partnership and outreach strategy', '90-day growth plan'] },
-      { name: 'Growth partner', price: { NGN: null, GBP: null, EUR: null, USD: null }, revisions: 'Ongoing', time: '3 months',
-        tag: 'The plan, plus me beside you while it runs. Everything in Growth plan, plus:',
-        items: ['Monthly strategy session for 3 months', 'Outreach and partnership introductions where I can', 'KPI tracker and a monthly review',
-                'Pitch and proposal reviews before they go out', 'WhatsApp support between sessions'] }
-    ]
-  }
-};
 var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 50 188 140.1" style="display:block;width:100%;height:auto"><polygon points="30.00,53.97 87.24,53.97 159.31,126.03 159.31,186.03 121.72,186.03 121.72,144.66 68.62,91.55 68.62,186.03 30.00,186.03" fill="#f2f0ec"/><polygon points="130.34,53.97 159.66,53.97 210.00,104.31 210.00,186.03 172.41,186.03 172.41,121.55 130.34,79.48" fill="#f2f0ec"/></svg>';
-var ORDER = ['strategy', 'brand', 'visual', 'growth'];
+
 
 /* ===================================================================== */
 
@@ -283,6 +159,7 @@ function render(d) {
   var cur = d.currency || CURRENCY[d.country] || 'USD';
   var keys = ORDER.filter(function (k) { return (d.services || []).indexOf(k) > -1; });
   if (!keys.length) keys = ['brand'];
+  keys = keys.slice(0, 1);   // each proposal covers only the service the client asked for
   var svc = keys.map(function (k) { return SERVICES[k]; });
   var brandName = short(d.company) || d.name || 'your brand';
   var c = short(d.company) || 'your brand';
@@ -303,7 +180,7 @@ function render(d) {
     return ' from ' + moneyText(Math.min.apply(null, v), cur) + ' to ' + moneyText(Math.max.apply(null, v), cur);
   };
   /* recommendation: budget band → package, otherwise the one marked rec */
-  var band = /not sure/i.test(d.budget || '') || !d.budget ? -1 : /under/i.test(d.budget) ? 0 : /\+\s*$/.test(d.budget) ? 2 : 1;
+  var band = budgetOptions(keys[0], cur).indexOf(String(d.budget || ''));
   var pick = svc.map(function (s) {
     var i = band > -1 ? band : s.packages.findIndex(function (p) { return p.rec; });
     return s.packages[Math.max(0, i)];
@@ -337,12 +214,14 @@ function render(d) {
   var headline = keys.length === 1 ? svc[0].headline : 'One partner, from strategy to launch';
   var lead = keys.length === 1 ? sub(svc[0].lead.replace('{range}', range(svc[0])))
     : 'This proposal covers ' + esc(label.slice(0, -1).join(', ') + ' and ' + label[label.length - 1]).toLowerCase().replace(/^./, function (x) { return x.toUpperCase(); }) + ' for ' + esc(c) + '. Each has three packages, so you can choose the level that fits.';
-  var ctx = svc.slice(0, 2).map(function (s) { return '<p class="p" style="margin-top:10px">' + sub(s.context) + '</p>'; }).join('');
+  var stage = (svc[0].stages || []).filter(function (x) { return x[0] === d.stage; })[0];
+  var ctx = (stage ? '<p class="p" style="margin-top:10px;color:var(--ink)">' + sub(stage[1]) + '</p>' : '') +
+            '<p class="p" style="margin-top:10px">' + sub(svc[0].context) + '</p>';
   var msg = String(d.message || '').trim();
   if (msg.length > 360) msg = msg.slice(0, 357).replace(/\s+\S*$/, '') + '…';
   pages.push(page('', chrome(n) + '<div class="content"><div class="ov">' +
     '<div><span class="k"><i>//</i>Overview</span><h2>' + esc(headline) + '</h2><p class="lead">' + lead + '</p>' + ctx +
-      (msg ? '<div class="quote"><span class="k">What you told me</span>' + esc(msg) + '</div>' : '') + '</div>' +
+      (msg || stage ? '<div class="quote"><span class="k">What you told me</span>' + (stage ? '<b style="font-weight:600">' + esc(stage[0]) + '.</b> ' : '') + esc(msg) + '</div>' : '') + '</div>' +
     '<div><img class="portrait" src="/images/proposal-portrait.jpg" alt="Nifemi Adeniran"></div>' +
     '<div class="about"><span class="k"><i>//</i>About MANNORR</span><h3>Nifemi Adeniran</h3>' +
       '<p class="p">MANNORR is Nifemi Adeniran, a brand designer and strategist based in Lagos and Dublin. For more than 8 years I have built identities, campaigns and design systems for businesses, creators, churches and media brands.</p>' +
@@ -482,7 +361,7 @@ function fail(text) {
   render({
     ref: 'DE-0000', name: q.get('name') || 'Ada Obi', company: q.get('company') || 'Kiln Coffee Co.',
     services: (q.get('demo') || 'brand').split(','), country: q.get('country') || 'Nigeria', currency: q.get('cur') || '',
-    budget: q.get('budget') || 'Not sure yet', timeline: q.get('timeline') || 'In 1 to 2 months',
+    budget: q.get('budget') || 'Not sure yet', stage: q.get('stage') || '', timeline: q.get('timeline') || 'In 1 to 2 months',
     message: q.get('message') != null ? q.get('message') : 'We are opening our second cafe in Lekki next year and want a brand that feels warm, local and premium, and works on cups, signage and Instagram.',
     date: new Date().toISOString()
   });

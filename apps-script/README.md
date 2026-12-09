@@ -95,7 +95,7 @@ and bump `?v=` on `BOOK_URL` in `assets/ereader.js`. Keep the key the same, or e
 
 When `PROPOSALS_LIVE` is `true` in `assets/site.js`, every design enquiry gets a tailored proposal PDF by email within a few minutes.
 
-- **Packages, prices and wording:** `proposal.html` (the `SERVICES` block). A price of `null` shows "Price on request".
+- **Packages, prices and wording:** `packages-data.js` (shared by the proposal and the form). One proposal per service: the client picks one service.
 - **Currency:** Nigeria ₦, United Kingdom £, Europe €, everywhere else $ (from "Where you're based").
 - **Preview any combination:** `mannorr.com/proposal?demo=brand,visual&country=Nigeria&company=Kiln+Coffee+Co.&name=Ada+Obi`
   (services: `strategy`, `brand`, `visual`, `growth`).
