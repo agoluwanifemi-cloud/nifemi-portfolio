@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Release · A release kit for independent artists · Case study by MANNORR</title>
-<meta name="description" content="Release is a concept product for independent artists: pre-save pages, a rollout plan, credits and splits, release-day stats and payouts in one place. A UX case study by Adeniran Oluwanifemi (MANNORR).">
-<meta name="theme-color" content="#0e0d0c">
+<title>Release · A release workspace for independent artists · Case study by MANNORR</title>
+<meta name="description" content="Release is a concept product for independent artists: a rollout plan, a fan pre-save page, credits and splits, release-day stats and payouts in one place. A UX case study by Adeniran Oluwanifemi (MANNORR).">
+<meta name="theme-color" content="#f5f3ef">
 <link rel="canonical" href="https://mannorr.com/release">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Release · A release kit for independent artists · Case study by MANNORR">
-<meta property="og:description" content="Pre-saves, rollout, splits, release day and payouts in one place. Desktop and mobile, research to prototype.">
+<meta property="og:title" content="Release · A release workspace for independent artists · Case study by MANNORR">
+<meta property="og:description" content="Rollout plan, fan page, splits, release day and payouts in one place. Desktop and mobile, from research to prototype.">
 <meta property="og:url" content="https://mannorr.com/release">
 <meta property="og:image" content="https://mannorr.com/release/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,293 +17,312 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mannorr.com/release/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/release/release.css?v=1">
-<script defer src="/release/release.js?v=1"></script>
+<link rel="preload" href="/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/release/release.css?v=2">
+<script defer src="/release/release.js?v=2"></script>
 </head>
 <body>
-<a class="skip" href="#a1">Skip to the case study</a>
+<a class="skip" href="#overview">Skip to the case study</a>
 
-<header class="top"><div class="w">
-  <a href="/works" aria-label="Back to MANNORR works"><svg viewBox="0 0 240 179"><polygon points="30,53.97 87.24,53.97 159.31,126.03 159.31,186.03 121.72,186.03 121.72,144.66 68.62,91.55 68.62,186.03 30,186.03" transform="translate(-26 -50)" fill="currentColor"/><polygon points="130.34,53.97 159.66,53.97 210,104.31 210,186.03 172.41,186.03 172.41,121.55 130.34,79.48" transform="translate(-26 -50)" fill="currentColor"/></svg>MANNORR · Works</a>
-  <a href="#prototype">Try the prototype ↓</a>
-</div></header>
+<header class="cs-top">
+  <div class="wrap">
+    <a class="cs-back" href="/works" aria-label="Back to MANNORR works"><svg viewBox="0 0 240 179"><polygon points="30,53.97 87.24,53.97 159.31,126.03 159.31,186.03 121.72,186.03 121.72,144.66 68.62,91.55 68.62,186.03 30,186.03" transform="translate(-26 -50)" fill="currentColor"/><polygon points="130.34,53.97 159.66,53.97 210,104.31 210,186.03 172.41,186.03 172.41,121.55 130.34,79.48" transform="translate(-26 -50)" fill="currentColor"/></svg><span>MANNORR · Works</span></a>
+    <nav class="cs-toc" aria-label="Case study sections">
+      <a href="#overview">Overview</a><a href="#context">Context</a><a href="#insights">Insights</a><a href="#people">People</a><a href="#journey">Journey</a><a href="#principles">Principles</a><a href="#structure">Flows</a><a href="#system">System</a><a href="#screens">Screens</a><a href="#prototype">Prototype</a><a href="#outcomes">Outcomes</a>
+    </nav>
+  </div>
+  <i class="cs-progress"></i>
+</header>
 
 <main>
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="vinyl" aria-hidden="true"><i></i></div>
-  <div class="w">
-    <span class="mono" style="color:var(--mut)">Concept project · Product design case study · 2026</span>
-    <h1 class="disp hero-title">Release<span>.</span></h1>
-    <div class="hero-row">
-      <p class="hero-lede">Everything an independent artist does around a new song, from pre-saves to payouts, in one place.</p>
-      <dl class="hero-meta">
-        <div><dt>Role</dt><dd>Research, UX, UI</dd></div>
-        <div><dt>Platforms</dt><dd>Web app, iOS, fan pages</dd></div>
-        <div><dt>Timeline</dt><dd>6 weeks, solo</dd></div>
-        <div><dt>Year</dt><dd>2026</dd></div>
-      </dl>
-    </div>
-    <div class="hero-devices" aria-hidden="true">
-      <span data-laptop="overview" data-s=".82"></span>
-      <span data-phone="presave" data-s=".72"></span>
-    </div>
-  </div>
-</section>
-<div class="marq" aria-hidden="true"><div><span>Pre-save</span><span>Rollout plan</span><span>Credits and splits</span><span>Release day</span><span>Fans</span><span>Payouts</span><span>Pre-save</span><span>Rollout plan</span><span>Credits and splits</span><span>Release day</span><span>Fans</span><span>Payouts</span></div></div>
-
-<!-- ================= SIDE A ================= -->
-<section class="side"><div class="w">
-  <h2 class="disp">Side <span>A</span></h2>
-  <p class="mono" style="color:var(--mut);margin-top:14px">The research</p>
-  <ol class="tracklist">
-    <li><a href="#a1"><span class="n">A1</span><span class="t">The problem</span><span class="d">1:20</span></a></li>
-    <li><a href="#a2"><span class="n">A2</span><span class="t">Why now</span><span class="d">0:50</span></a></li>
-    <li><a href="#a3"><span class="n">A3</span><span class="t">What artists use today</span><span class="d">1:10</span></a></li>
-    <li><a href="#a4"><span class="n">A4</span><span class="t">Four insights</span><span class="d">1:30</span></a></li>
-    <li><a href="#a5"><span class="n">A5</span><span class="t">Who it is for</span><span class="d">1:00</span></a></li>
-    <li><a href="#a6"><span class="n">A6</span><span class="t">A release, day by day</span><span class="d">1:40</span></a></li>
-  </ol>
-  <p style="margin-top:28px;font-size:14px;color:var(--mut);max-width:62ch">Release is a concept. The industry data is real and cited at the end. The people are proto-personas, not interview subjects, and the numbers inside the product are illustrative.</p>
-</div></section>
-
-<section class="trk cream" id="a1" data-track="The problem" data-no="A1">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">A1<b>01</b></div><div><h2>A song is ready. The release is chaos.</h2><p>An independent artist releasing a single juggles a distributor, a pre-save link, a content calendar, a WhatsApp list, split sheets, and five stores' stats. None of these tools talk to each other.</p></div></div>
-    <div class="indent"><div class="liner rv">
-      <div><span class="mono">Problem</span><h3>Twelve tools for one song</h3><p>Every task lives in a different place, so the artist spends release month copying links and chasing people instead of making music and talking to fans.</p></div>
-      <div><span class="mono">Solution</span><h3>One release room</h3><p>Release brings the plan, the fan page, credits, splits, release-day stats and payouts into one workspace on desktop, with a phone app for the moments that matter.</p></div>
-      <div><span class="mono">The real design problem</span><h3>Momentum</h3><p>Most songs disappear. The design has to keep an artist doing the next right thing every day for 30 days, and make release day feel like an event.</p></div>
-    </div></div>
-  </div>
-</section>
-
-<section class="trk" id="a2" data-track="Why now" data-no="A2">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">A2<b>02</b></div><div><h2>Why now</h2><p>More music than ever, more money for Nigerian artists than ever, and less attention per song.</p></div></div>
-    <div class="eq rv-eq">
-      <div class="sc"><div class="bar" style="height:150px"></div><b>106K</b><p>New tracks uploaded to streaming services every day in 2025.</p><a href="https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end" target="_blank" rel="noopener">Luminate via MBW ↗</a></div>
-      <div class="sc"><div class="bar" style="height:220px"></div><b>~50%</b><p>Of all tracks on streaming, 120.5 million, got fewer than 10 plays in 2025.</p><a href="https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end" target="_blank" rel="noopener">Luminate via MBW ↗</a></div>
-      <div class="sc"><div class="bar" style="height:280px"></div><b>₦60BN+</b><p>Paid by Spotify to Nigerian artists in 2025, from 30.3 billion streams.</p><a href="https://techcabal.com/2026/03/16/spotify-payouts-show-nigerian-artists-earned-about-%E2%82%A62-per-stream-in-2025/" target="_blank" rel="noopener">Spotify via TechCabal ↗</a></div>
-      <div class="sc"><div class="bar" style="height:90px"></div><b>~₦2</b><p>Average earned per stream. Splits and payouts need to be exact, because every naira counts.</p><a href="https://techcabal.com/2026/03/16/spotify-payouts-show-nigerian-artists-earned-about-%E2%82%A62-per-stream-in-2025/" target="_blank" rel="noopener">TechCabal ↗</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="trk cream" id="a3" data-track="What artists use today" data-no="A3">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">A3<b>03</b></div><div><h2>What artists use today</h2><p>Each tool does one job well. The artist is the glue between them.</p></div></div>
-    <div class="cmpg rv">
-      <div><h4>Distributors</h4><ul><li class="y">Deliver to stores</li><li class="y">Basic stats</li><li>Splits on some plans</li><li>No rollout plan</li></ul><span class="tag">Gets it into stores</span></div>
-      <div><h4>Pre-save link tools</h4><ul><li class="y">Fan landing page</li><li class="y">Pre-save counts</li><li>No release plan</li><li>No payouts</li></ul><span class="tag">Gets fans waiting</span></div>
-      <div><h4>Spreadsheets and notes</h4><ul><li class="y">Content calendar</li><li>Manual, easy to forget</li><li>No reminders</li></ul><span class="tag">Holds the plan</span></div>
-      <div><h4>WhatsApp</h4><ul><li class="y">Talks to fans and team</li><li>Split agreements in chats</li><li>Nothing is tracked</li></ul><span class="tag">Holds the people</span></div>
-      <div class="us"><h4>Release</h4><ul><li>Fan page and pre-saves</li><li>A 30-day plan with daily nudges</li><li>Credits and splits, signed</li><li>Release-day live view</li><li>Payouts to every bank account</li></ul><span class="tag">One release room</span></div>
-    </div>
-    <div class="indent" style="margin-top:48px"><div class="prose rv"><p><b>How I would validate it:</b> a survey of independent artists in Lagos and Accra, interviews with three producers about how they get paid, and shadowing one artist through a real release month.</p></div></div>
-  </div>
-</section>
-
-<section class="trk cue" id="a4" data-track="Four insights" data-no="A4">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">A4<b>04</b></div><div><h2>Four insights</h2></div></div>
-    <div class="ins rv">
-      <div><b class="n">01</b><h3>The work starts a month before the song.</h3><p>Pitching, teasers and pre-saves all happen before release day, when there are no stats to look at. <em>So: a plan with one clear task a day.</em></p></div>
-      <div><b class="n">02</b><h3>Fans live on WhatsApp.</h3><p>Not every fan uses Spotify or wants another email. Many will happily get one message when the song drops. <em>So: WhatsApp reminders next to every pre-save button.</em></p></div>
-      <div><b class="n">03</b><h3>Splits are agreed in chats and forgotten.</h3><p>Producers and co-writers chase payments months later, and relationships suffer. <em>So: splits signed before release, paid automatically.</em></p></div>
-      <div><b class="n">04</b><h3>Release day is over in a blink.</h3><p>The first 24 hours decide playlists and momentum, and the artist is refreshing five apps. <em>So: one live view, with what to do next.</em></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="trk" id="a5" data-track="Who it is for" data-no="A5">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">A5<b>05</b></div><div><h2>Who it is for</h2><p>Two proto-personas built from the desk research. Assumptions to test, not people I interviewed.</p></div></div>
-    <div class="posters">
-      <article class="poster a rv"><span class="big">Ayo</span><span class="role">27 · Independent artist · Lagos · 2nd single</span>
-        <blockquote>"I spent four years on this song. I can't let it disappear in a week."</blockquote>
-        <div class="cols"><div><b>Goals</b><ul><li>Real momentum on release day</li><li>Grow a fan list she owns</li><li>Pay her team fairly</li></ul></div><div><b>Frustrations</b><ul><li>Too many tools and logins</li><li>No idea what to post when</li><li>Stats arrive days late</li></ul></div></div></article>
-      <article class="poster b rv"><span class="big">Dayo</span><span class="role">33 · Producer · Works with 12 artists</span>
-        <blockquote>"I find out a song I produced is out from Instagram, and my split is a voice note."</blockquote>
-        <div class="cols"><div><b>Goals</b><ul><li>Agreed splits in writing</li><li>Paid without chasing</li><li>Credited on every store</li></ul></div><div><b>Frustrations</b><ul><li>Verbal deals</li><li>Payments months late</li><li>Missing credits</li></ul></div></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="trk" id="a6" data-track="A release, day by day" data-no="A6" style="padding-top:40px">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">A6<b>06</b></div><div><h2>A release, day by day</h2><p>Ayo's release month today, the mood curve, and where Release changes it.</p></div></div>
-    <div class="tl-scroll rv"><div class="tl">
-      <div class="tl-wave"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 70 C80 70 120 40 200 44 S360 96 400 92 S560 50 600 54 S760 100 800 96 S960 14 1000 20 S1160 86 1200 82" fill="none" stroke="#ff5a1f" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M0 70 C80 70 120 40 200 44 S360 96 400 92 S560 50 600 54 S760 100 800 96 S960 14 1000 20 S1160 86 1200 82 L1200 120 L0 120Z" fill="rgba(255,90,31,.12)"/></svg></div>
-      <div class="tl-days">
-        <div><span class="d">D−30</span><h4>Song is mastered</h4><p>Excited. Uploads to a distributor, picks a date.</p><p class="fix"><b>RELEASE</b>Builds a 30-day plan from the date.</p></div>
-        <div><span class="d">D−21</span><h4>Cover reveal</h4><p>Makes a pre-save link in another tool, posts it once.</p><p class="fix"><b>RELEASE</b>Fan page with pre-saves and WhatsApp.</p></div>
-        <div><span class="d">D−14</span><h4>Quiet middle</h4><p>Doesn't know what to post. Momentum drops.</p><p class="fix"><b>RELEASE</b>One task a day, with captions ready.</p></div>
-        <div><span class="d">D−3</span><h4>Splits panic</h4><p>Realises the co-writer never agreed a percentage.</p><p class="fix"><b>RELEASE</b>Splits signed weeks earlier.</p></div>
-        <div><span class="d">D0</span><h4>Release day</h4><p>Refreshes five apps, posts, refreshes again.</p><p class="fix"><b>RELEASE</b>One live view, fans reminded at midnight.</p></div>
-        <div><span class="d">D+30</span><h4>Payday</h4><p>Pays the producer by hand, maybe.</p><p class="fix"><b>RELEASE</b>Everyone paid their share automatically.</p></div>
+<section class="cs-hero" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="cs-hero-grid" style="align-items:end">
+      <div>
+        <span class="tag"><i></i>Concept project · UX case study · 2026</span>
+        <h1>Release<span>.</span></h1>
       </div>
-    </div></div>
-  </div>
-</section>
-
-<!-- ================= SIDE B ================= -->
-<section class="side" style="padding-top:60px"><div class="w">
-  <h2 class="disp">Side <span>B</span></h2>
-  <p class="mono" style="color:var(--mut);margin-top:14px">The design</p>
-  <ol class="tracklist">
-    <li><a href="#b1"><span class="n">B1</span><span class="t">Principles</span><span class="d">0:50</span></a></li>
-    <li><a href="#b2"><span class="n">B2</span><span class="t">Flows and structure</span><span class="d">1:00</span></a></li>
-    <li><a href="#b3"><span class="n">B3</span><span class="t">Wireframes</span><span class="d">0:40</span></a></li>
-    <li><a href="#b4"><span class="n">B4</span><span class="t">Design system</span><span class="d">0:50</span></a></li>
-    <li><a href="#b5"><span class="n">B5</span><span class="t">The product</span><span class="d">2:30</span></a></li>
-    <li><a href="#b6"><span class="n">B6</span><span class="t">Before and after</span><span class="d">0:50</span></a></li>
-    <li><a href="#prototype"><span class="n">B7</span><span class="t">Play it: the prototype</span><span class="d">∞</span></a></li>
-    <li><a href="#b8"><span class="n">B8</span><span class="t">Outcomes and liner notes</span><span class="d">1:10</span></a></li>
-  </ol>
-</div></section>
-
-<section class="trk lav" id="b1" data-track="Principles" data-no="B1">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">B1<b>07</b></div><div><h2>Four rules</h2><p>Every screen had to pass these.</p></div></div>
-    <div class="rules">
-      <div class="rv"><b>01</b><h3>One thing today</h3><p>The home screen always says what to do next. A month of tasks, but only one at a time.</p></div>
-      <div class="rv"><b>02</b><h3>Fans first, then stats</h3><p>The fan page is the product too. It has to load fast on a cheap phone and work for people who don't use Spotify.</p></div>
-      <div class="rv"><b>03</b><h3>Everyone gets credit</h3><p>Credits and splits are part of the release, not paperwork after it. Nobody is paid until everyone agrees.</p></div>
-      <div class="rv"><b>04</b><h3>Make release day loud</h3><p>Big numbers, live updates and a share card, so the artist feels the moment and can act on it.</p></div>
+      <div>
+        <p class="lede" style="max-width:26ch">One workspace for everything an independent artist does around a new song, from the first teaser to the last payout.</p>
+        <dl class="cs-meta" style="max-width:none">
+          <div><dt>Role</dt><dd>Research, product and UX design, UI</dd></div>
+          <div><dt>Platforms</dt><dd>Web app, iOS app, fan pages</dd></div>
+          <div><dt>Timeline</dt><dd>6 weeks, solo</dd></div>
+          <div><dt>Tools</dt><dd>Figma, HTML and CSS prototype</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="r-hero" aria-hidden="true">
+      <span data-laptop="overview" data-s=".92"></span>
+      <span data-phone="presave" data-s=".66"></span>
     </div>
   </div>
 </section>
 
-<section class="trk cream" id="b2" data-track="Flows and structure" data-no="B2">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">B2<b>08</b></div><div><h2>Flows and structure</h2><p>The release flow for the artist, and the one fans see.</p></div></div>
-    <div class="flowbox rv">
-      <svg viewBox="0 0 1100 300" role="img" aria-label="Artist flow: add song and date, Release builds a plan, set up fan page, add credits and splits, everyone signs, release day, payouts. Fan flow: open link, pre-save or WhatsApp reminder, song lands in library on release day.">
-        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8f877c"/></marker></defs>
-        <g font-family="DM Mono, monospace" font-size="11" fill="#8f877c"><text x="10" y="28">ARTIST</text><text x="10" y="196">FAN</text></g>
+<section class="cs-sec" id="overview">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">01 · Overview</span><div><h2>The song is ready. The release is chaos.</h2>
+      <p>An independent artist releasing a single juggles a distributor, a pre-save link, a content calendar, a WhatsApp list, split agreements and five stores' stats. None of these tools talk to each other.</p></div></div>
+    <div class="cs-body">
+      <div class="ov-grid">
+        <div class="ov-card rv"><span class="kicker">Problem</span><h3>Too many tools for one song</h3><p>Every task lives somewhere different, so release month goes on copying links and chasing people instead of making music and talking to fans.</p></div>
+        <div class="ov-card rv"><span class="kicker">Solution</span><h3>One release workspace</h3><p>The plan, the fan page, credits, splits, release-day stats and payouts in one place: on desktop for planning, on the phone for the moments that move fast.</p></div>
+        <div class="ov-card rv"><span class="kicker">The real design problem</span><h3>Keeping momentum</h3><p>Most songs disappear in a week. The product has to keep the artist doing the next right thing every day, and make release day count.</p></div>
+      </div>
+      <p class="cs-note" style="margin-top:28px">Release is a concept. The industry data is real and cited. The people are proto-personas, not interview subjects, and the artist, song and numbers in the product are illustrative.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec dark" id="context">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">02 · Context</span><div><h2>Why now</h2><p>More music than ever, more money for Nigerian artists than ever, and less attention for each song.</p></div></div>
+    <div class="cs-body">
+      <div class="stats">
+        <div class="stat rv"><b>106k</b><p>New tracks uploaded to streaming services every day in 2025.</p><a href="https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end" target="_blank" rel="noopener">Luminate via MBW ↗</a></div>
+        <div class="stat rv"><b>~50%</b><p>Of all tracks on streaming, 120.5 million, got fewer than 10 plays in 2025.</p><a href="https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end" target="_blank" rel="noopener">Luminate via MBW ↗</a></div>
+        <div class="stat rv"><b>₦60bn+</b><p>Paid by Spotify to Nigerian artists in 2025, from 30.3 billion streams.</p><a href="https://techcabal.com/2026/03/16/spotify-payouts-show-nigerian-artists-earned-about-%E2%82%A62-per-stream-in-2025/" target="_blank" rel="noopener">Spotify via TechCabal ↗</a></div>
+        <div class="stat rv"><b>~₦2</b><p>Earned per stream on average, so splits and payouts have to be exact.</p><a href="https://techcabal.com/2026/03/16/spotify-payouts-show-nigerian-artists-earned-about-%E2%82%A62-per-stream-in-2025/" target="_blank" rel="noopener">TechCabal ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="research">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">03 · Research</span><div><h2>What artists use today</h2><p>Each tool does one job well. The artist is the glue between them.</p></div></div>
+    <div class="cs-body">
+      <div class="tbl-scroll rv"><table class="cmp">
+        <thead><tr><th>Option</th><th>Gets it to stores</th><th>Fan page and pre-saves</th><th>A plan for the month</th><th>Splits, signed</th><th>Release-day view</th></tr></thead>
+        <tbody>
+          <tr><th>Distributors</th><td class="yes">Yes</td><td>Some</td><td class="no">No</td><td>On some plans</td><td class="no">Days later</td></tr>
+          <tr><th>Pre-save link tools</th><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+          <tr><th>Spreadsheets and notes</th><td class="no">No</td><td class="no">No</td><td>Manual</td><td>Manual</td><td class="no">No</td></tr>
+          <tr><th>WhatsApp</th><td class="no">No</td><td>Broadcasts</td><td class="no">No</td><td>In chats</td><td class="no">No</td></tr>
+          <tr class="us"><th>Release</th><td>Connects to yours</td><td class="yes">With WhatsApp reminders</td><td class="yes">One task a day</td><td class="yes">Signed and paid</td><td class="yes">Live</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose rv" style="margin-top:40px"><p><strong>How I would validate it:</strong> a survey of independent artists in Lagos and Accra, interviews with three producers about how they get paid, and shadowing one artist through a real release month.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="insights" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">04 · Insights</span><div><h2>Four things the design has to answer</h2></div></div>
+    <div class="cs-body">
+      <div class="ins">
+        <div class="ins-card rv"><span class="n">01</span><h3>The work starts a month before the song.</h3><p>Pitching, teasers and pre-saves happen before release day, when there are no stats to look at.</p><p class="so"><b>So:</b> a 30-day plan built from the release date, with one task a day.</p></div>
+        <div class="ins-card rv"><span class="n">02</span><h3>Many fans live on WhatsApp, not Spotify.</h3><p>Plenty of fans don't use a streaming app yet, but will happily get one message when the song drops.</p><p class="so"><b>So:</b> "Remind me on WhatsApp" next to every store button.</p></div>
+        <div class="ins-card rv"><span class="n">03</span><h3>Splits are agreed in chats and forgotten.</h3><p>Producers and co-writers chase payments for months, and working relationships suffer.</p><p class="so"><b>So:</b> splits signed before release, then paid automatically.</p></div>
+        <div class="ins-card rv"><span class="n">04</span><h3>Release day is over fast.</h3><p>The first 24 hours shape playlists and momentum, while the artist refreshes five apps.</p><p class="so"><b>So:</b> one live view, with what to do next.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="people">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">05 · People</span><div><h2>Who it is for</h2><p>Two proto-personas built from the desk research. Assumptions to test, not people I interviewed.</p></div></div>
+    <div class="cs-body">
+      <div class="personas">
+        <article class="persona rv">
+          <div class="persona-top"><span class="avatar" style="background:var(--cue)">A</span><div><h3>Ayo, 27</h3><p>Independent artist · Lagos · Second single</p></div></div>
+          <div class="persona-body">
+            <blockquote>"I spent four years on this song. I can't let it disappear in a week."</blockquote>
+            <div><span class="kicker">Goals</span><ul class="goals" style="margin-top:10px"><li>Real momentum on release day</li><li>A fan list she owns</li><li>Pay her team fairly</li></ul></div>
+            <div><span class="kicker">Frustrations</span><ul class="pains" style="margin-top:10px"><li>Too many tools and logins</li><li>No idea what to post when</li><li>Stats arrive days late</li></ul></div>
+            <div class="persona-tags"><span>iPhone and laptop</span><span>Instagram first</span><span>Self-managed</span></div>
+          </div>
+        </article>
+        <article class="persona rv">
+          <div class="persona-top"><span class="avatar" style="background:#111">D</span><div><h3>Dayo, 33</h3><p>Producer · Works with 12 artists</p></div></div>
+          <div class="persona-body">
+            <blockquote>"I find out a song I produced is out from Instagram, and my split is a voice note."</blockquote>
+            <div><span class="kicker">Goals</span><ul class="goals" style="margin-top:10px"><li>Agreed splits in writing</li><li>Paid without chasing</li><li>Credited on every store</li></ul></div>
+            <div><span class="kicker">Frustrations</span><ul class="pains" style="margin-top:10px"><li>Verbal deals</li><li>Payments months late</li><li>Missing credits</li></ul></div>
+            <div class="persona-tags"><span>Android</span><span>Studio all day</span><span>WhatsApp</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="journey">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">06 · Journey</span><div><h2>A release month today</h2><p>Ayo's month from master to payday, and where Release steps in.</p></div></div>
+    <div class="journey-scroll rv"><div class="journey">
+      <div class="jr stages"><span>Stage</span><span>30 days out</span><span>Cover reveal</span><span>The quiet middle</span><span>Release day</span><span>Payday</span></div>
+      <div class="jr"><span>Doing</span><span>Uploads to a distributor, picks a date</span><span>Makes a pre-save link in another tool</span><span>Posts when she remembers</span><span>Refreshes five apps</span><span>Pays the producer by hand, maybe</span></div>
+      <div class="jr"><span>Thinking</span><span>"This is the one."</span><span>"Did anyone see it?"</span><span>"What do I post today?"</span><span>"Is this good?"</span><span>"How much do I owe Dayo?"</span></div>
+      <div class="jr feel"><span class="lbl" style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper-2);padding:18px">Feeling</span>
+        <span class="curve"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ea580c" stop-opacity=".18"/><stop offset="1" stop-color="#ea580c" stop-opacity="0"/></linearGradient></defs>
+          <line x1="0" x2="1000" y1="60" y2="60" stroke="#e0dbd2" stroke-dasharray="4 6"/>
+          <path d="M100 30 C200 30 220 54 300 56 S420 98 500 100 S640 50 700 44 S820 96 900 94 L900 120 L100 120Z" fill="url(#fg)"/>
+          <path d="M100 30 C200 30 220 54 300 56 S420 98 500 100 S640 50 700 44 S820 96 900 94" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></div>
+      <div class="jr opp"><span>Release</span><span>Builds a 30-day plan from the date</span><span>A fan page with pre-saves and WhatsApp</span><span>One task a day, captions ready</span><span>One live view, fans reminded at midnight</span><span>Everyone paid their share</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="cs-sec leaf" id="principles">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">07 · Principles</span><div><h2>Four rules for every screen</h2></div></div>
+    <div class="princ">
+      <div class="pr rv"><b>01</b><h3>One thing today</h3><p>The overview always says what to do next. A month of work, shown one task at a time.</p></div>
+      <div class="pr rv"><b>02</b><h3>Fans first</h3><p>The fan page is part of the product. It must load fast on a cheap phone and work for people without a streaming app.</p></div>
+      <div class="pr rv"><b>03</b><h3>Everyone gets credit</h3><p>Credits and splits are part of the release, not paperwork after it.</p></div>
+      <div class="pr rv"><b>04</b><h3>Right device, right moment</h3><p>Planning happens at a desk. Release day happens on the phone. Each gets the screens it needs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="structure">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">08 · Flows</span><div><h2>Two journeys, one release</h2><p>The artist's flow on desktop, and the fan's flow on the phone.</p></div></div>
+    <div class="flow-wrap rv">
+      <svg viewBox="0 0 1100 300" role="img" aria-label="Artist flow: song and date, 30-day plan, fan page, credits and splits, all signed, release day, payouts. Fan flow: opens link, pre-save, WhatsApp reminder, in library at midnight.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#9c978f"/></marker></defs>
+        <g font-family="DM Mono, monospace" font-size="11" fill="#6e6a64"><text x="10" y="28">ARTIST · DESKTOP</text><text x="10" y="196">FAN · PHONE</text></g>
         <g font-family="Inter Tight, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
-          <g fill="#fff" stroke="#ddd4c5" stroke-width="1.5"><rect x="10" y="44" width="130" height="56" rx="16"/><rect x="170" y="44" width="130" height="56" rx="16"/><rect x="330" y="44" width="130" height="56" rx="16"/><rect x="490" y="44" width="130" height="56" rx="16"/><rect x="810" y="44" width="130" height="56" rx="16"/><rect x="10" y="212" width="130" height="56" rx="16"/><rect x="170" y="212" width="170" height="56" rx="16"/><rect x="370" y="212" width="170" height="56" rx="16"/></g>
-          <polygon points="715,36 765,72 715,108 665,72" fill="#ffe6dc" stroke="#ff5a1f" stroke-width="1.5"/>
-          <rect x="970" y="44" width="120" height="56" rx="16" fill="#0e0d0c"/><rect x="570" y="212" width="170" height="56" rx="16" fill="#ff5a1f"/>
-          <g fill="#0e0d0c"><text x="75" y="77">Song and date</text><text x="235" y="77">30-day plan</text><text x="395" y="77">Fan page</text><text x="555" y="77">Credits, splits</text><text x="875" y="77">Release day</text><text x="75" y="245">Opens link</text><text x="255" y="245">Pre-save</text><text x="455" y="245">WhatsApp reminder</text><text x="655" y="245">In library at 00:00</text></g>
-          <text x="715" y="76" font-size="12" fill="#d9430f">All signed?</text><text x="1030" y="77" fill="#f2ede4">Payouts</text>
+          <g fill="#fff" stroke="#cdc6ba" stroke-width="1.5"><rect x="10" y="44" width="130" height="56" rx="16"/><rect x="170" y="44" width="130" height="56" rx="16"/><rect x="330" y="44" width="130" height="56" rx="16"/><rect x="490" y="44" width="130" height="56" rx="16"/><rect x="810" y="44" width="130" height="56" rx="16"/><rect x="10" y="212" width="130" height="56" rx="16"/><rect x="170" y="212" width="170" height="56" rx="16"/><rect x="370" y="212" width="170" height="56" rx="16"/></g>
+          <polygon points="715,36 765,72 715,108 665,72" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+          <rect x="970" y="44" width="120" height="56" rx="16" fill="#111"/><rect x="570" y="212" width="170" height="56" rx="16" fill="#ea580c"/>
+          <g fill="#111"><text x="75" y="77">Song and date</text><text x="235" y="77">30-day plan</text><text x="395" y="77">Fan page</text><text x="555" y="77">Credits, splits</text><text x="875" y="77">Release day</text><text x="75" y="245">Opens link</text><text x="255" y="245">Pre-save</text><text x="455" y="245">WhatsApp reminder</text><text x="655" y="245">In library at 00:00</text></g>
+          <text x="715" y="76" font-size="12" fill="#c2410c">All signed?</text><text x="1030" y="77" fill="#fff">Payouts</text>
         </g>
-        <g stroke="#8f877c" stroke-width="1.5" fill="none" marker-end="url(#ar)"><path d="M140 72H166"/><path d="M300 72H326"/><path d="M460 72H486"/><path d="M620 72H661"/><path d="M765 72H806"/><path d="M940 72H966"/><path d="M715 108V140H555V104"/><path d="M140 240H166"/><path d="M340 240H366"/><path d="M540 240H566"/><path d="M395 100V150Q395 175 120 175Q75 175 75 208" stroke-dasharray="4 4"/></g>
-        <g font-family="DM Mono, monospace" font-size="11" fill="#8f877c"><text x="770" y="64">Yes</text><text x="600" y="134">No: remind them</text><text x="200" y="168">Shares the link</text></g>
+        <g stroke="#9c978f" stroke-width="1.5" fill="none" marker-end="url(#ar)"><path d="M140 72H166"/><path d="M300 72H326"/><path d="M460 72H486"/><path d="M620 72H661"/><path d="M765 72H806"/><path d="M940 72H966"/><path d="M715 108V140H555V104"/><path d="M140 240H166"/><path d="M340 240H366"/><path d="M540 240H566"/><path d="M395 100V150Q395 175 120 175Q75 175 75 208" stroke-dasharray="4 4"/></g>
+        <g font-family="DM Mono, monospace" font-size="11" fill="#6e6a64"><text x="770" y="64">Yes</text><text x="600" y="134">No: remind them</text><text x="200" y="168">Shares the link</text></g>
       </svg>
     </div>
-    <div class="ia">
-      <div class="rv"><h4><i>01</i>Overview</h4><ul><li>Countdown</li><li>Pre-saves and reminders</li><li>Checklist</li><li>Top cities</li></ul></div>
-      <div class="rv"><h4><i>02</i>Plan</h4><ul><li>30-day timeline</li><li>Today's task</li><li>Caption drafts</li><li>Who we're waiting on</li></ul></div>
-      <div class="rv"><h4><i>03</i>Fans</h4><ul><li>Fan page</li><li>WhatsApp list</li><li>Top sharers</li><li>Cities</li></ul></div>
-      <div class="rv"><h4><i>04</i>Splits</h4><ul><li>Credits</li><li>Shares</li><li>Signatures</li><li>Bank details</li></ul></div>
-      <div class="rv"><h4><i>05</i>Live and money</h4><ul><li>Release-day view</li><li>By platform</li><li>Earnings</li><li>Payouts</li></ul></div>
+    <div class="ia five">
+      <div class="ia-col rv"><h4><i>1</i>Overview</h4><ul><li>Countdown</li><li>Pre-saves, reminders</li><li>Checklist</li><li>Top cities</li></ul></div>
+      <div class="ia-col rv"><h4><i>2</i>Plan</h4><ul><li>30-day timeline</li><li>Today's task</li><li>Captions</li><li>Waiting on</li></ul></div>
+      <div class="ia-col rv"><h4><i>3</i>Fans</h4><ul><li>Fan page</li><li>WhatsApp list</li><li>Sharers</li><li>Cities</li></ul></div>
+      <div class="ia-col rv"><h4><i>4</i>Splits</h4><ul><li>Credits</li><li>Shares</li><li>Signatures</li><li>Bank details</li></ul></div>
+      <div class="ia-col rv"><h4><i>5</i>Live and money</h4><ul><li>Release day</li><li>By store</li><li>Earnings</li><li>Payouts</li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="trk bone" id="b3" data-track="Wireframes" data-no="B3">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">B3<b>09</b></div><div><h2>Wireframes</h2><p>Desktop is where artists plan. Mobile is where fans arrive and where release day happens.</p></div></div>
-    <div class="wires">
-      <div class="rv"><div class="wf-lap"><div class="sbx"></div><div class="mn"><div class="wf-row"><div class="wf-b" style="flex:1;height:44px;background:#d6cfc3;border:0"></div><div class="wf-b" style="width:90px;height:44px"></div></div><div class="wf-row"><div class="wf-b" style="flex:1.4;height:84px;background:#2a2724;border:0"></div><div class="wf-b" style="flex:1;height:84px"></div><div class="wf-b" style="flex:1;height:84px"></div><div class="wf-b" style="flex:1;height:84px"></div></div><div class="wf-row" style="min-height:0"><div class="wf-b" style="flex:1.6"></div><div class="wf-b" style="flex:1"></div></div></div></div><p class="wf-cap"><b>Overview, desktop</b>Countdown first, then the three numbers that matter, then the chart and checklist.</p></div>
-      <div class="rv"><div class="wf-ph"><div class="wf-b" style="aspect-ratio:1;background:#d6cfc3;border:0"></div><div class="wf-b" style="height:18px;width:60%"></div><div class="wf-row"><div class="wf-b" style="flex:1;height:34px;background:#2a2724;border:0"></div><div class="wf-b" style="flex:1;height:34px;background:#2a2724;border:0"></div><div class="wf-b" style="flex:1;height:34px;background:#2a2724;border:0"></div></div><div class="wf-b" style="height:40px"></div><div class="wf-b" style="height:40px"></div><div class="wf-b" style="height:40px;background:#9a948b;border:0"></div></div><p class="wf-cap"><b>Fan page, mobile</b>Cover, countdown, one tap per store.</p></div>
+<section class="cs-sec" id="wireframes" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">09 · Wireframes</span><div><h2>Structure before style</h2><p>Desktop for planning, phone for fans and release day.</p></div></div>
+    <div class="wires2">
+      <div class="rv"><div class="r-wire"><div class="sbx"></div><div class="mn"><div class="wrow"><div class="wb" style="flex:1;height:40px;background:#dcdcdc;border:0"></div><div class="wb" style="width:90px;height:40px"></div></div><div class="wrow"><div class="wb" style="flex:1.4;height:80px;background:#2b2b2b;border:0"></div><div class="wb" style="flex:1;height:80px"></div><div class="wb" style="flex:1;height:80px"></div><div class="wb" style="flex:1;height:80px"></div></div><div class="wrow"><div class="wb" style="flex:1.6"></div><div class="wb" style="flex:1"></div></div></div></div><p class="wire-cap"><b>Overview, desktop</b>Countdown, the three numbers that matter, then the chart and checklist.</p></div>
+      <div class="rv"><div class="wire"><div class="blk" style="aspect-ratio:1;background:#d9d9d9;border:0"></div><div class="bar" style="width:60%;height:14px"></div><div class="row"><div class="blk" style="flex:1;height:30px;background:#2b2b2b;border:0"></div><div class="blk" style="flex:1;height:30px;background:#2b2b2b;border:0"></div><div class="blk" style="flex:1;height:30px;background:#2b2b2b;border:0"></div></div><div class="blk" style="height:36px"></div><div class="blk" style="height:36px"></div><div class="btn"></div></div><p class="wire-cap"><b>Fan page, phone</b>Cover, countdown, one tap per store.</p></div>
     </div>
   </div>
 </section>
 
-<section class="trk" id="b4" data-track="Design system" data-no="B4">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">B4<b>10</b></div><div><h2>Design system</h2><p>A studio look: warm paper for planning, black for release day, and one loud orange for anything that needs action.</p></div></div>
-    <div class="dsx">
-      <div class="rv"><h3>Colour</h3><div class="chipset">
-        <div style="background:#ff5a1f;color:#0e0d0c">Cue<span>#FF5A1F</span></div><div style="background:#0e0d0c;color:#f2ede4;box-shadow:inset 0 0 0 1px #333">Booth<span>#0E0D0C</span></div><div style="background:#faf7f2;color:#0e0d0c">Paper<span>#FAF7F2</span></div>
-        <div style="background:#c9bcff;color:#0e0d0c">Lavender<span>#C9BCFF</span></div><div style="background:#ffc94a;color:#0e0d0c">Gold<span>#FFC94A</span></div><div style="background:#3fd0a0;color:#0e0d0c">Signed<span>#3FD0A0</span></div></div></div>
-      <div class="type rv"><h3>Type</h3><div class="tsp">
-        <div><span>Display</span><b style="font-family:var(--disp);font-weight:400;font-size:64px;line-height:.9">48,210</b></div>
-        <div><span>Title 32</span><b style="font-size:32px;font-weight:600;letter-spacing:-.035em">Morning Light is out</b></div>
-        <div><span>Body 14</span><span style="font:14px var(--sans);color:#0e0d0c">Kemi hasn't signed her split yet.</span></div>
-        <div><span>Mono 11</span><span style="font:11px var(--mono);letter-spacing:.1em;color:#7a7369">D−15 · RELEASE ROOM</span></div></div></div>
-      <div class="comps rv"><span class="r-btn or">+ Add task</span><span class="r-btn cue">Open plan</span><span class="r-btn">Export credits</span><span class="st ok">✓ Signed</span><span class="st wait">Waiting</span><span class="r-count" style="padding:12px"><span class="dg"><span style="display:block;background:var(--ink-3);border-radius:10px;padding:6px 10px;text-align:center"><b style="font-family:var(--disp);font-weight:400;font-size:30px;line-height:1;display:block">15</b><span style="font-family:var(--mono);font-size:9px;color:var(--mut-d)">DAYS</span></span></span></span><span class="m-wa" style="padding:0 20px;margin:0">Remind me on WhatsApp</span></div>
+<section class="cs-sec" id="system">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">10 · Design system</span><div><h2>Quiet tools, one loud colour</h2><p>Warm paper and black for the workspace. Orange is kept for one job: the thing you should do next.</p></div></div>
+    <div class="ds">
+      <div class="ds-card rv"><h3>Colour <span>Tokens</span></h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#ea580c"></i><div><b>Cue</b><span>#EA580C</span></div></div>
+          <div class="sw"><i style="background:#111111"></i><div><b>Ink</b><span>#111111</span></div></div>
+          <div class="sw"><i style="background:#fbfaf7"></i><div><b>Paper</b><span>#FBFAF7</span></div></div>
+          <div class="sw"><i style="background:#f5f3ef"></i><div><b>Desk</b><span>#F5F3EF</span></div></div>
+          <div class="sw"><i style="background:#22a06b"></i><div><b>Signed</b><span>#22A06B</span></div></div>
+          <div class="sw"><i style="background:#ffedd5"></i><div><b>Cue 50</b><span>#FFEDD5</span></div></div>
+          <div class="sw"><i style="background:#e0dbd2"></i><div><b>Line</b><span>#E0DBD2</span></div></div>
+          <div class="sw"><i style="background:#6e6a64"></i><div><b>Muted</b><span>#6E6A64</span></div></div>
+        </div>
+      </div>
+      <div class="ds-card rv"><h3>Type <span>Inter Tight · DM Mono</span></h3>
+        <div class="type-row"><span>76 / 600</span><b style="font-size:60px;font-weight:600;letter-spacing:-.05em;line-height:1">48,210</b></div>
+        <div class="type-row"><span>32 / 600</span><b style="font-size:28px;font-weight:600;letter-spacing:-.035em">Morning Light is out</b></div>
+        <div class="type-row"><span>14 / 400</span><span style="font:400 14px var(--sans);color:var(--ink-2)">Kemi hasn't signed her split yet.</span></div>
+        <div class="type-row"><span>Mono 11</span><span style="font:400 11px var(--mono);letter-spacing:.1em;color:var(--muted)">RELEASE ROOM · D−15</span></div>
+      </div>
+      <div class="ds-card ds-wide rv"><h3>Components <span>Shared across desktop and phone</span></h3>
+        <div class="comp-grid"><span class="r-btn or">+ Add task</span><span class="r-btn cue">Open plan</span><span class="r-btn">Export credits</span><span class="st ok">✓ Signed</span><span class="st wait">Waiting</span><span class="m-wa" style="padding:0 20px;margin:0;width:auto">Remind me on WhatsApp</span>
+          <div class="r-card r-kpi" style="width:200px"><span>Pre-saves</span><b>1,284</b><em>+212 this week</em></div>
+          <div class="m-plat" style="margin:0;width:300px"><div><i style="background:#22a06b"></i>Spotify<span>Pre-save</span></div></div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="trk" id="b5" data-track="The product" data-no="B5" style="padding-top:40px">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">B5<b>11</b></div><div><h2>The product</h2><p>Five desktop screens for the artist, and three phone screens for fans and release day.</p></div></div>
-    <div class="stage-l">
-      <div class="shot rv"><div class="dev"><span data-laptop="overview" data-s=".78"></span></div><div class="cap"><b>01</b><h3>Release room</h3><p>The countdown, pre-saves, WhatsApp reminders and conversion, with a chart that marks what caused each jump.</p></div></div>
-      <div class="shot flip rv"><div class="dev"><span data-laptop="plan" data-s=".78"></span></div><div class="cap"><b>02</b><h3>Rollout plan</h3><p>Thirty days before and fourteen after, built from the release date. "Today" is always one task.</p></div></div>
-      <div class="shot rv"><div class="dev"><span data-laptop="splits" data-s=".78"></span></div><div class="cap"><b>03</b><h3>Credits and splits</h3><p>Everyone who worked on the song, their share and their signature, with gentle reminders to whoever hasn't signed.</p></div></div>
-      <div class="shot flip rv"><div class="dev"><span data-laptop="live" data-s=".78"></span></div><div class="cap"><b>04</b><h3>Release day</h3><p>One live view of every store, playlist adds and what's happening right now.</p></div></div>
-      <div class="shot rv"><div class="dev"><span data-laptop="money" data-s=".78"></span></div><div class="cap"><b>05</b><h3>Earnings and payouts</h3><p>Money by month and one "Pay everyone" button that sends each person their split.</p></div></div>
+<section class="cs-sec" id="screens" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">11 · Screens</span><div><h2>The final design</h2><p>Five desktop screens for the artist, three phone screens for fans and release day.</p></div></div>
+    <div class="lshots">
+      <div class="lshot rv"><div><span data-laptop="overview" data-s=".82"></span></div><div class="cap"><span class="kicker">Desktop · 01</span><h3>Release room</h3><p>The countdown, pre-saves, WhatsApp reminders and conversion, with a chart that marks what caused each jump.</p></div></div>
+      <div class="lshot rv"><div><span data-laptop="plan" data-s=".82"></span></div><div class="cap"><span class="kicker">Desktop · 02</span><h3>Rollout plan</h3><p>Thirty days before release and fourteen after, built from the date. "Today" is always one task.</p></div></div>
+      <div class="lshot rv"><div><span data-laptop="splits" data-s=".82"></span></div><div class="cap"><span class="kicker">Desktop · 03</span><h3>Credits and splits</h3><p>Everyone who worked on the song, their share and their signature, with reminders for whoever hasn't signed.</p></div></div>
+      <div class="lshot rv"><div><span data-laptop="live" data-s=".82"></span></div><div class="cap"><span class="kicker">Desktop · 04</span><h3>Release day</h3><p>One live view of every store, playlist adds and what's happening right now.</p></div></div>
+      <div class="lshot rv"><div><span data-laptop="money" data-s=".82"></span></div><div class="cap"><span class="kicker">Desktop · 05</span><h3>Earnings and payouts</h3><p>Money by month and one "Pay everyone" button that sends each person their split.</p></div></div>
     </div>
-    <div class="phones-row">
-      <figure class="rv"><span data-phone="presave" data-s=".74"></span><figcaption><b>Fan page</b>Countdown, store buttons and a WhatsApp reminder for fans who don't use streaming apps.</figcaption></figure>
-      <figure class="rv"><span data-phone="saved" data-s=".74"></span><figcaption><b>Pre-saved</b>A clear promise: one message at midnight, nothing else.</figcaption></figure>
-      <figure class="rv"><span data-phone="live" data-s=".74"></span><figcaption><b>Release day on the phone</b>The number, the news, and what to post next.</figcaption></figure>
+    <div class="pshots">
+      <figure class="rv"><span data-phone="presave" data-s=".72"></span><figcaption><b>Fan page</b>Countdown, store buttons, and a WhatsApp reminder for fans without a streaming app.</figcaption></figure>
+      <figure class="rv"><span data-phone="saved" data-s=".72"></span><figcaption><b>Pre-saved</b>A clear promise: one message at midnight, nothing else.</figcaption></figure>
+      <figure class="rv"><span data-phone="live" data-s=".72"></span><figcaption><b>Release day, on the phone</b>The number, the news, and what to post next.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="trk cream" id="b6" data-track="Before and after" data-no="B6">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">B6<b>12</b></div><div><h2>Before and after</h2><p>The first fan page copied what link tools do: a list of store buttons. It left out the fans who matter most in Nigeria, the ones who don't use streaming apps yet.</p></div></div>
-    <div class="ba">
-      <div class="b rv"><span class="mono">Version 1 · Store buttons</span>
-        <div class="phone" style="--s:.62"><div class="phone-in"><div class="scr"><div class="sb"><span>9:41</span><span></span></div><div style="position:absolute;inset:52px 0 0;padding:18px;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;border-radius:12px;background:#d6cfc3"></div><b style="font-size:18px;margin-top:6px">Morning Light · Ayo Vale</b><div class="m-plat" style="margin:0"><div><i style="background:#999"></i>Spotify<span>Pre-save</span></div><div><i style="background:#999"></i>Apple Music<span>Pre-add</span></div><div><i style="background:#999"></i>Deezer<span>Pre-save</span></div><div><i style="background:#999"></i>Tidal<span>Pre-save</span></div><div><i style="background:#999"></i>Amazon<span>Pre-save</span></div></div></div><div class="home-ind"></div></div></div></div>
-        <ul><li>No date or countdown, so no reason to act now</li><li>Stores in a random order</li><li>Nothing for fans without a streaming account</li><li>A dead end after pre-saving</li></ul></div>
-      <div class="a rv"><span class="mono">Version 2 · A fan page</span><span data-phone="presave" data-s=".62"></span>
+<section class="cs-sec" id="iteration">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">12 · Iteration</span><div><h2>The fan page, before and after</h2><p>The first version copied what link tools do: a list of store buttons. It left out the fans who matter most here, the ones who don't use streaming apps yet.</p></div></div>
+    <div class="iter">
+      <div class="iter-col before rv"><span class="kicker">Version 1 · Store buttons</span>
+        <div class="phone" style="--s:.66"><div class="phone-in"><div class="scr"><div class="sb"><span>9:41</span><span></span></div><div style="position:absolute;inset:52px 0 0;padding:18px;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:1;border-radius:12px;background:#ddd8cf"></div><b style="font-size:18px;margin-top:6px">Morning Light · Ayo Vale</b><div class="m-plat" style="margin:0"><div><i style="background:#bbb"></i>Spotify<span>Pre-save</span></div><div><i style="background:#bbb"></i>Apple Music<span>Pre-add</span></div><div><i style="background:#bbb"></i>Deezer<span>Pre-save</span></div><div><i style="background:#bbb"></i>Tidal<span>Pre-save</span></div><div><i style="background:#bbb"></i>Amazon<span>Pre-save</span></div></div></div><div class="home-ind"></div></div></div></div>
+        <ul><li>No date or countdown, so no reason to act now</li><li>Stores in no useful order</li><li>Nothing for fans without a streaming account</li><li>A dead end after pre-saving</li></ul></div>
+      <div class="iter-col after rv"><span class="kicker">Version 2 · A fan page</span><span data-phone="presave" data-s=".66"></span>
         <ul><li>A countdown that makes it an event</li><li>The three stores fans use most here</li><li>"Remind me on WhatsApp" for everyone else</li><li>After saving: share, and a clear promise</li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="trk" id="prototype" data-track="Play it: the prototype" data-no="B7">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">B7<b>13</b></div><div><h2>Play it</h2><p>Use the sidebar on the laptop, or the tabs. On the phone, pre-save the song as a fan.</p></div></div>
+<section class="cs-sec dark" id="prototype">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">13 · Prototype</span><div><h2>Try it</h2><p>Use the laptop's sidebar or the buttons below. On the phone, pre-save the song as a fan.</p></div></div>
     <div class="proto-tabs" role="group" aria-label="Desktop screens"><button type="button" data-k="overview" class="is-on">Overview</button><button type="button" data-k="plan">Plan</button><button type="button" data-k="splits">Splits</button><button type="button" data-k="live">Release day</button><button type="button" data-k="money">Earnings</button></div>
     <div class="proto-wrap">
-      <div><div id="proto-laptop" data-s="1"></div><p class="ptxt">Artist view · desktop</p></div>
-      <div class="dev" style="flex-direction:column;align-items:center"><div id="proto-phone" data-s=".8"></div><p class="ptxt">Fan view · tap a store or the WhatsApp button</p></div>
+      <div><div id="proto-laptop" data-s="1"></div><p class="ptxt">Artist · desktop</p></div>
+      <div style="display:flex;flex-direction:column;align-items:center"><div id="proto-phone" data-s=".78"></div><p class="ptxt">Fan · phone</p></div>
     </div>
   </div>
 </section>
 
-<section class="trk bone" id="b8" data-track="Outcomes and liner notes" data-no="B8">
-  <div class="w">
-    <div class="trk-h rv"><div class="no">B8<b>14</b></div><div><h2>Outcomes</h2><p>Targets for a pilot with 20 independent releases. Goals to test, not results.</p></div></div>
-    <div class="kpis">
-      <div class="rv"><b>2×</b><h3>Pre-saves per release</h3><p>Against each artist's previous single, with the same audience size.</p></div>
-      <div class="rv"><b>100%</b><h3>Splits signed before release</h3><p>Every contributor agreed and paid automatically, with no chasing.</p></div>
-      <div class="rv"><b>25/30</b><h3>Plan days completed</h3><p>A sign the daily task is useful, not noise.</p></div>
-    </div>
-    <div class="two">
-      <div class="rv"><h3>What I learned</h3><div class="prose" style="margin-top:16px"><p>The most important screen wasn't for the artist. It was the fan page, and the small WhatsApp button made it work for people the usual tools ignore.</p><p>Desktop and mobile do different jobs here: one is for planning, the other is for the moments that happen fast.</p></div></div>
-      <div class="rv"><h3>What's next</h3><div class="prose" style="margin-top:16px"><p><b>Collaborator view:</b> a simple page for producers and writers to sign, see credits and get paid.</p><p><b>Content help:</b> caption and clip suggestions based on what worked for similar releases.</p><p><b>Label mode:</b> many artists and releases in one workspace.</p></div></div>
-    </div>
-    <div class="rv" style="margin-top:72px"><span class="mono" style="color:#7a7369">Liner notes · Sources</span>
-      <ol class="src">
-        <li><a href="https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end" target="_blank" rel="noopener">Music streaming platforms now host a quarter of a billion tracks. Where does it end?</a> · Music Business Worldwide, January 2026 (Luminate 2025 Year-End Music Report)</li>
-        <li><a href="https://techcabal.com/2026/03/16/spotify-payouts-show-nigerian-artists-earned-about-%E2%82%A62-per-stream-in-2025/" target="_blank" rel="noopener">Spotify payouts show Nigerian artists earned about ₦2 per stream in 2025</a> · TechCabal, March 2026 (Spotify Loud &amp; Clear)</li>
-      </ol>
-      <p style="margin-top:14px;font-size:13px;color:#7a7369">Ayo Vale, Morning Light and every number inside the product are illustrative.</p>
+<section class="cs-sec" id="outcomes">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">14 · Outcomes</span><div><h2>How I would measure it</h2><p>Targets for a pilot with 20 independent releases. Goals to test, not results.</p></div></div>
+    <div class="cs-body">
+      <div class="out">
+        <div class="out-card rv"><b>2<span>×</span></b><h3>Pre-saves per release</h3><p>Against each artist's previous single, with a similar audience.</p></div>
+        <div class="out-card rv"><b>100<span>%</span></b><h3>Splits signed before release</h3><p>Every contributor agreed, then paid automatically.</p></div>
+        <div class="out-card rv"><b>25<span>/30</span></b><h3>Plan days completed</h3><p>A sign the daily task helps instead of nagging.</p></div>
+      </div>
+      <div class="reflect" style="margin-top:72px">
+        <div class="rv"><h3 class="h3">What I learned</h3><div class="prose" style="margin-top:14px"><p>The most important screen wasn't for the artist. It was the fan page, and the small WhatsApp button made it work for people the usual tools leave out.</p><p>Desktop and phone do different jobs here: one is for planning, the other for the moments that happen fast.</p></div></div>
+        <div class="rv"><h3 class="h3">What I would do next</h3><div class="prose" style="margin-top:14px"><p><strong>Collaborator view:</strong> a simple page for producers and writers to sign, check credits and get paid.</p><p><strong>Content help:</strong> caption and clip ideas based on what worked for similar releases.</p><p><strong>Label mode:</strong> many artists and releases in one workspace.</p></div></div>
+      </div>
+      <div class="rv" style="margin-top:72px"><span class="kicker">Sources</span>
+        <ol class="sources" style="margin-top:16px">
+          <li><a href="https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end" target="_blank" rel="noopener">Music streaming platforms now host a quarter of a billion tracks</a> · Music Business Worldwide, January 2026 (Luminate 2025 Year-End Music Report)</li>
+          <li><a href="https://techcabal.com/2026/03/16/spotify-payouts-show-nigerian-artists-earned-about-%E2%82%A62-per-stream-in-2025/" target="_blank" rel="noopener">Spotify payouts show Nigerian artists earned about ₦2 per stream in 2025</a> · TechCabal, March 2026 (Spotify Loud &amp; Clear)</li>
+        </ol>
+        <p style="margin-top:16px;font-size:13px;color:var(--muted)">Ayo Vale, Morning Light and every number in the product are illustrative.</p>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="foot"><div class="w">
-  <span class="mono" style="color:var(--mut)">Case study by MANNORR</span>
-  <h2 class="disp" style="margin-top:20px">Work with<br>MANNORR<span>.</span></h2>
-  <p style="margin-top:24px;font-size:19px;line-height:1.5;color:#c8c1b6;max-width:48ch">Product design, brand identity and strategy. Tell me what you are building and a proposal arrives in your inbox.</p>
-  <div class="row"><a class="btn solid" href="/work-with-me">Work with me →</a><a class="btn" href="/volt">Previous: Volt</a><a class="btn" href="/works">More work</a></div>
-  <small><span>© 2026 Adeniran Oluwanifemi (MANNORR)</span><span>Release is a concept project. Not a real company.</span></small>
-</div></footer>
-
-<div class="np" aria-label="Section player"><span class="disc"></span><div class="t"><b>The problem</b><span>A1 · Release, a case study</span><div class="prog"><i></i></div></div><nav><a href="#" data-np="prev" aria-label="Previous section">⏮</a><a href="#" data-np="next" aria-label="Next section">⏭</a></nav></div>
+<footer class="cs-foot">
+  <div class="wrap">
+    <span class="mono" style="opacity:.6">Case study by MANNORR</span>
+    <h2 style="margin-top:20px">Work with MANNORR</h2>
+    <p style="margin-top:20px;font-size:19px;line-height:1.5;color:rgba(245,243,239,.72);max-width:48ch">Product design, brand identity and strategy. Tell me what you are building and a proposal arrives in your inbox.</p>
+    <div class="row"><a class="btn-c solid" href="/work-with-me">Work with me →</a><a class="btn-c" href="/volt">Previous: Volt</a><a class="btn-c" href="/works">More work</a></div>
+    <small><span>© 2026 Adeniran Oluwanifemi (MANNORR)</span><span>Release is a concept project. Not a real company.</span></small>
+  </div>
+</footer>
 </body>
 </html>

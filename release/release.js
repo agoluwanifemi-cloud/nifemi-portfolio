@@ -37,9 +37,9 @@
       '<div class="r-grid" style="grid-template-columns:1.6fr 1fr;flex:1">' +
         '<div class="r-card"><h3>Pre-saves <span>Last 21 days</span></h3>' +
           '<svg viewBox="0 0 600 190" style="width:100%;height:auto;margin-top:8px"><g stroke="#f0ebe3"><line x1="0" x2="600" y1="40" y2="40"/><line x1="0" x2="600" y1="95" y2="95"/><line x1="0" x2="600" y1="150" y2="150"/></g>' +
-          '<path d="M0 150 L40 146 L80 141 L120 130 L160 126 L200 104 L240 98 L280 92 L320 88 L360 70 L400 66 L440 60 L480 47 L520 42 L560 30 L600 22 L600 150Z" fill="rgba(255,90,31,.14)"/><path d="M0 150 L40 146 L80 141 L120 130 L160 126 L200 104 L240 98 L280 92 L320 88 L360 70 L400 66 L440 60 L480 47 L520 42 L560 30 L600 22" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-linejoin="round"/>' +
+          '<path d="M0 150 L40 146 L80 141 L120 130 L160 126 L200 104 L240 98 L280 92 L320 88 L360 70 L400 66 L440 60 L480 47 L520 42 L560 30 L600 22 L600 150Z" fill="rgba(234,88,12,.12)"/><path d="M0 150 L40 146 L80 141 L120 130 L160 126 L200 104 L240 98 L280 92 L320 88 L360 70 L400 66 L440 60 L480 47 L520 42 L560 30 L600 22" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>' +
           '<g font-family="DM Mono" font-size="11" fill="#8f877c"><text x="200" y="176">Cover reveal</text><text x="360" y="176">Snippet 1</text><text x="520" y="176">Live session</text></g>' +
-          '<g fill="#ff5a1f"><circle cx="200" cy="104" r="5"/><circle cx="360" cy="70" r="5"/><circle cx="560" cy="30" r="5"/></g></svg>' +
+          '<g fill="#ea580c"><circle cx="200" cy="104" r="5"/><circle cx="360" cy="70" r="5"/><circle cx="560" cy="30" r="5"/></g></svg>' +
           '<div class="cities" style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:0 30px"><div><b>Lagos</b><i style="width:100%"></i><span>42%</span></div><div><b>Accra</b><i style="width:22%"></i><span>9%</span></div><div><b>Abuja</b><i style="width:34%"></i><span>14%</span></div><div><b>London</b><i style="width:19%"></i><span>8%</span></div></div></div>' +
         '<div class="r-card"><h3>Release checklist <span>9 of 12</span></h3><div class="chk" style="margin-top:8px">' +
           [['y', 'Final master uploaded', ''], ['y', 'Artwork, 3000 × 3000', ''], ['y', 'Delivered to 12 stores', 'Dec 2'], ['y', 'Lyrics sent to stores', ''], ['y', 'Pre-save page live', ''], ['h', 'Splits signed', '3 of 4'], ['', 'Release-day posts', '2 of 6'], ['', 'Lyric video', 'Dec 30']].map(function (c) { return '<div><i class="' + c[0] + '">' + (c[0] === 'y' ? '✓' : c[0] === 'h' ? '!' : '') + '</i>' + c[1] + '<span>' + c[2] + '</span></div>'; }).join('') +
@@ -48,11 +48,11 @@
   D.plan = function () {
     var P = function (d) { return ((d + 30) / 44 * 100).toFixed(1) + '%'; };
     var bar = function (a, b, label, bg, fg) { return '<b style="left:' + P(a) + ';width:calc(' + P(b) + ' - ' + P(a) + ');background:' + bg + ';color:' + (fg || '#0e0d0c') + '">' + label + '</b>'; };
-    var rows = [['Content', bar(-21, -19, 'Cover reveal', '#0e0d0c', '#f2ede4') + bar(-15, -11, 'Pre-save push', '#ff5a1f') + bar(-9, -1, 'Snippets ×3', '#ffc94a') + bar(3, 6, 'Lyric video', '#c9bcff')],
-      ['Playlists', bar(-28, -21, 'Pitch to editors', '#c9bcff') + bar(-12, -5, 'Curators', '#c9bcff')],
-      ['Press', bar(-7, 2, 'Blogs and radio', '#3fd0a0')],
-      ['Community', bar(-2, -1, 'Listening party', '#ff5a1f') + bar(0, 1, 'Release day', '#0e0d0c', '#f2ede4')],
-      ['Ads', bar(-3, 8, 'Story ads, ₦40k', '#ffc94a')]];
+    var rows = [['Content', bar(-21, -19, 'Cover reveal', '#0e0d0c', '#f2ede4') + bar(-15, -11, 'Pre-save push', '#ea580c') + bar(-9, -1, 'Snippets ×3', '#f2c48d') + bar(3, 6, 'Lyric video', '#d6d0c4')],
+      ['Playlists', bar(-28, -21, 'Pitch to editors', '#d6d0c4') + bar(-12, -5, 'Curators', '#d6d0c4')],
+      ['Press', bar(-7, 2, 'Blogs and radio', '#22a06b')],
+      ['Community', bar(-2, -1, 'Listening party', '#ea580c') + bar(0, 1, 'Release day', '#0e0d0c', '#f2ede4')],
+      ['Ads', bar(-3, 8, 'Story ads, ₦40k', '#f2c48d')]];
     return '<div class="r">' + side('plan') + '<main class="r-main">' +
       '<div class="r-head"><div><span class="k">Rollout plan</span><h1>30 days before, 14 days after</h1></div><div class="r-btns"><span class="r-btn">Templates</span><span class="r-btn or">+ Add task</span></div></div>' +
       '<div class="r-card" style="position:relative"><div class="gantt"><div></div><div class="scale"><span>D−30</span><span>D−21</span><span>D−14</span><span>D−7</span><span>Release</span><span>D+7</span><span>D+14</span></div>' +
@@ -65,7 +65,7 @@
       '</main></div>';
   };
   D.splits = function () {
-    var ppl = [['A', 'Ayo Vale', 'Artist, writer', 55, 'ok', '#ff5a1f'], ['D', 'Dayo K.', 'Producer', 25, 'ok', '#c9bcff'], ['K', 'Kemi O.', 'Co-writer', 15, 'wait', '#ffc94a'], ['L', 'Lanre M.', 'Mixing and mastering', 5, 'ok', '#3fd0a0']];
+    var ppl = [['A', 'Ayo Vale', 'Artist, writer', 55, 'ok', '#ea580c'], ['D', 'Dayo K.', 'Producer', 25, 'ok', '#d6d0c4'], ['K', 'Kemi O.', 'Co-writer', 15, 'wait', '#f2c48d'], ['L', 'Lanre M.', 'Mixing and mastering', 5, 'ok', '#22a06b']];
     var c = 2 * Math.PI * 70, off = 0;
     var donut = '<svg viewBox="0 0 180 180" style="width:180px;height:180px;transform:rotate(-90deg)">' + ppl.map(function (p) { var l = c * p[3] / 100, s = '<circle cx="90" cy="90" r="70" fill="none" stroke="' + p[5] + '" stroke-width="26" stroke-dasharray="' + (l - 2).toFixed(1) + ' ' + c.toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '"/>'; off += l; return s; }).join('') + '</svg>';
     return '<div class="r">' + side('splits') + '<main class="r-main">' +
@@ -79,7 +79,7 @@
       '</main></div>';
   };
   D.live = function () {
-    var pl = [['Spotify', 18940, '#3fd0a0'], ['Audiomack', 11420, '#ffc94a'], ['Apple Music', 9880, '#ff5a1f'], ['YouTube Music', 5210, '#e5484d'], ['Boomplay', 2760, '#7b61ff']];
+    var pl = [['Spotify', 18940, '#22a06b'], ['Audiomack', 11420, '#f2c48d'], ['Apple Music', 9880, '#ea580c'], ['YouTube Music', 5210, '#9c978f'], ['Boomplay', 2760, '#6e6a64']];
     return '<div class="r">' + side('live') + '<main class="r-main">' +
       '<div class="r-head"><div><span class="k" style="color:var(--cue)">● Live · first 24 hours</span><h1>Morning Light is out</h1></div><div class="r-btns"><span class="r-btn">' + I.share + 'Share card</span><span class="r-btn cue" data-go="money">Earnings</span></div></div>' +
       '<div class="r-grid" style="grid-template-columns:1fr 1.2fr 1fr;flex:1">' +
@@ -97,7 +97,7 @@
       '<div class="r-grid" style="grid-template-columns:1fr 1.3fr;flex:1">' +
         '<div class="r-card"><h3>By month <span>Estimated, in naira</span></h3><div class="bars">' + m.map(function (x) { return '<div class="' + (x[2] ? 'on' : '') + '"><i style="height:' + x[1] + 'px"></i>' + x[0] + '</div>'; }).join('') + '</div><p style="font-size:12.5px;color:var(--mut);margin-top:12px">About ₦2 a stream on average, across stores.</p></div>' +
         '<div class="r-card"><h3>Next payout <span>Fri 3 April</span></h3><table class="tbl" style="margin-top:8px"><thead><tr><th>Person</th><th>Share</th><th>Amount</th></tr></thead><tbody>' +
-          [['A', 'Ayo Vale', 55, '212,520', '#ff5a1f'], ['D', 'Dayo K.', 25, '96,600', '#c9bcff'], ['K', 'Kemi O.', 15, '57,960', '#ffc94a'], ['L', 'Lanre M.', 5, '19,320', '#3fd0a0']].map(function (p) { return '<tr><td><span class="who"><i style="background:' + p[4] + '">' + p[0] + '</i>' + p[1] + '</span></td><td class="num">' + p[2] + '%</td><td class="num">₦' + p[3] + '</td></tr>'; }).join('') +
+          [['A', 'Ayo Vale', 55, '212,520', '#ea580c'], ['D', 'Dayo K.', 25, '96,600', '#d6d0c4'], ['K', 'Kemi O.', 15, '57,960', '#f2c48d'], ['L', 'Lanre M.', 5, '19,320', '#22a06b']].map(function (p) { return '<tr><td><span class="who"><i style="background:' + p[4] + '">' + p[0] + '</i>' + p[1] + '</span></td><td class="num">' + p[2] + '%</td><td class="num">₦' + p[3] + '</td></tr>'; }).join('') +
         '</tbody></table></div></div></main></div>';
   };
 
@@ -109,16 +109,16 @@
       '<div class="m-pad"><div class="m-h">Morning Light</div><div class="m-sub">Ayo Vale · New single</div>' +
       '<div class="m-cd"><div><b>15</b><span>Days</span></div><div><b>06</b><span>Hrs</span></div><div><b>42</b><span>Min</span></div><div><b>09</b><span>Sec</span></div></div>' +
       '<div class="m-plat">' +
-        '<div' + (saved ? ' class="done"' : '') + ' data-go="saved"><i style="background:#3fd0a0"></i>Spotify<span>' + (saved ? '✓ Saved' : 'Pre-save') + '</span></div>' +
-        '<div data-go="saved"><i style="background:#ff5a1f"></i>Apple Music<span>Pre-add</span></div>' +
-        '<div data-go="saved"><i style="background:#ffc94a"></i>Audiomack<span>Pre-save</span></div></div>' +
+        '<div' + (saved ? ' class="done"' : '') + ' data-go="saved"><i style="background:#22a06b"></i>Spotify<span>' + (saved ? '✓ Saved' : 'Pre-save') + '</span></div>' +
+        '<div data-go="saved"><i style="background:#ea580c"></i>Apple Music<span>Pre-add</span></div>' +
+        '<div data-go="saved"><i style="background:#f2c48d"></i>Audiomack<span>Pre-save</span></div></div>' +
       '<div class="m-wa" data-go="saved">' + I.bell + 'Remind me on WhatsApp</div></div></div>';
   };
   M.saved = function () {
     return SB() + '<div style="position:absolute;inset:52px 0 0">' +
       '<div class="m-ok"><div class="ring">' + I.check + '</div><h3>You\'re in. It lands in your library on 27 December.</h3><p>We\'ll also send one WhatsApp message at midnight when it\'s out. No other messages.</p></div>' +
       '<div class="m-share"><span class="ca" style="width:60px;height:60px;border-radius:12px"></span><div style="flex:1"><b>Share with a friend</b><span>Your link counts toward Ayo\'s top fans</span></div><span style="width:40px;height:40px;border-radius:50%;background:var(--cue);display:grid;place-items:center;color:var(--ink)">' + I.share.replace('<svg', '<svg style="width:18px"') + '</span></div>' +
-      '<div class="m-pad"><div class="m-plat" style="margin-top:0"><div class="done"><i style="background:#3fd0a0"></i>Spotify<span>✓ Saved</span></div><div data-go="presave"><i style="background:#ff5a1f"></i>Apple Music<span>Pre-add</span></div></div></div></div>';
+      '<div class="m-pad"><div class="m-plat" style="margin-top:0"><div class="done"><i style="background:#22a06b"></i>Spotify<span>✓ Saved</span></div><div data-go="presave"><i style="background:#ea580c"></i>Apple Music<span>Pre-add</span></div></div></div></div>';
   };
   M.live = function () {
     return SB() + '<div style="position:absolute;inset:52px 0 0"><div class="m-live"><span class="k"><i></i>Out now · 14 hours</span><div class="n">31,460</div><div class="s">streams across 12 stores</div>' +
@@ -136,7 +136,7 @@
   function fitAll() {
     document.querySelectorAll('.laptop[data-max],.phone[data-max]').forEach(function (d) {
       var max = parseFloat(d.getAttribute('data-max')), w = d.parentElement.clientWidth, base = d.classList.contains('laptop') ? 1120 : 380;
-      if (d.closest('.hero-devices')) return;
+      
       d.style.setProperty('--s', Math.min(max, w / base).toFixed(3));
     });
   }
@@ -178,6 +178,21 @@
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     prev.addEventListener('click', function (e) { e.preventDefault(); var t = tracks[Math.max(0, curI - 1)]; if (t) t.scrollIntoView({ behavior: 'smooth' }); });
     next.addEventListener('click', function (e) { e.preventDefault(); var t = tracks[Math.min(tracks.length - 1, curI + 1)]; if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+  }
+
+
+  /* ---------------- top bar, progress, contents ---------------- */
+  var topb = document.querySelector('.cs-top'), pbar = document.querySelector('.cs-progress');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.cs-toc a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if (topb) {
+    var onS = function () {
+      var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+      topb.classList.toggle('is-stuck', y > 10); pbar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+      var on = -1; secs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top < 140) on = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-on', i === on); });
+    };
+    addEventListener('scroll', onS, { passive: true }); onS();
   }
 
   if ('IntersectionObserver' in window) {
