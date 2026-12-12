@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volt · Home solar and inverter app · Case study by MANNORR</title>
+<meta name="description" content="Volt is a concept app that answers the question every Nigerian home with an inverter asks: how long will my power last? A UX case study by Adeniran Oluwanifemi (MANNORR).">
+<meta name="theme-color" content="#f1f1ec">
+<link rel="canonical" href="https://mannorr.com/volt">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Volt · Home solar and inverter app · Case study by MANNORR">
+<meta property="og:description" content="How long will my power last? A home energy app for solar and inverter homes. Research, flows, design system and a working prototype.">
+<meta property="og:url" content="https://mannorr.com/volt">
+<meta property="og:image" content="https://mannorr.com/volt/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mannorr.com/volt/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/volt/volt.css?v=1">
+<script defer src="/volt/volt.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to the case study</a>
+
+<header class="cs-top">
+  <div class="wrap">
+    <a class="cs-back" href="/works" aria-label="Back to MANNORR works"><svg viewBox="0 0 240 179"><polygon points="30,53.97 87.24,53.97 159.31,126.03 159.31,186.03 121.72,186.03 121.72,144.66 68.62,91.55 68.62,186.03 30,186.03" transform="translate(-26 -50)" fill="currentColor"/><polygon points="130.34,53.97 159.66,53.97 210,104.31 210,186.03 172.41,186.03 172.41,121.55 130.34,79.48" transform="translate(-26 -50)" fill="currentColor"/></svg><span>MANNORR · Works</span></a>
+    <nav class="cs-toc" aria-label="Case study sections">
+      <a href="#overview">Overview</a><a href="#context">Context</a><a href="#insights">Insights</a><a href="#people">People</a><a href="#journey">Journey</a><a href="#principles">Principles</a><a href="#structure">Flows</a><a href="#system">System</a><a href="#screens">Screens</a><a href="#prototype">Prototype</a><a href="#outcomes">Outcomes</a>
+    </nav>
+  </div>
+  <i class="cs-progress"></i>
+</header>
+
+<main>
+<section class="cs-hero">
+  <div class="wrap">
+    <div class="cs-hero-grid">
+      <div>
+        <span class="tag"><i></i>Concept project · UX case study · 2026</span>
+        <h1>Volt<span>.</span></h1>
+        <p class="lede">A home energy app that answers one question: how long will my power last?</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Research, product and UX design, UI, data visualisation</dd></div>
+          <div><dt>Platform</dt><dd>iOS and Android, with lock-screen alerts</dd></div>
+          <div><dt>Timeline</dt><dd>5 weeks, solo</dd></div>
+          <div><dt>Tools</dt><dd>Figma, HTML and CSS prototype</dd></div>
+        </dl>
+        <p class="cs-note">Volt is a concept. The energy data is real and cited. The people are proto-personas, not interview subjects, and the app's numbers are illustrative.</p>
+      </div>
+      <div class="cs-stage" aria-hidden="true">
+        <span data-phone="today"></span>
+        <span data-phone="home"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="overview">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">01 · Overview</span><div><h2>Every evening starts with a guess.</h2>
+      <p>When the grid goes off, families with solar and an inverter start doing sums in their heads. Can we iron tonight? Will the fridge make it to morning? Should we start the generator? Inverter apps show volts and kilowatts. Nobody shows the answer.</p></div></div>
+    <div class="cs-body">
+      <div class="ov-grid">
+        <div class="ov-card rv"><span class="kicker">Problem</span><h3>Power data, no answers</h3><p>Inverter apps are built for engineers: PV input, SOC, AC voltage. Families need to know how long the power will last and what they can switch on.</p></div>
+        <div class="ov-card rv"><span class="kicker">Solution</span><h3>Time, not kilowatts</h3><p>Volt turns battery level into a clock time, checks an appliance before you switch it on, warns you early, and shows what solar is saving you.</p></div>
+        <div class="ov-card rv"><span class="kicker">The real design problem</span><h3>Turning data into decisions</h3><p>The work is translation: from energy units to plain language, and from charts to a single next step.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec dark" id="context">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">02 · Context</span><div><h2>Why now</h2><p>Desk research from public sources. Every number links to where it came from.</p></div></div>
+    <div class="cs-body">
+      <div class="stats">
+        <div class="stat rv"><b>₦435bn</b><p>Spent by Nigerians on imported solar panels in 2025, about 2.9 million large panels.</p><a href="https://www.legit.ng/business-economy/energy/1703439-electricity-woes-push-nigerians-spend-n435bn-29-million-solar-panels-in-2025" target="_blank" rel="noopener">NBS trade data via Legit.ng ↗</a></div>
+        <div class="stat rv"><b>1.7GW</b><p>Of solar panels imported in the 12 months to June 2025. Nigeria is Africa's second-largest importer.</p><a href="https://nairametrics.com/2025/08/26/nigeria-emerges-as-africas-second-largest-solar-importer-amid-60-surge-across-continent/" target="_blank" rel="noopener">Ember via Nairametrics ↗</a></div>
+        <div class="stat rv"><b>18.5%</b><p>Of households surveyed have adopted solar because of rising electricity costs.</p><a href="https://guardian.ng/business-services/business/half-of-nigerians-spend-almost-100-of-incomes-on-food-says-report/" target="_blank" rel="noopener">NCOR 2025 via The Guardian ↗</a></div>
+        <div class="stat rv"><b>₦225</b><p>Per kWh, the Band A grid tariff set in April 2024, more than three times the old rate.</p><a href="https://nairametrics.com/2024/04/03/nerc-increases-electricity-tariffs-for-band-a-customers-to-n225-kwh/?amp=1" target="_blank" rel="noopener">NERC via Nairametrics ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="research">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">03 · Research</span><div><h2>What homes use today</h2><p>Every inverter brand ships an app. They were made to help installers set up systems, not to help families live with them.</p></div></div>
+    <div class="cs-body">
+      <div class="tbl-scroll rv"><table class="cmp">
+        <thead><tr><th>Option</th><th>Time left, in hours</th><th>"Can I run it?"</th><th>Early warnings</th><th>Savings in naira</th><th>Plain language</th></tr></thead>
+        <tbody>
+          <tr><th>Inverter brand apps</th><td class="no">Battery %</td><td class="no">No</td><td>Faults only</td><td class="no">No</td><td class="no">PV, SOC, AC_IN</td></tr>
+          <tr><th>The display on the inverter</th><td class="no">Bars</td><td class="no">No</td><td>A beep</td><td class="no">No</td><td class="no">Codes</td></tr>
+          <tr><th>Smart plugs and meters</th><td class="no">No</td><td>Per plug</td><td>Usage alerts</td><td>Partly</td><td>Yes</td></tr>
+          <tr><th>Asking the installer on WhatsApp</th><td>An estimate</td><td>Sometimes</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr class="us"><th>Volt</th><td class="yes">A clock time</td><td class="yes">For any appliance</td><td class="yes">Before it runs out</td><td class="yes">Every month</td><td class="yes">Yes</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose rv" style="margin-top:40px">
+        <p><strong>The gap:</strong> the data already exists inside every inverter. What is missing is the layer that turns it into an answer a family can act on in two seconds.</p>
+        <p><strong>How I would validate it:</strong> a survey of homes with inverters in Lagos and Abuja, ride-alongs with two solar installers, and a week where five families log every "can we use this?" moment during outages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="insights" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">04 · Insights</span><div><h2>Four things the design has to answer</h2></div></div>
+    <div class="cs-body">
+      <div class="ins">
+        <div class="ins-card rv"><span class="n">01</span><h3>People think in hours, not percent.</h3><p>"68%" means nothing at 9 pm. "Until 4:40 am" decides whether the AC stays on.</p><p class="so"><b>So:</b> the home screen shows a clock time, with the percentage second.</p></div>
+        <div class="ins-card rv"><span class="n">02</span><h3>The big question is about one appliance.</h3><p>Iron, pumping machine, AC, washing machine. Families argue about these every evening.</p><p class="so"><b>So:</b> a "Can I run it?" check that shows the cost in time, and a better moment to do it.</p></div>
+        <div class="ins-card rv"><span class="n">03</span><h3>The warning always comes too late.</h3><p>The inverter beeps when the battery is nearly empty, usually at 2 am.</p><p class="so"><b>So:</b> forecasts in the evening, while there is still time to change something.</p></div>
+        <div class="ins-card rv"><span class="n">04</span><h3>Solar was a big purchase.</h3><p>Families want to know it was worth it, in naira, not kilowatt-hours.</p><p class="so"><b>So:</b> a monthly savings view against the generator and the grid.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="people">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">05 · People</span><div><h2>Who it is for</h2><p>Two proto-personas built from the desk research. Assumptions to test, not people I interviewed.</p></div></div>
+    <div class="cs-body">
+      <div class="personas">
+        <article class="persona rv">
+          <div class="persona-top"><span class="avatar" style="background:#0f1216">F</span><div><h3>Femi, 39</h3><p>Bank manager · Lekki · 5 kVA inverter, 6 panels</p></div></div>
+          <div class="persona-body">
+            <blockquote>"I paid for solar so I could stop thinking about power. Now I think about it every night."</blockquote>
+            <div><span class="kicker">Goals</span><ul class="goals" style="margin-top:10px"><li>Never wake up to a dead fridge</li><li>Use the generator as little as possible</li><li>Know the system was worth the money</li></ul></div>
+            <div><span class="kicker">Frustrations</span><ul class="pains" style="margin-top:10px"><li>The app shows numbers he can't read</li><li>Family switches things on without asking</li><li>Finds out about problems from the beep</li></ul></div>
+            <div class="persona-tags"><span>iPhone</span><span>Busy evenings</span><span>Money-minded</span></div>
+          </div>
+        </article>
+        <article class="persona rv">
+          <div class="persona-top"><span class="avatar" style="background:#c77700">A</span><div><h3>Amaka, 31</h3><p>Solar installer · Ikeja · Looks after 40 homes</p></div></div>
+          <div class="persona-body">
+            <blockquote>"Half my calls are customers asking if they can use the pumping machine."</blockquote>
+            <div><span class="kicker">Goals</span><ul class="goals" style="margin-top:10px"><li>Fewer calls about normal behaviour</li><li>Spot faults before customers do</li><li>Sell cleaning and service visits</li></ul></div>
+            <div><span class="kicker">Frustrations</span><ul class="pains" style="margin-top:10px"><li>Every brand has a different app</li><li>Dirty panels get blamed on her system</li><li>No record of how homes use power</li></ul></div>
+            <div class="persona-tags"><span>Android</span><span>On site all day</span><span>WhatsApp business</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="journey">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">06 · Journey</span><div><h2>An evening without the grid</h2><p>Femi's evening, from the grid going off to the next morning, and where Volt steps in.</p></div></div>
+    <div class="journey-scroll rv"><div class="journey">
+      <div class="jr stages"><span>Stage</span><span>Grid goes off</span><span>Evening at home</span><span>Someone wants to iron</span><span>Night</span><span>Morning</span></div>
+      <div class="jr"><span>Doing</span><span>Checks the inverter display in the hallway</span><span>TV, fans, fridge and lights all running</span><span>Argues about whether there's enough power</span><span>Battery runs low, inverter beeps</span><span>Starts the generator, or the house is dark</span></div>
+      <div class="jr"><span>Thinking</span><span>"Four bars. Is that good?"</span><span>"Should we turn the AC off?"</span><span>"Just do it in the morning."</span><span>"Why is it beeping at 2 am?"</span><span>"I'm spending on petrol again."</span></div>
+      <div class="jr feel"><span class="lbl" style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper-2);padding:18px">Feeling</span>
+        <span class="curve"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c77700" stop-opacity=".2"/><stop offset="1" stop-color="#c77700" stop-opacity="0"/></linearGradient></defs>
+          <line x1="0" x2="1000" y1="60" y2="60" stroke="#dcddd5" stroke-dasharray="4 6"/>
+          <path d="M100 58 C200 58 220 46 300 46 S420 86 500 88 S640 104 700 106 S820 84 900 90 L900 120 L100 120Z" fill="url(#fg)"/>
+          <path d="M100 58 C200 58 220 46 300 46 S420 86 500 88 S640 104 700 106 S820 84 900 90" fill="none" stroke="#9a5a00" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></div>
+      <div class="jr opp"><span>Volt</span><span>"Battery lasts until 4:40 am" on the lock screen</span><span>Shows what is using the most power</span><span>"Yes, for 30 minutes", or a better time</span><span>Warns at 7 pm, not 2 am, and can switch off the AC</span><span>Shows the petrol and money saved</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="cs-sec leaf" id="principles">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">07 · Principles</span><div><h2>Rules for turning energy data into decisions</h2><p>These four rules decided every screen.</p></div></div>
+    <div class="princ">
+      <div class="pr rv"><b>01</b><h3>Answer the question people ask</h3><p>"How long will it last?" goes first, in clock time. Everything else is detail.</p></div>
+      <div class="pr rv"><b>02</b><h3>Speak in appliances</h3><p>Irons and fans, not watts. Units appear only where they help, and always next to a familiar name.</p></div>
+      <div class="pr rv"><b>03</b><h3>Warn while there's time</h3><p>Forecast hours ahead and offer the fix in the same alert, not a beep at 2 am.</p></div>
+      <div class="pr rv"><b>04</b><h3>Works when the internet doesn't</h3><p>It reads the inverter over Wi-Fi or Bluetooth at home, so outages don't take the app down too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="structure">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">08 · Flows</span><div><h2>Checking an appliance</h2><p>The most-used flow, and the two answers it can give.</p></div></div>
+    <div class="flow-wrap rv">
+      <svg viewBox="0 0 1100 300" role="img" aria-label="Flow: open Volt, tap Can I run it, pick an appliance, Volt forecasts. If the battery will last, run it now or later. If not, Volt suggests the best time or what to switch off.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#9aa1ab"/></marker></defs>
+        <g font-family="Inter Tight, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+          <g fill="#fff" stroke="#c8cac0" stroke-width="1.5"><rect x="10" y="110" width="130" height="56" rx="16"/><rect x="180" y="110" width="140" height="56" rx="16"/><rect x="360" y="110" width="150" height="56" rx="16"/></g>
+          <polygon points="620,100 680,138 620,176 560,138" fill="#fff0d3" stroke="#c77700" stroke-width="1.5"/>
+          <rect x="740" y="40" width="150" height="56" rx="16" fill="#0f1216"/><rect x="930" y="40" width="150" height="56" rx="16" fill="#fff" stroke="#c8cac0" stroke-width="1.5"/>
+          <rect x="740" y="190" width="150" height="56" rx="16" fill="#fde3e4" stroke="#e5484d" stroke-width="1.5"/><rect x="930" y="190" width="150" height="56" rx="16" fill="#fff" stroke="#c8cac0" stroke-width="1.5"/>
+          <g fill="#0f1216"><text x="75" y="143">Open Volt</text><text x="250" y="143">"Can I run it?"</text><text x="435" y="143">Pick appliance</text><text x="1005" y="73">Remind me later</text><text x="815" y="223">Best time instead</text><text x="1005" y="223">Switch off the AC</text></g>
+          <text x="815" y="73" fill="#fff">Run it now</text>
+          <text x="620" y="142" font-size="12" fill="#9a5a00">Lasts the night?</text>
+        </g>
+        <g stroke="#9aa1ab" stroke-width="1.5" fill="none" marker-end="url(#ar)"><path d="M140 138H176"/><path d="M320 138H356"/><path d="M510 138H556"/><path d="M650 118Q680 68 736 68"/><path d="M650 158Q680 218 736 218"/><path d="M890 68H926"/><path d="M890 218H926"/></g>
+        <g font-family="DM Mono, monospace" font-size="11" fill="#69707a"><text x="676" y="80">Yes</text><text x="676" y="204">No</text></g>
+      </svg>
+    </div>
+    <div class="ia">
+      <div class="ia-col rv"><h4><i>1</i>Home</h4><ul><li>Time left, battery %</li><li>Solar, grid, generator</li><li>What is using power</li><li>Can I run it?</li></ul></div>
+      <div class="ia-col rv"><h4><i>2</i>Today</h4><ul><li>Solar against your use</li><li>When the grid was on</li><li>What helped tonight</li><li>System health</li></ul></div>
+      <div class="ia-col rv"><h4><i>3</i>Savings</h4><ul><li>Naira saved</li><li>Petrol avoided</li><li>Grid spend</li><li>Payback so far</li></ul></div>
+      <div class="ia-col rv"><h4><i>4</i>Rules</h4><ul><li>Automations</li><li>Keep-on-longest order</li><li>Alerts</li><li>Installer and warranty</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="wireframes" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">09 · Wireframes</span><div><h2>Structure before style</h2><p>Low-fidelity layouts for the four screens that carry the flow.</p></div></div>
+    <div class="wires">
+      <div class="rv"><div class="wire"><div class="row"><div style="flex:1;display:grid;gap:6px"><div class="bar" style="width:40%"></div><div class="bar" style="width:60%;height:14px"></div></div><div class="dot"></div></div><div style="width:68%;aspect-ratio:1;border-radius:50%;border:14px solid #d6d6d6;margin:8px auto"></div><div class="row"><div class="blk" style="flex:1;height:52px"></div><div class="blk" style="flex:1;height:52px"></div><div class="blk" style="flex:1;height:52px"></div></div><div class="btn" style="background:#2b2b2b;height:40px;margin-top:4px"></div><div class="blk" style="height:70px"></div></div><p class="wire-cap"><b>Home</b>Time left is the biggest thing on the screen.</p></div>
+      <div class="rv"><div class="wire"><div class="bar" style="width:55%;height:16px"></div><div class="row"><div class="blk" style="flex:1;height:58px;background:#cfcfcf"></div><div class="blk" style="flex:1;height:58px"></div><div class="blk" style="flex:1;height:58px"></div></div><div class="row"><div class="blk" style="flex:1;height:58px"></div><div class="blk" style="flex:1;height:58px"></div><div class="blk" style="flex:1;height:58px"></div></div><div class="blk" style="height:120px"></div><div class="btn"></div></div><p class="wire-cap"><b>Can I run it?</b>Pick, then a yes or no with the cost in time.</p></div>
+      <div class="rv"><div class="wire"><div class="bar" style="width:40%;height:16px"></div><div class="blk" style="height:28px"></div><div class="blk" style="height:150px;background:linear-gradient(transparent 60%,#dcdcdc 60%)"></div><div class="row"><div class="blk" style="flex:1;height:48px"></div><div class="blk" style="flex:1;height:48px"></div><div class="blk" style="flex:1;height:48px"></div></div><div class="blk" style="height:56px"></div></div><p class="wire-cap"><b>Today</b>One chart, three totals, one takeaway.</p></div>
+      <div class="rv"><div class="wire" style="background:#ececec"><div class="bar" style="width:40%;margin:30px auto 0"></div><div class="bar" style="width:55%;height:40px;margin:0 auto"></div><div style="margin-top:auto;display:grid;gap:8px;margin-bottom:40px"><div class="blk" style="height:56px;background:#fff"></div><div class="blk" style="height:78px;background:#fff"></div></div></div><p class="wire-cap"><b>Alerts</b>Forecast plus the fix, on the lock screen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="system">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">10 · Design system</span><div><h2>Built for the dark</h2><p>Most of Volt is used at night, during outages. The interface is dark by default, with one colour for each power source so you can read the home screen at a glance.</p></div></div>
+    <div class="ds">
+      <div class="ds-card rv"><h3>Colour <span>One per source</span></h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#ffb020"></i><div><b>Sun</b><span>#FFB020</span></div></div>
+          <div class="sw"><i style="background:#b8f24a"></i><div><b>Battery</b><span>#B8F24A</span></div></div>
+          <div class="sw"><i style="background:#6ea8ff"></i><div><b>Grid</b><span>#6EA8FF</span></div></div>
+          <div class="sw"><i style="background:#ff7a59"></i><div><b>Generator</b><span>#FF7A59</span></div></div>
+          <div class="sw"><i style="background:#0c0f13"></i><div><b>Night</b><span>#0C0F13</span></div></div>
+          <div class="sw"><i style="background:#161a20"></i><div><b>Surface</b><span>#161A20</span></div></div>
+          <div class="sw"><i style="background:#1e232b"></i><div><b>Raised</b><span>#1E232B</span></div></div>
+          <div class="sw"><i style="background:#eef0f2"></i><div><b>Text</b><span>#EEF0F2</span></div></div>
+        </div>
+      </div>
+      <div class="ds-card rv" style="background:#0c0f13;color:#eef0f2;border-color:#0c0f13"><h3>Type <span style="color:#8a929d">Inter Tight · DM Mono</span></h3>
+        <div class="type-row" style="border-color:#262c35"><span>58 / 600</span><b style="font-size:58px;font-weight:600;letter-spacing:-.05em;line-height:1">68%</b></div>
+        <div class="type-row" style="border-color:#262c35"><span>27 / 600</span><b style="font-size:27px;font-weight:600;letter-spacing:-.035em">Can I run it?</b></div>
+        <div class="type-row" style="border-color:#262c35"><span>17 / 600</span><b style="font-size:17px;font-weight:600">until 4:40 am</b></div>
+        <div class="type-row" style="border-color:#262c35"><span>14 / 400</span><span style="font:400 14px var(--sans);color:#eef0f2">Ironing now still gets you to 3:50 am.</span></div>
+        <div class="type-row" style="border-color:#262c35"><span>Mono 12</span><span style="font:400 12px var(--mono);color:#8a929d">1,200 W · 41°C</span></div>
+      </div>
+      <div class="ds-card ds-wide rv" style="background:#0c0f13;border-color:#0c0f13;color:#eef0f2"><h3>Components <span style="color:#8a929d">Readable at arm's length in the dark</span></h3>
+        <div class="comp-grid" style="color:#eef0f2">
+          <span class="v-btn sun" style="padding:0 20px">Can I run something?</span><span class="v-btn bat" style="padding:0 20px">Run it now</span><span class="v-btn ghost" style="padding:0 20px">Remind me</span>
+          <span class="vtog"></span><span class="vtog off"></span>
+          <div class="src" style="margin:0;width:320px"><div><span class="k"><i style="background:var(--sun)"></i>Solar</span><b>2.4 kW</b><span>Strong</span></div><div><span class="k"><i style="background:var(--grid)"></i>Grid</span><b>On</b><span>Since 2 pm</span></div><div class="off"><span class="k"><i style="background:var(--gen)"></i>Gen</span><b>Off</b><span>—</span></div></div>
+          <div class="rule" style="margin:0;width:300px"><span class="when">When battery is below 30%</span><div class="then">Turn off the AC<span class="vtog"></span></div></div>
+          <div class="besttime" style="margin:0;width:340px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span><b>Better at 11 am.</b> The sun covers it fully.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="screens" style="background:var(--paper-2);overflow:hidden">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">11 · Screens</span><div><h2>The final design</h2><p>Seven screens, from the evening check to the monthly savings.</p></div></div>
+    <div class="gal-nav"><button type="button" data-gal="prev" aria-label="Previous screens">←</button><button type="button" data-gal="next" aria-label="Next screens">→</button></div>
+    <div class="gallery" tabindex="0" aria-label="App screens">
+      <figure><span data-phone="home" data-s=".8"></span><figcaption><b>Home</b><span>Battery as a clock time. What's on, what's using power, and the one button people need.</span></figcaption></figure>
+      <figure><span data-phone="check" data-s=".8"></span><figcaption><b>Can I run it?</b><span>Pick an appliance. A clear yes or no, the cost in time, and a better moment.</span></figcaption></figure>
+      <figure><span data-phone="today" data-s=".8"></span><figcaption><b>Today</b><span>Solar against your use, with grid hours shaded and one plain takeaway.</span></figcaption></figure>
+      <figure><span data-phone="alert" data-s=".8"></span><figcaption><b>Alerts</b><span>Warnings arrive in the evening, with the fix built in.</span></figcaption></figure>
+      <figure><span data-phone="health" data-s=".8"></span><figcaption><b>System health</b><span>Dusty panels and battery wear, explained, with a way to book the installer.</span></figcaption></figure>
+      <figure><span data-phone="rules" data-s=".8"></span><figcaption><b>Rules</b><span>Simple "when this, do that" automations and what to keep on longest.</span></figcaption></figure>
+      <figure><span data-phone="savings" data-s=".8"></span><figcaption><b>Savings</b><span>Naira saved against the generator, petrol avoided and payback so far.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="iteration">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">12 · Iteration</span><div><h2>The home screen, before and after</h2><p>The first version copied what inverter apps show. It was accurate and useless at 9 pm: you still had to do the maths yourself.</p></div></div>
+    <div class="iter">
+      <div class="iter-col before rv"><span class="kicker">Version 1 · Readings</span><span data-phone="v1" data-s=".72"></span>
+        <ul><li>Eight readings, all equally loud</li><li>Engineering labels: SOC, PV, AC_IN</li><li>No answer to "how long will it last?"</li><li>Nothing to do next</li></ul></div>
+      <div class="iter-col after rv"><span class="kicker">Version 2 · An answer</span><span data-phone="home" data-s=".72"></span>
+        <ul><li>One answer, in clock time</li><li>Sources in plain words and colours</li><li>What's using power, by appliance</li><li>The next step, one tap away</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec dark" id="prototype">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">13 · Prototype</span><div><h2>Try it</h2><p>Tap the phone, use the tab bar, or jump to any step.</p></div></div>
+    <div class="proto">
+      <div>
+        <ol class="proto-steps">
+          <li><button type="button" data-step="home"><span class="k">01</span><span><b>Home</b><span>Tap "Can I run something?"</span></span></button></li>
+          <li><button type="button" data-step="check"><span class="k">02</span><span><b>Can I run it?</b><span>Tap "Run it now" or "Remind me"</span></span></button></li>
+          <li><button type="button" data-step="today"><span class="k">03</span><span><b>Today</b><span>Tap the bolt for system health</span></span></button></li>
+          <li><button type="button" data-step="health"><span class="k">04</span><span><b>System health</b><span>Dusty panels, explained</span></span></button></li>
+          <li><button type="button" data-step="alert"><span class="k">05</span><span><b>Alerts</b><span>Tap "Turn off AC"</span></span></button></li>
+          <li><button type="button" data-step="rules"><span class="k">06</span><span><b>Rules</b><span>Automations and priorities</span></span></button></li>
+          <li><button type="button" data-step="savings"><span class="k">07</span><span><b>Savings</b><span>What solar saved this month</span></span></button></li>
+        </ol>
+        <div class="proto-ctrl"><button type="button" id="proto-prev">← Back</button><button type="button" id="proto-next">Next →</button><button type="button" id="proto-reset">Start again</button></div>
+        <p id="proto-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+      </div>
+      <div><div class="proto-phone" id="proto-phone"></div><p class="proto-hint">Tapping anywhere else highlights what you can tap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="outcomes">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">14 · Outcomes</span><div><h2>How I would measure it</h2><p>Targets for a pilot with 30 homes through two installers. These are goals to test, not results.</p></div></div>
+    <div class="cs-body">
+      <div class="out">
+        <div class="out-card rv"><b>-30<span>%</span></b><h3>Generator hours</h3><p>Measured from fuel logs before and after, for the same homes over the same months.</p></div>
+        <div class="out-card rv"><b>50<span>%</span></b><h3>Fewer "can I use it?" calls</h3><p>Counted by the installers, who currently field these calls by phone and WhatsApp.</p></div>
+        <div class="out-card rv"><b>0</b><h3>Surprise blackouts</h3><p>Nights where the battery ran out with no warning at least two hours before.</p></div>
+      </div>
+      <div class="reflect" style="margin-top:72px">
+        <div class="rv"><h3 class="h3">What I learned</h3><div class="prose" style="margin-top:14px"><p>Good data products answer a question before they show a chart. The ring with a clock time does more work than every other screen.</p><p>Designing dark-first for real outage conditions changed contrast, colour and type size decisions from the start.</p></div></div>
+        <div class="rv"><h3 class="h3">What I would do next</h3><div class="prose" style="margin-top:14px"><p><strong>Installer dashboard:</strong> one view of 40 homes, with faults and cleaning reminders.</p><p><strong>Household sharing:</strong> let everyone at home ask "Can I run it?" so the arguments stop.</p><p><strong>Test the forecast:</strong> compare predicted and real run-out times across a month of outages.</p></div></div>
+      </div>
+      <div class="rv" style="margin-top:72px"><span class="kicker">Sources</span>
+        <ol class="sources" style="margin-top:16px">
+          <li><a href="https://www.legit.ng/business-economy/energy/1703439-electricity-woes-push-nigerians-spend-n435bn-29-million-solar-panels-in-2025" target="_blank" rel="noopener">Electricity woes push Nigerians to spend N435 billion on 2.9 million solar panels in 2025</a> · Legit.ng, March 2026 (NBS foreign trade statistics)</li>
+          <li><a href="https://nairametrics.com/2025/08/26/nigeria-emerges-as-africas-second-largest-solar-importer-amid-60-surge-across-continent/" target="_blank" rel="noopener">Nigeria emerges as Africa's second-largest solar importer amid 60% surge across continent</a> · Nairametrics, August 2025 (Ember)</li>
+          <li><a href="https://guardian.ng/business-services/business/half-of-nigerians-spend-almost-100-of-incomes-on-food-says-report/" target="_blank" rel="noopener">Half of Nigerians spend almost 100% of incomes on food, says report</a> · The Guardian Nigeria, April 2025 (Nigerian Consumer Outlook Report 2025)</li>
+          <li><a href="https://nairametrics.com/2024/04/03/nerc-increases-electricity-tariffs-for-band-a-customers-to-n225-kwh/?amp=1" target="_blank" rel="noopener">NERC increases electricity tariffs for Band A customers to N225/kWh</a> · Nairametrics, April 2024</li>
+        </ol>
+        <p style="margin-top:16px;font-size:13px;color:var(--muted)">Energy figures, prices and savings in the app screens are illustrative.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <span class="mono" style="opacity:.6">Case study by MANNORR</span>
+    <h2 style="margin-top:20px">Work with MANNORR</h2>
+    <p style="margin-top:20px;font-size:19px;line-height:1.5;color:rgba(241,241,236,.72);max-width:48ch">Product design, brand identity and strategy. Tell me what you are building and a proposal arrives in your inbox.</p>
+    <div class="row"><a class="btn-c solid" href="/work-with-me">Work with me →</a><a class="btn-c" href="/oja">Previous: Ọjà</a><a class="btn-c" href="/works">More work</a></div>
+    <small><span>© 2026 Adeniran Oluwanifemi (MANNORR)</span><span>Volt is a concept project. Not a real company.</span></small>
+  </div>
+</footer>
+</body>
+</html>

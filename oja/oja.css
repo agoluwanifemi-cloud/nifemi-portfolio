@@ -513,3 +513,4 @@ h3.h3{font-weight:600;font-size:24px;letter-spacing:-.025em;line-height:1.2}
 @media (max-width:560px){.proto-phone .phone{--s:.86}.iter-col .phone{--s:.62}.gallery{padding:12px 20px 40px;margin:0 -20px}.cs-sec{padding:72px 0}}
 @media (max-width:380px){.proto-phone .phone{--s:.8}}
 .gallery{margin-right:calc(50% - 50vw)}
+.ds-card h3{flex-wrap:wrap;gap:4px 12px}
