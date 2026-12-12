@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PiggyVest, redesigned · Unofficial UX concept by MANNORR</title>
+<meta name="description" content="An unofficial redesign concept of the PiggyVest app: organising savings by when you can use the money, goal-first saving, and honest break costs. Not affiliated with PiggyVest. By Adeniran Oluwanifemi (MANNORR).">
+<meta name="theme-color" content="#f4f6f9">
+<link rel="canonical" href="https://mannorr.com/piggyvest">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PiggyVest, redesigned · Unofficial UX concept by MANNORR">
+<meta property="og:description" content="Savings organised by when you can use them, goal-first saving, and honest break costs. An unofficial concept, not affiliated with PiggyVest.">
+<meta property="og:url" content="https://mannorr.com/piggyvest">
+<meta property="og:image" content="https://mannorr.com/piggyvest/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mannorr.com/piggyvest/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/piggyvest/pv.css?v=1">
+<script defer src="/piggyvest/pv.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to the case study</a>
+
+<header class="cs-top">
+  <div class="wrap">
+    <a class="cs-back" href="/works" aria-label="Back to MANNORR works"><svg viewBox="0 0 240 179"><polygon points="30,53.97 87.24,53.97 159.31,126.03 159.31,186.03 121.72,186.03 121.72,144.66 68.62,91.55 68.62,186.03 30,186.03" transform="translate(-26 -50)" fill="currentColor"/><polygon points="130.34,53.97 159.66,53.97 210,104.31 210,186.03 172.41,186.03 172.41,121.55 130.34,79.48" transform="translate(-26 -50)" fill="currentColor"/></svg><span>MANNORR · Works</span></a>
+    <nav class="cs-toc" aria-label="Case study sections">
+      <a href="#overview">Overview</a><a href="#context">Context</a><a href="#audit">Audit</a><a href="#insights">Insights</a><a href="#people">People</a><a href="#principles">Principles</a><a href="#structure">Structure</a><a href="#system">System</a><a href="#screens">Screens</a><a href="#prototype">Prototype</a><a href="#outcomes">Outcomes</a>
+    </nav>
+  </div>
+  <i class="cs-progress"></i>
+</header>
+
+<main>
+<section class="cs-hero" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="cs-hero-grid" style="align-items:end">
+      <div>
+        <span class="tag"><i></i>Unofficial redesign · UX case study · 2026</span>
+        <h1>PiggyVest, redesigned<span>.</span></h1>
+      </div>
+      <div>
+        <p class="lede" style="max-width:26ch">What if your savings were organised by when you can use the money, not by product names?</p>
+        <dl class="cs-meta" style="max-width:none">
+          <div><dt>Role</dt><dd>Audit, research, UX and UI</dd></div>
+          <div><dt>Platforms</dt><dd>iOS, Android and web</dd></div>
+          <div><dt>Timeline</dt><dd>4 weeks, solo</dd></div>
+          <div><dt>Focus</dt><dd>Home, goals, withdrawals</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="unoff"><b>Unofficial concept.</b> Not affiliated with, endorsed by or made for PiggyVest. PiggyVest and its product names belong to their owner. No official assets were used.</p>
+    <div class="r-hero" aria-hidden="true">
+      <span data-laptop="web" data-s=".92"></span>
+      <span data-phone="home" data-s=".66"></span>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="overview">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">01 · Overview</span><div><h2>A trusted app with too many rules.</h2>
+      <p>PiggyVest helps millions of Nigerians save, and people like it. But each way of saving has its own interest rate, its own lock, and its own cost for taking money out early. The app shows them as separate products, so the question people care about, "when can I use my money?", has no single answer.</p></div></div>
+    <div class="cs-body">
+      <div class="ov-grid">
+        <div class="ov-card rv"><span class="kicker">Problem</span><h3>Products first, people second</h3><p>Piggybank, Safelock, Target Savings, Flex, HouseMoney: users must learn each name and its rules before they can plan.</p></div>
+        <div class="ov-card rv"><span class="kicker">Redesign</span><h3>Money by date</h3><p>The home screen groups every naira by when it becomes free to use. New savings start with the goal, and the app suggests the right product.</p></div>
+        <div class="ov-card rv"><span class="kicker">Biggest change</span><h3>Honest withdrawals</h3><p>Before breaking a goal, you see the exact cost in naira, and any money you could take for free instead.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec dark" id="context">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">02 · Context</span><div><h2>A big, loved product</h2><p>Redesigning a successful app means keeping what works. The numbers say a lot works.</p></div></div>
+    <div class="cs-body">
+      <div class="stats">
+        <div class="stat rv"><b>6m+</b><p>Users, according to PiggyVest's 2025 figures.</p><a href="https://techpoint.africa/news/piggyvest-2025-payouts/" target="_blank" rel="noopener">Techpoint Africa, Jan 2026 ↗</a></div>
+        <div class="stat rv"><b>₦1.3tn</b><p>Paid out to users in 2025, up 56% from ₦835bn in 2024.</p><a href="https://techpoint.africa/news/piggyvest-2025-payouts/" target="_blank" rel="noopener">Techpoint Africa ↗</a></div>
+        <div class="stat rv"><b>4.6★</b><p>On the Nigerian App Store, from about 42,000 ratings.</p><a href="https://apps.apple.com/ng/app/piggyvest/id1263117994" target="_blank" rel="noopener">App Store ↗</a></div>
+        <div class="stat rv"><b>#1</b><p>Complaint theme in recent app reviews: "difficult to navigate UI".</p><a href="https://www.unitQ.com/unitq-scorecards/piggyvest/" target="_blank" rel="noopener">unitQ scorecard, Dec 2026 ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="audit">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">03 · Audit</span><div><h2>Four products, four sets of rules</h2><p>From public rates published in November 2025. Each rule makes sense on its own. Together, they're a lot to hold in your head.</p></div></div>
+    <div class="cs-body">
+      <div class="tbl-scroll rv"><table class="cmp rules-t">
+        <thead><tr><th>Product</th><th>Interest</th><th>When you can take it</th><th>Taking it early</th></tr></thead>
+        <tbody>
+          <tr><th>Piggybank</th><td><b>17%</b> a year, daily</td><td>Free withdrawal once every 90 days</td><td>Outside that day, a fee</td></tr>
+          <tr><th>Safelock</th><td><b>14 to 20%</b>, paid upfront</td><td>When the lock ends, 10 to 365 days</td><td class="bad">Not possible</td></tr>
+          <tr><th>Target Savings</th><td><b>About 12%</b> a year</td><td>On the goal's end date</td><td class="bad">1% fee and you lose the interest</td></tr>
+          <tr><th>HouseMoney</th><td><b>14%</b> a year</td><td>Only in the month it matures</td><td class="bad">Not until that month</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose rv" style="margin-top:40px">
+        <p><strong>What this means for a user:</strong> to answer "can I get ₦200,000 next week?", you have to open each product, remember its rule, and work out the cost yourself. The app has the answer. It just doesn't show it.</p>
+        <p><strong>How I audited:</strong> the published rules above, public app store reviews and review-analysis scorecards, and the app's own feature descriptions. I didn't use any private data, and the "current" structure below is drawn from public descriptions, not copied screens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="insights" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">04 · Insights</span><div><h2>Four things the redesign has to answer</h2></div></div>
+    <div class="cs-body">
+      <div class="ins">
+        <div class="ins-card rv"><span class="n">01</span><h3>People save for things, not products.</h3><p>PiggyVest's own 2025 report says rent, vacations and starting a business were the top goals.</p><p class="so"><b>So:</b> new savings start with "what for?", and the app picks the product.</p></div>
+        <div class="ins-card rv"><span class="n">02</span><h3>"When can I use it?" is the real question.</h3><p>A total balance hides that most of it is locked, some is free, and some frees up next month.</p><p class="so"><b>So:</b> the home screen groups money by the date it becomes available.</p></div>
+        <div class="ins-card rv"><span class="n">03</span><h3>Break costs are found out too late.</h3><p>The fee and lost interest only become real at the moment of withdrawal.</p><p class="so"><b>So:</b> show the exact cost in naira first, and a free alternative if there is one.</p></div>
+        <div class="ins-card rv"><span class="n">04</span><h3>Percentages don't feel like money.</h3><p>"12% a year" is abstract. "About ₦24,000 by August" is a reason to keep going.</p><p class="so"><b>So:</b> interest is shown in naira, with a date.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="people">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">05 · People</span><div><h2>Who the redesign serves</h2><p>Two proto-personas built from public reviews and reports. Assumptions to test, not real users.</p></div></div>
+    <div class="cs-body">
+      <div class="personas">
+        <article class="persona rv">
+          <div class="persona-top"><span class="avatar" style="background:var(--blue)">C</span><div><h3>Chidi, 29</h3><p>Software tester · Lagos · Saving for rent</p></div></div>
+          <div class="persona-body">
+            <blockquote>"I have five pots of money and I still don't know what I can actually use."</blockquote>
+            <div><span class="kicker">Goals</span><ul class="goals" style="margin-top:10px"><li>Pay rent in March without stress</li><li>Start a small bakery next year</li><li>Earn the best interest he can</li></ul></div>
+            <div><span class="kicker">Frustrations</span><ul class="pains" style="margin-top:10px"><li>Each product has different rules</li><li>Lost interest breaking a goal once</li><li>Can't see when money frees up</li></ul></div>
+          </div>
+        </article>
+        <article class="persona rv">
+          <div class="persona-top"><span class="avatar" style="background:var(--navy)">F</span><div><h3>Funmi, 41</h3><p>Fabric trader · Ibadan · Keeps business funds in savings</p></div></div>
+          <div class="persona-body">
+            <blockquote>"I need to know what I can move today for stock, without breaking what I saved for school fees."</blockquote>
+            <div><span class="kicker">Goals</span><ul class="goals" style="margin-top:10px"><li>Cash for stock at short notice</li><li>School fees ready every term</li><li>Simple, clear numbers</li></ul></div>
+            <div><span class="kicker">Frustrations</span><ul class="pains" style="margin-top:10px"><li>Too many product names</li><li>Surprises when withdrawing</li><li>Hard to plan around locks</li></ul></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec leaf" id="principles">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">06 · Principles</span><div><h2>Rules for the redesign</h2></div></div>
+    <div class="princ">
+      <div class="pr rv"><b>01</b><h3>Keep what people trust</h3><p>Same products, same rates, same rules. The redesign changes how they're shown, not what they are.</p></div>
+      <div class="pr rv"><b>02</b><h3>Dates before product names</h3><p>Lead with when money is free to use. Product names become a detail.</p></div>
+      <div class="pr rv"><b>03</b><h3>Every rule in one sentence</h3><p>Next to every goal, its rule in plain words, before you need it.</p></div>
+      <div class="pr rv"><b>04</b><h3>Show the cost, then the better way</h3><p>No surprise fees. If there's a free option, offer it first.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="structure">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">07 · Structure</span><div><h2>From products to dates and goals</h2><p>The biggest change is under the surface: how the app is organised.</p></div></div>
+    <div class="iab">
+      <div class="rv"><span class="kicker">Today · product-first</span>
+        <div class="tree"><span class="root">Home: total balance</span>
+          <div class="lvl"><span class="n">Piggybank</span><span class="n">Safelock</span><span class="n">Target Savings</span><span class="n">Flex Naira</span><span class="n">Flex Dollar</span><span class="n">HouseMoney</span><span class="n">Investify</span></div>
+          <div class="lvl" style="margin-left:18px"><span class="n">Its own rules<small>learn each one</small></span><span class="n">Its own withdraw flow<small>cost shown late</small></span></div></div>
+        <p>To plan, you open each product and remember its rule. The total balance mixes money you can use with money you can't.</p></div>
+      <div class="rv"><span class="kicker">Redesign · date-first and goal-first</span>
+        <div class="tree"><span class="root" style="background:var(--blue)">Home: when you can use it</span>
+          <div class="lvl"><span class="n hl">Now<small>Flex</small></span><span class="n hl">Next free day<small>Piggybank</small></span><span class="n hl">By goal date<small>Rent, Business…</small></span><span class="n hl">Locked<small>Safelock</small></span></div>
+          <div class="lvl" style="margin-left:18px"><span class="n">New savings starts with "what for?"<small>product suggested</small></span><span class="n">One "take money out" flow<small>cost and free options first</small></span></div></div>
+        <p>The same products, grouped by the question people ask. One withdraw flow for everything, which checks free money first.</p></div>
+    </div>
+    <div class="flow-wrap rv" style="margin-top:16px">
+      <svg viewBox="0 0 1100 230" role="img" aria-label="Take money out flow: enter amount, app checks free money first. If enough is free, use it. If not, show the exact cost of breaking a goal, then confirm.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#95a0b4"/></marker></defs>
+        <g font-family="Inter Tight, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+          <g fill="#fff" stroke="#c9d1dd" stroke-width="1.5"><rect x="10" y="86" width="150" height="56" rx="16"/><rect x="200" y="86" width="150" height="56" rx="16"/><rect x="620" y="150" width="190" height="56" rx="16"/></g>
+          <polygon points="470,74 540,114 470,154 400,114" fill="#e3ecff" stroke="#2563eb" stroke-width="1.5"/>
+          <rect x="620" y="24" width="190" height="56" rx="16" fill="#12a37a"/><rect x="860" y="150" width="200" height="56" rx="16" fill="#0c1a2e"/>
+          <g fill="#0c1a2e"><text x="85" y="119">"Take money out"</text><text x="275" y="119">How much?</text><text x="715" y="183">Show exact cost</text></g>
+          <text x="470" y="118" font-size="12" fill="#1d4ed8">Free money enough?</text><text x="715" y="57" fill="#fff">Use free money</text><text x="960" y="183" fill="#fff">Break goal anyway</text>
+        </g>
+        <g stroke="#95a0b4" stroke-width="1.5" fill="none" marker-end="url(#ar)"><path d="M160 114H196"/><path d="M350 114H396"/><path d="M510 96Q540 52 616 52"/><path d="M510 132Q540 178 616 178"/><path d="M810 178H856"/><path d="M715 150V84"/></g>
+        <g font-family="DM Mono, monospace" font-size="11" fill="#647089"><text x="536" y="66">Yes</text><text x="536" y="172">No, or partly</text><text x="724" y="122">Offer it too</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="wireframes" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">08 · Wireframes</span><div><h2>Structure before style</h2></div></div>
+    <div class="wires2">
+      <div class="rv"><div class="wire"><div class="bar" style="width:50%;height:14px"></div><div class="blk" style="height:100px;background:#2b2b2b;border:0"></div><div class="bar" style="width:40%"></div><div class="row"><div class="dot" style="border-radius:10px"></div><div class="bar" style="flex:1"></div></div><div class="row"><div class="dot" style="border-radius:10px"></div><div class="bar" style="flex:1"></div></div><div class="row"><div class="dot" style="border-radius:10px"></div><div class="bar" style="flex:1"></div></div><div class="row"><div class="dot" style="border-radius:10px"></div><div class="bar" style="flex:1"></div></div><div class="btn"></div></div><p class="wire-cap"><b>Home</b>Total, then money by date.</p></div>
+      <div class="rv"><div class="wire"><div class="bar" style="width:60%;height:16px"></div><div style="width:55%;aspect-ratio:1;border-radius:50%;border:12px solid #d6d6d6;margin:6px auto"></div><div class="row"><div class="blk" style="flex:1;height:44px"></div><div class="blk" style="flex:1;height:44px"></div></div><div class="blk" style="height:54px;background:#e4e4e4"></div><div class="btn"></div></div><p class="wire-cap"><b>Goal</b>Progress, interest in naira, the rule.</p></div>
+      <div class="rv"><div class="wire"><div class="blk" style="height:46px"></div><div class="blk" style="height:120px;background:#eaeaea"></div><div class="blk" style="height:70px;background:#dcdcdc"></div><div class="btn" style="background:#2b2b2b"></div><div class="btn" style="margin-top:0"></div></div><p class="wire-cap"><b>Take money out</b>Cost first, free option next.</p></div>
+      <div class="rv"><div class="wire"><div class="bar" style="width:70%;height:16px"></div><div class="row" style="flex-wrap:wrap"><div class="blk" style="width:40%;height:30px"></div><div class="blk" style="width:50%;height:30px"></div><div class="blk" style="width:45%;height:30px"></div><div class="blk" style="width:35%;height:30px"></div></div><div class="blk" style="height:40px"></div><div class="blk" style="height:40px"></div><div class="btn"></div></div><p class="wire-cap"><b>New savings</b>Start with the goal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="system">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">09 · Design system</span><div><h2>Calm, clear, trustworthy</h2><p>A redrawn interface in the spirit of a savings brand: navy for the total, blue for actions, and one colour per type of access so the home screen reads at a glance.</p></div></div>
+    <div class="ds">
+      <div class="ds-card rv"><h3>Colour <span>Access colours</span></h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#12a37a"></i><div><b>Now</b><span>#12A37A</span></div></div>
+          <div class="sw"><i style="background:#7aa5ff"></i><div><b>Soon</b><span>#7AA5FF</span></div></div>
+          <div class="sw"><i style="background:#2563eb"></i><div><b>Goal</b><span>#2563EB</span></div></div>
+          <div class="sw"><i style="background:#e8a317"></i><div><b>Locked</b><span>#E8A317</span></div></div>
+          <div class="sw"><i style="background:#0c1a2e"></i><div><b>Navy</b><span>#0C1A2E</span></div></div>
+          <div class="sw"><i style="background:#f7f9fc"></i><div><b>Paper</b><span>#F7F9FC</span></div></div>
+          <div class="sw"><i style="background:#d6453d"></i><div><b>Cost</b><span>#D6453D</span></div></div>
+          <div class="sw"><i style="background:#e3ecff"></i><div><b>Blue 50</b><span>#E3ECFF</span></div></div>
+        </div>
+      </div>
+      <div class="ds-card rv"><h3>Type <span>Inter Tight · DM Mono</span></h3>
+        <div class="type-row"><span>34 / 600</span><b style="font-size:34px;font-weight:600;letter-spacing:-.04em">₦2,184,500</b></div>
+        <div class="type-row"><span>26 / 600</span><b style="font-size:26px;font-weight:600;letter-spacing:-.035em">What are you saving for?</b></div>
+        <div class="type-row"><span>14 / 600</span><b style="font-size:14px;font-weight:600">Free from 14 Jan</b></div>
+        <div class="type-row"><span>12.5 / 400</span><span style="font:400 12.5px var(--sans);color:var(--ink-2)">Taking it out early costs 1% and the interest it has earned.</span></div>
+      </div>
+      <div class="ds-card ds-wide rv"><h3>Components <span>Rules and costs are components too</span></h3>
+        <div class="comp-grid">
+          <span class="p-btn pri" style="padding:0 20px">Use the free money</span><span class="p-btn sec" style="padding:0 20px">Edit goal</span><span class="p-btn dk" style="padding:0 20px">Take money out</span>
+          <div class="rule" style="max-width:380px;margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span><b>The rule:</b> yours on 30 June. Taking it early costs 1% and the interest.</span></div>
+          <div class="better" style="max-width:320px;margin:0"><h4>Or get ₦184,500 for free</h4><p>From Flex today and Piggybank on 14 Jan.</p></div>
+          <div class="chips" style="margin:0"><span class="on">Vacation</span><span>Rent</span><span>New business</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="screens" style="background:var(--paper-2);overflow:hidden">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">10 · Screens</span><div><h2>The redesign</h2><p>Five phone screens, and the same idea on the web.</p></div></div>
+    <div class="gal-nav"><button type="button" data-gal="prev" aria-label="Previous screens">←</button><button type="button" data-gal="next" aria-label="Next screens">→</button></div>
+    <div class="gallery" tabindex="0" aria-label="Redesigned screens">
+      <figure><span data-phone="home" data-s=".8"></span><figcaption><b>Home</b><span>The total, then every naira grouped by when it's free to use. Product names move to the second line.</span></figcaption></figure>
+      <figure><span data-phone="goal" data-s=".8"></span><figcaption><b>Goal</b><span>Progress, interest in naira, and the goal's rule in one sentence.</span></figcaption></figure>
+      <figure><span data-phone="break" data-s=".8"></span><figcaption><b>Take money out</b><span>The exact cost of breaking the goal, then a free way to get almost the same amount.</span></figcaption></figure>
+      <figure><span data-phone="new" data-s=".8"></span><figcaption><b>New savings</b><span>Starts with what you're saving for, how much and by when.</span></figcaption></figure>
+      <figure><span data-phone="reco" data-s=".8"></span><figcaption><b>Best fit</b><span>The product that suits the goal, why, and the trade-offs of the others.</span></figcaption></figure>
+    </div>
+    <div class="lshot rv"><div><span data-laptop="web" data-s=".82"></span></div><div><span class="kicker">Web</span><h3>Money map</h3><p>On a bigger screen, a timeline of when each part of your savings becomes available, your goals, and a plain answer to "can I get cash before March?"</p></div></div>
+  </div>
+</section>
+
+<section class="cs-sec" id="iteration">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">11 · Before and after</span><div><h2>The home screen</h2><p>Left: a product-first home, redrawn from public descriptions of the current app, not a copy of its screens. Right: the redesign.</p></div></div>
+    <div class="iter">
+      <div class="iter-col before rv"><span class="kicker">Product-first</span><span data-phone="v1" data-s=".66"></span>
+        <ul><li>One total mixes free and locked money</li><li>Seven product tiles, each with its own rules</li><li>No sign of when money becomes free</li><li>Costs show up only when withdrawing</li></ul></div>
+      <div class="iter-col after rv"><span class="kicker">Date-first</span><span data-phone="home" data-s=".66"></span>
+        <ul><li>The total, split by when you can use it</li><li>Goals by name: Rent, New business</li><li>Interest shown in naira</li><li>One "Take money out" that checks free money first</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec dark" id="prototype">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">12 · Prototype</span><div><h2>Try it</h2><p>Tap the phone, or jump to any step.</p></div></div>
+    <div class="proto">
+      <div>
+        <ol class="proto-steps">
+          <li><button type="button" data-step="home"><span class="k">01</span><span><b>Home</b><span>Tap "New business" or "Take money out"</span></span></button></li>
+          <li><button type="button" data-step="goal"><span class="k">02</span><span><b>Goal</b><span>Tap "Take money out"</span></span></button></li>
+          <li><button type="button" data-step="break"><span class="k">03</span><span><b>Take money out</b><span>Tap "Use the free money instead"</span></span></button></li>
+          <li><button type="button" data-step="new"><span class="k">04</span><span><b>New savings</b><span>Tap the blue + on Home, then "See the best option"</span></span></button></li>
+          <li><button type="button" data-step="reco"><span class="k">05</span><span><b>Best fit</b><span>Tap "Start saving"</span></span></button></li>
+        </ol>
+        <div class="proto-ctrl"><button type="button" id="proto-prev">← Back</button><button type="button" id="proto-next">Next →</button><button type="button" id="proto-reset">Start again</button></div>
+      </div>
+      <div><div class="proto-phone" id="proto-phone"></div><p class="proto-hint">Tapping anywhere else highlights what you can tap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" id="outcomes">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">13 · Outcomes</span><div><h2>How I would measure it</h2><p>If this were tested with real users. These are targets, not results.</p></div></div>
+    <div class="cs-body">
+      <div class="out">
+        <div class="out-card rv"><b>-40<span>%</span></b><h3>Goals broken early</h3><p>When a free option is offered first, fewer people should pay to break a goal.</p></div>
+        <div class="out-card rv"><b>5<span>s</span></b><h3>To answer "what can I use?"</h3><p>Measured in a first-click test: find how much money is free this month.</p></div>
+        <div class="out-card rv"><b>+20<span>%</span></b><h3>Goals completed</h3><p>Goals that reach their end date, compared with today's flow.</p></div>
+      </div>
+      <div class="reflect" style="margin-top:72px">
+        <div class="rv"><h3 class="h3">What I learned</h3><div class="prose" style="margin-top:14px"><p>Redesigning a popular product is mostly about restraint. The rates, rules and brand trust are the reason it works. The design job is to make the rules readable.</p><p>The best change isn't visual. Moving from product names to dates changes how people plan their money.</p></div></div>
+        <div class="rv"><h3 class="h3">Limits of this work</h3><div class="prose" style="margin-top:14px"><p>I had no access to PiggyVest's data, research or roadmap, and their team will know constraints I don't. The audit uses public information only.</p><p><strong>Next:</strong> test the date-first home with five savers, and check the withdraw flow with someone who has broken a goal before.</p></div></div>
+      </div>
+      <div class="rv" style="margin-top:72px"><span class="kicker">Sources</span>
+        <ol class="sources" style="margin-top:16px">
+          <li><a href="https://techpoint.africa/news/piggyvest-2025-payouts/" target="_blank" rel="noopener">PiggyVest 2025 payouts</a> · Techpoint Africa, January 2026</li>
+          <li><a href="https://techcabal.com/2025/11/20/interest-rates-for-nigerian-savings-apps/" target="_blank" rel="noopener">Which savings app offers the best interest rates in Nigeria?</a> · TechCabal, November 2025 (product rates and rules)</li>
+          <li><a href="https://technext24.com/news/piggyvest-rent-vacation-business-savings/" target="_blank" rel="noopener">Rent, vacation, new business dominate users' savings targets in 2025</a> · Technext, January 2026</li>
+          <li><a href="https://apps.apple.com/ng/app/piggyvest/id1263117994" target="_blank" rel="noopener">PiggyVest on the App Store (Nigeria)</a> · ratings and feature descriptions</li>
+          <li><a href="https://www.unitQ.com/unitq-scorecards/piggyvest/" target="_blank" rel="noopener">PiggyVest quality scorecard</a> · unitQ, December 2026 (review themes)</li>
+        </ol>
+        <p style="margin-top:16px;font-size:13px;color:var(--muted)">Unofficial concept. Not affiliated with or endorsed by PiggyVest. All balances, names and amounts in the screens are illustrative.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <span class="mono" style="opacity:.6">Case study by MANNORR</span>
+    <h2 style="margin-top:20px">Work with MANNORR</h2>
+    <p style="margin-top:20px;font-size:19px;line-height:1.5;color:rgba(244,246,249,.72);max-width:48ch">Product design, brand identity and strategy. Tell me what you are building and a proposal arrives in your inbox.</p>
+    <div class="row"><a class="btn-c solid" href="/work-with-me">Work with me →</a><a class="btn-c" href="/release">Previous: Release</a><a class="btn-c" href="/works">More work</a></div>
+    <small><span>© 2026 Adeniran Oluwanifemi (MANNORR)</span><span>Unofficial concept. Not affiliated with PiggyVest.</span></small>
+  </div>
+</footer>
+</body>
+</html>
