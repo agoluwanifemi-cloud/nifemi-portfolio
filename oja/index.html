@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ọjà · AI market-run agent · Case study by MANNORR</title>
+<meta name="description" content="Ọjà is a concept app: an AI agent that plans, prices and runs a Lagos household's market shopping, and asks before it spends. A UX case study by Adeniran Oluwanifemi (MANNORR).">
+<meta name="theme-color" content="#f7f3ea">
+<link rel="canonical" href="https://mannorr.com/oja">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ọjà · AI market-run agent · Case study by MANNORR">
+<meta property="og:description" content="An AI agent that does the market run for Lagos households, and asks before it spends. Research, flows, design system and a working prototype.">
+<meta property="og:url" content="https://mannorr.com/oja">
+<meta property="og:image" content="https://mannorr.com/oja/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mannorr.com/oja/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/oja/oja.css?v=1">
+<script defer src="/oja/oja.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to the case study</a>
+
+<header class="cs-top">
+  <div class="wrap">
+    <a class="cs-back" href="/works" aria-label="Back to MANNORR works"><svg viewBox="0 0 240 179"><polygon points="30,53.97 87.24,53.97 159.31,126.03 159.31,186.03 121.72,186.03 121.72,144.66 68.62,91.55 68.62,186.03 30,186.03" transform="translate(-26 -50)" fill="currentColor"/><polygon points="130.34,53.97 159.66,53.97 210,104.31 210,186.03 172.41,186.03 172.41,121.55 130.34,79.48" transform="translate(-26 -50)" fill="currentColor"/></svg><span>MANNORR · Works</span></a>
+    <nav class="cs-toc" aria-label="Case study sections">
+      <a href="#overview">Overview</a><a href="#context">Context</a><a href="#insights">Insights</a><a href="#people">People</a><a href="#journey">Journey</a><a href="#principles">Principles</a><a href="#structure">Flows</a><a href="#system">System</a><a href="#screens">Screens</a><a href="#prototype">Prototype</a><a href="#outcomes">Outcomes</a>
+    </nav>
+  </div>
+  <i class="cs-progress"></i>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="cs-hero">
+  <div class="wrap">
+    <div class="cs-hero-grid">
+      <div>
+        <span class="tag"><i></i>Concept project · UX case study · 2026</span>
+        <h1>Ọjà<span>.</span></h1>
+        <p class="lede">An AI agent that does the market run for Lagos households, and asks before it spends.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Research, product and UX design, UI and design system</dd></div>
+          <div><dt>Platform</dt><dd>iOS and Android app, with WhatsApp updates</dd></div>
+          <div><dt>Timeline</dt><dd>6 weeks, solo</dd></div>
+          <div><dt>Tools</dt><dd>Figma, HTML and CSS prototype</dd></div>
+        </dl>
+        <p class="cs-note">Ọjà is a concept I made to explore how people should work with AI agents that spend their money. The market data is real and cited. The people are proto-personas, not interview subjects.</p>
+      </div>
+      <div class="cs-stage" aria-hidden="true">
+        <span data-phone="home"></span>
+        <span data-phone="ask"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="cs-sec" id="overview">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">01 · Overview</span><div><h2>The market run takes a whole Saturday.</h2>
+      <p>For many Lagos families, food is bought in open markets: cheaper than supermarkets, but it costs a day in traffic, haggling and carrying. Ọjà, Yoruba for "market", hands that run to an AI agent and a trusted human shopper, with the family's budget in charge.</p></div></div>
+    <div class="cs-body">
+      <div class="ov-grid">
+        <div class="ov-card rv"><span class="kicker">Problem</span><h3>Food takes most of the money</h3><p>Prices move every week, and families stretch every naira. Saving money means going to the big markets in person, which costs time most working parents don't have.</p></div>
+        <div class="ov-card rv"><span class="kicker">Solution</span><h3>An agent with a shopper</h3><p>Tell Ọjà what you need in plain words. It reads your pantry, compares markets, builds the list, books a shopper, and checks in with photos while the run happens.</p></div>
+        <div class="ov-card rv"><span class="kicker">The real design problem</span><h3>Trust</h3><p>An agent that can spend your money needs clear limits, a reason for every choice, and an easy way to step in. That is the heart of this project.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTEXT ============ -->
+<section class="cs-sec dark" id="context">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">02 · Context</span><div><h2>Why now</h2>
+      <p>Desk research from public sources, 2025 and 2026. Every number links to where it came from.</p></div></div>
+    <div class="cs-body">
+      <div class="stats">
+        <div class="stat rv"><b>19.13%</b><p>Food inflation in Nigeria in October 2026, higher than headline inflation of 14.06%.</p><a href="https://allafrica.com/stories/202611180364.html" target="_blank" rel="noopener">NBS via ThisDay ↗</a></div>
+        <div class="stat rv"><b>50.1%</b><p>of Nigerians surveyed spend almost all of their monthly income on food.</p><a href="https://guardian.ng/business-services/business/half-of-nigerians-spend-almost-100-of-incomes-on-food-says-report/" target="_blank" rel="noopener">NCOR 2025, 7,000+ people ↗</a></div>
+        <div class="stat rv"><b>$1bn+</b><p>Size of Nigeria's online food delivery market in 2025, projected to reach $2.7bn by 2034.</p><a href="https://techcabal.com/2026/04/24/glovo-names-nigeria-fastest-growing-market/" target="_blank" rel="noopener">TechCabal, 2026 ↗</a></div>
+        <div class="stat rv"><b>₦1.4bn</b><p>Chowdeck's Black Friday 2025 sales in four days. Lagos already orders food on phones.</p><a href="https://techcabal.com/2025/12/03/chowdeck-hits-nearly-1-million-in-black-friday-food-delivery-sales/" target="_blank" rel="noopener">TechCabal, 2025 ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section class="cs-sec" id="research">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">03 · Research</span><div><h2>What is out there already</h2>
+      <p>Delivery apps solved the last mile for restaurants and supermarkets. Nobody has solved the open market: the cheapest prices, with the most uncertainty.</p></div></div>
+    <div class="cs-body">
+      <div class="tbl-scroll rv"><table class="cmp">
+        <thead><tr><th>Option</th><th>Open-market prices</th><th>Compares markets</th><th>Plans to a budget</th><th>You check quality</th><th>Time it costs you</th></tr></thead>
+        <tbody>
+          <tr><th>Going yourself</th><td class="yes">Yes</td><td class="no">Only if you walk it</td><td class="no">In your head</td><td class="yes">Yes</td><td>4 to 6 hours</td></tr>
+          <tr><th>Food and quick-commerce apps</th><td class="no">No, store prices</td><td class="no">No</td><td class="no">No</td><td class="no">After delivery</td><td>Minutes</td></tr>
+          <tr><th>Bulk-share platforms</th><td>Partly, bulk only</td><td class="no">No</td><td class="no">No</td><td class="no">After delivery</td><td>Fixed delivery days</td></tr>
+          <tr><th>A personal shopper on WhatsApp</th><td class="yes">Yes</td><td>Sometimes</td><td class="no">No</td><td>Photos, if you ask</td><td>Lots of back and forth</td></tr>
+          <tr class="us"><th>Ọjà</th><td class="yes">Yes</td><td class="yes">Every run</td><td class="yes">Every run</td><td class="yes">Photo checks, live</td><td>One message and one approval</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose rv" style="margin-top:40px">
+        <p><strong>The gap:</strong> the personal shopper on WhatsApp is the closest thing that works today, and it runs on trust and a lot of messages. Ọjà keeps the human shopper and replaces the back-and-forth with an agent that plans, prices and reports.</p>
+        <p><strong>How I would validate it:</strong> a 10-question survey for Lagos parents who shop in open markets, followed by five 30-minute interviews and a week of diary entries during real market runs. The insights below are the hypotheses those would test.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSIGHTS ============ -->
+<section class="cs-sec" id="insights" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">04 · Insights</span><div><h2>Four things the design has to answer</h2></div></div>
+    <div class="cs-body">
+      <div class="ins">
+        <div class="ins-card rv"><span class="n">01</span><h3>The budget is fixed. The prices are not.</h3><p>Families plan around a number. A basket of tomatoes can change price from one week to the next, and from one market to another.</p><p class="so"><b>So:</b> the budget leads every screen, and the agent re-plans when prices move.</p></div>
+        <div class="ins-card rv"><span class="n">02</span><h3>Picking produce is personal.</h3><p>People trust their own eyes for freshness. Handing that over feels risky, especially for tomatoes, pepper and meat.</p><p class="so"><b>So:</b> photo checks for fresh food, with a one-tap "find better ones".</p></div>
+        <div class="ins-card rv"><span class="n">03</span><h3>Nobody wants a surprise charge.</h3><p>An agent that spends money silently is a deal-breaker. So is one that asks about every ₦100.</p><p class="so"><b>So:</b> one approval per run, a small buffer for price changes, and clear levels of control.</p></div>
+        <div class="ins-card rv"><span class="n">04</span><h3>Different markets win on different things.</h3><p>Mile 12 for fresh produce, Ọ̀yìngbò for staples, the nearby market for small top-ups. Shoppers already split their run in their heads.</p><p class="so"><b>So:</b> the agent splits the list across markets and shows the saving.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PEOPLE ============ -->
+<section class="cs-sec" id="people">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">05 · People</span><div><h2>Who it is for</h2>
+      <p>Two proto-personas built from the desk research. They are assumptions to test, not people I interviewed.</p></div></div>
+    <div class="cs-body">
+      <div class="personas">
+        <article class="persona rv">
+          <div class="persona-top"><span class="avatar" style="background:var(--leaf)">T</span><div><h3>Tolu, 34</h3><p>Product manager · Yaba · Married, two children</p></div></div>
+          <div class="persona-body">
+            <blockquote>"I know Mile 12 is cheaper. I just can't give it my whole Saturday any more."</blockquote>
+            <div><span class="kicker">Goals</span><ul class="goals" style="margin-top:10px"><li>Keep food inside ₦250,000 a month</li><li>Get Saturdays back for family and church</li><li>Still eat fresh, local food</li></ul></div>
+            <div><span class="kicker">Frustrations</span><ul class="pains" style="margin-top:10px"><li>Supermarket prices are much higher</li><li>Shoppers on WhatsApp need constant follow-up</li><li>Never sure where the money went</li></ul></div>
+            <div class="persona-tags"><span>Smartphone first</span><span>Pays by transfer</span><span>Shops weekly</span></div>
+          </div>
+        </article>
+        <article class="persona rv">
+          <div class="persona-top"><span class="avatar" style="background:#c98d54">B</span><div><h3>Bisi, 41</h3><p>Market shopper · Ketu · Runs for 9 families</p></div></div>
+          <div class="persona-body">
+            <blockquote>"My customers trust me, but explaining every price on WhatsApp takes longer than the shopping."</blockquote>
+            <div><span class="kicker">Goals</span><ul class="goals" style="margin-top:10px"><li>Take more runs each week</li><li>Get paid before she spends</li><li>Fewer arguments about price</li></ul></div>
+            <div><span class="kicker">Frustrations</span><ul class="pains" style="margin-top:10px"><li>Fronting money for customers</li><li>Lists that change halfway through a run</li><li>Calls while she is haggling</li></ul></div>
+            <div class="persona-tags"><span>Android</span><span>Voice notes</span><span>Knows every seller</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="cs-sec" id="journey">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">06 · Journey</span><div><h2>A Saturday market run today</h2><p>Tolu's run, from list to kitchen, and where Ọjà steps in.</p></div></div>
+    <div class="journey-scroll rv"><div class="journey">
+      <div class="jr stages"><span>Stage</span><span>Plan the list</span><span>Get there</span><span>Buy and haggle</span><span>Carry home</span><span>Track the spend</span></div>
+      <div class="jr"><span>Doing</span><span>Checks the kitchen, writes a list on WhatsApp</span><span>Leaves at 7 am, 1 to 2 hours in traffic</span><span>Walks three sections, compares sellers</span><span>Hires a carrier, waits for a ride</span><span>Adds up receipts in her head, or doesn't</span></div>
+      <div class="jr"><span>Thinking</span><span>"What did we run out of?"</span><span>"Is it worth the fuel?"</span><span>"Is this the real price?"</span><span>"I forgot the onions."</span><span>"Where did ₦15k go?"</span></div>
+      <div class="jr feel"><span class="lbl" style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper-2);padding:18px">Feeling</span>
+        <span class="curve"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c7a51" stop-opacity=".18"/><stop offset="1" stop-color="#2c7a51" stop-opacity="0"/></linearGradient></defs>
+          <line x1="0" x2="1000" y1="60" y2="60" stroke="#e5dccb" stroke-dasharray="4 6"/>
+          <path d="M100 40 C200 40 220 92 300 92 S420 70 500 66 S640 102 700 100 S820 74 900 80 L900 120 L100 120Z" fill="url(#fg)"/>
+          <path d="M100 40 C200 40 220 92 300 92 S420 70 500 66 S640 102 700 100 S820 74 900 80" fill="none" stroke="#1d5a3a" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <g fill="#fff" stroke="#1d5a3a" stroke-width="3" vector-effect="non-scaling-stroke"><circle cx="100" cy="40" r="6"/><circle cx="300" cy="92" r="6"/><circle cx="500" cy="66" r="6"/><circle cx="700" cy="100" r="6"/><circle cx="900" cy="80" r="6"/></g></svg></span></div>
+      <div class="jr opp"><span>Ọjà</span><span>Reads the pantry, writes the list from one message</span><span>No trip: a shopper goes</span><span>Compares markets and prices before the run</span><span>Delivery to the door with live updates</span><span>Receipt, savings and budget left, every run</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section class="cs-sec leaf" id="principles">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">07 · Principles</span><div><h2>Rules for an agent that spends your money</h2>
+      <p>These four rules decided every screen. They apply to any AI agent that acts on someone's behalf.</p></div></div>
+    <div class="princ">
+      <div class="pr rv"><b>01</b><h3>The budget is the boss</h3><p>The agent plans inside the number you set. Going over is never a default; it is a question.</p></div>
+      <div class="pr rv"><b>02</b><h3>Ask once, clearly</h3><p>One approval per run with every naira shown, instead of many small interruptions.</p></div>
+      <div class="pr rv"><b>03</b><h3>Show the why</h3><p>Every choice has a reason you can read: cheaper at Mile 12, rice running low, chicken went up.</p></div>
+      <div class="pr rv"><b>04</b><h3>You can always step in</h3><p>Pause, swap or cancel at any point until the shopper starts, and choose how much the agent does alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRUCTURE ============ -->
+<section class="cs-sec" id="structure">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">08 · Flows</span><div><h2>From one message to a delivered run</h2><p>The main flow, with the two places where the agent must stop and ask.</p></div></div>
+    <div class="flow-wrap rv">
+      <svg viewBox="0 0 1100 300" role="img" aria-label="User flow: ask Ọjà, agent builds a plan, review list, approve spend, shopper runs, photo check, delivered. Over budget goes to swaps; a rejected photo goes back to the shopper.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#9b9384"/></marker></defs>
+        <g font-family="Inter Tight, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+          <g fill="#fff" stroke="#d6cbb6" stroke-width="1.5">
+            <rect x="10" y="110" width="120" height="56" rx="16"/><rect x="170" y="110" width="130" height="56" rx="16"/><rect x="340" y="110" width="120" height="56" rx="16"/>
+            <rect x="610" y="110" width="130" height="56" rx="16"/><rect x="780" y="110" width="130" height="56" rx="16"/>
+            <rect x="420" y="222" width="150" height="56" rx="16" fill="#fcf0d6" stroke="#f2b13a"/><rect x="780" y="222" width="140" height="56" rx="16" fill="#fbe6df" stroke="#e2532c"/>
+          </g>
+          <polygon points="535,108 585,138 535,168 485,138" fill="#e3efe6" stroke="#2c7a51" stroke-width="1.5"/>
+          <polygon points="1000,108 1050,138 1000,168 950,138" fill="#e3efe6" stroke="#2c7a51" stroke-width="1.5"/>
+          <rect x="960" y="12" width="120" height="56" rx="16" fill="#1d5a3a"/>
+          <g fill="#15130f"><text x="70" y="143">Ask Ọjà</text><text x="235" y="143">Agent builds plan</text><text x="400" y="143">Review list</text><text x="675" y="143">Approve once</text><text x="845" y="143">Shopper runs</text>
+            <text x="495" y="255">Suggest swaps</text><text x="850" y="255">Find better ones</text></g>
+          <g fill="#1d5a3a" font-size="12"><text x="535" y="142">Budget?</text><text x="1000" y="142">Photo OK?</text></g>
+          <text x="1020" y="45" fill="#fff">Delivered</text>
+        </g>
+        <g stroke="#9b9384" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+          <path d="M130 138H166"/><path d="M300 138H336"/><path d="M460 138H481"/><path d="M585 138H606"/><path d="M740 138H776"/><path d="M910 138H946"/>
+          <path d="M535 168V218"/><path d="M420 250H360V170"/><path d="M1000 168V250H924"/><path d="M780 250H760V172"/><path d="M1000 108V72"/>
+        </g>
+        <g font-family="DM Mono, monospace" font-size="11" fill="#6f685c"><text x="590" y="128">Inside</text><text x="545" y="198">Over</text><text x="1008" y="96">Yes</text><text x="1008" y="200">No</text></g>
+      </svg>
+    </div>
+    <div class="ia">
+      <div class="ia-col rv"><h4><i>1</i>Home</h4><ul><li>Budget left this month</li><li>Next run and its status</li><li>Agent tips with reasons</li><li>Shortcuts</li></ul></div>
+      <div class="ia-col rv"><h4><i>2</i>Ask</h4><ul><li>Chat and voice notes</li><li>What the agent checked</li><li>Plan by market</li><li>Edit or review</li></ul></div>
+      <div class="ia-col rv"><h4><i>3</i>Runs</h4><ul><li>List by item or market</li><li>Approval</li><li>Live run and photo checks</li><li>Receipts and savings</li></ul></div>
+      <div class="ia-col rv"><h4><i>4</i>Me</h4><ul><li>Agent rules and limits</li><li>Budget and wallet</li><li>Pantry and never-buy list</li><li>Markets and shoppers</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WIREFRAMES ============ -->
+<section class="cs-sec" id="wireframes" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">09 · Wireframes</span><div><h2>Structure before style</h2><p>Low-fidelity layouts for the four screens that carry the flow.</p></div></div>
+    <div class="wires">
+      <div class="rv"><div class="wire"><div class="row"><div style="flex:1;display:grid;gap:6px"><div class="bar" style="width:40%"></div><div class="bar" style="width:60%;height:14px"></div></div><div class="dot"></div></div><div class="blk" style="height:120px;background:#d9d9d9"></div><div class="bar" style="width:35%;margin-top:6px"></div><div class="blk" style="height:120px"></div><div class="blk" style="height:56px"></div><div class="btn" style="background:#2b2b2b;height:44px;border-radius:16px"></div></div><p class="wire-cap"><b>Home</b>Budget first, then the next run.</p></div>
+      <div class="rv"><div class="wire"><div class="row"><div class="dot"></div><div class="bar" style="width:40%"></div></div><div class="blk" style="height:46px;width:80%;align-self:flex-end;background:#cfcfcf"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:60%"></div><div class="blk" style="height:54px;width:85%"></div><div class="blk" style="height:150px"></div><div class="btn"></div></div><p class="wire-cap"><b>Ask</b>What it checked, then the plan.</p></div>
+      <div class="rv"><div class="wire"><div class="bar" style="width:50%;height:16px"></div><div class="blk" style="height:30px"></div><div class="row"><div class="dot" style="border-radius:10px"></div><div class="bar" style="flex:1"></div></div><div class="row"><div class="dot" style="border-radius:10px"></div><div class="bar" style="flex:1"></div></div><div class="row"><div class="dot" style="border-radius:10px"></div><div class="bar" style="flex:1"></div></div><div class="row"><div class="dot" style="border-radius:10px"></div><div class="bar" style="flex:1"></div></div><div class="blk" style="height:60px"></div><div class="btn"></div></div><p class="wire-cap"><b>List</b>Item, market and price on one line.</p></div>
+      <div class="rv"><div class="wire" style="background:#e9e9e9"><div class="blk" style="flex:1;background:#dcdcdc;border:0"></div><div style="background:#fff;border-radius:22px;margin:0 -8px -12px;padding:14px;display:flex;flex-direction:column;gap:9px"><div class="bar" style="width:70%;height:14px"></div><div class="blk" style="height:90px"></div><div class="blk" style="height:40px"></div><div class="btn" style="height:44px;margin-top:4px"></div></div></div><p class="wire-cap"><b>Approve</b>A sheet, not a new page.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN SYSTEM ============ -->
+<section class="cs-sec" id="system">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">10 · Design system</span><div><h2>Market colours, calm interface</h2>
+      <p>Palm green for money and trust, pepper red only for warnings, and a warm paper background that feels like a notebook, not a bank.</p></div></div>
+    <div class="ds">
+      <div class="ds-card rv"><h3>Colour <span>Tokens</span></h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#1d5a3a"></i><div><b>Palm</b><span>#1D5A3A</span></div></div>
+          <div class="sw"><i style="background:#f2b13a"></i><div><b>Yam</b><span>#F2B13A</span></div></div>
+          <div class="sw"><i style="background:#e2532c"></i><div><b>Pepper</b><span>#E2532C</span></div></div>
+          <div class="sw"><i style="background:#15130f"></i><div><b>Ink</b><span>#15130F</span></div></div>
+          <div class="sw"><i style="background:#f7f3ea"></i><div><b>Paper</b><span>#F7F3EA</span></div></div>
+          <div class="sw"><i style="background:#e3efe6"></i><div><b>Palm 50</b><span>#E3EFE6</span></div></div>
+          <div class="sw"><i style="background:#fcf0d6"></i><div><b>Yam 50</b><span>#FCF0D6</span></div></div>
+          <div class="sw"><i style="background:#fbe6df"></i><div><b>Pepper 50</b><span>#FBE6DF</span></div></div>
+        </div>
+      </div>
+      <div class="ds-card rv"><h3>Type <span>Inter Tight</span></h3>
+        <div class="type-row"><span>36 / 600</span><b style="font-size:36px;font-weight:600;letter-spacing:-.04em;line-height:1.1">₦187,250</b></div>
+        <div class="type-row"><span>26 / 600</span><b style="font-size:26px;font-weight:600;letter-spacing:-.03em">Saturday run</b></div>
+        <div class="type-row"><span>17 / 600</span><b style="font-size:17px;font-weight:600">Tomatoes, 2 buckets</b></div>
+        <div class="type-row"><span>15 / 400</span><span style="font:400 15px var(--sans);color:var(--ink-2)">Fresh things come from Mile 12.</span></div>
+        <div class="type-row"><span>12 / 500</span><span style="font:500 12px var(--sans);color:var(--muted)">3 markets · 7 items</span></div>
+      </div>
+      <div class="ds-card ds-wide rv"><h3>Components <span>Built for one-handed use</span></h3>
+        <div class="comp-grid">
+          <span class="a-btn pri" style="flex:none;padding:0 22px;height:52px">Review list</span>
+          <span class="a-btn sec" style="flex:none;padding:0 22px;height:52px">Edit</span>
+          <span class="a-btn ink" style="flex:none;padding:0 22px;height:52px">Done</span>
+          <span class="a-pill"><i></i>Under budget</span><span class="a-pill warn"><i></i>Price went up</span><span class="a-pill hot"><i></i>Over budget</span>
+          <span class="mk" style="font-size:13px;padding:4px 10px">Mile 12</span>
+          <span class="tog"></span><span class="tog off"></span>
+          <span class="orb lg" title="Agent"></span>
+          <span class="bub ai" style="max-width:320px;font-size:14.5px">I moved tomatoes to Mile 12. Same quality, ₦2,500 less.</span>
+          <span class="swap" style="max-width:360px;margin:0"><span class="orb" style="width:24px;height:24px;flex:none"></span><span><b>Chicken costs ₦1,200 more this week.</b> Swap for turkey wings?</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREENS ============ -->
+<section class="cs-sec" id="screens" style="background:var(--paper-2);overflow:hidden">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">11 · Screens</span><div><h2>The final design</h2><p>Seven screens, from the morning check to the receipt.</p></div></div>
+    <div class="gal-nav"><button type="button" data-gal="prev" aria-label="Previous screens">←</button><button type="button" data-gal="next" aria-label="Next screens">→</button></div>
+    <div class="gallery" tabindex="0" aria-label="App screens">
+      <figure><span data-phone="home" data-s=".8"></span><figcaption><b>Home</b><span>Money left this month comes first. The next run shows its plan and price before you open it.</span></figcaption></figure>
+      <figure><span data-phone="ask" data-s=".8"></span><figcaption><b>Ask</b><span>One message. The agent shows what it checked, then a plan by market.</span></figcaption></figure>
+      <figure><span data-phone="list" data-s=".8"></span><figcaption><b>List</b><span>Each item shows its market and the price elsewhere. Price jumps come with a swap.</span></figcaption></figure>
+      <figure><span data-phone="approve" data-s=".8"></span><figcaption><b>Approve</b><span>One approval with every naira shown, and a small buffer so the shopper isn't stuck.</span></figcaption></figure>
+      <figure><span data-phone="live" data-s=".8"></span><figcaption><b>Live run</b><span>Where the shopper is, what's done, and photo checks for fresh food.</span></figcaption></figure>
+      <figure><span data-phone="done" data-s=".8"></span><figcaption><b>Delivered</b><span>What you saved, what the buffer used, and a rating for the shopper.</span></figcaption></figure>
+      <figure><span data-phone="settings" data-s=".8"></span><figcaption><b>Agent rules</b><span>Three plain levels of control, limits, and things it must never buy.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ITERATION ============ -->
+<section class="cs-sec" id="iteration">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">12 · Iteration</span><div><h2>The approval, before and after</h2><p>The first version treated approval like checkout. It made the agent feel like a shop, and it hid the part people worry about: what happens when prices change mid-run.</p></div></div>
+    <div class="iter">
+      <div class="iter-col before rv"><span class="kicker">Version 1 · Checkout</span>
+        <div class="phone" style="--s:.72"><div class="phone-in"><div class="scr">
+          <div class="sb"><span>9:41</span><span></span></div>
+          <div class="app" style="padding:20px"><div class="a-title">Checkout</div><div style="margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;font-size:14px"><div class="a-between"><span>Subtotal</span><b>₦58,450</b></div><div class="a-between"><span>Fees</span><b>₦4,300</b></div></div>
+          <div style="margin-top:14px;font-size:13px;color:var(--muted)">Card ending 4421</div>
+          <div style="margin-top:auto;margin-bottom:50px"><div class="a-btn pri" style="height:56px">Pay ₦62,750</div></div></div><div class="home-ind"></div></div></div></div>
+        <ul><li>"Pay" felt final, so people hesitated</li><li>Fees lumped together</li><li>No answer to "what if prices change?"</li><li>One tap to spend ₦60k, easy to do by mistake</li></ul>
+      </div>
+      <div class="iter-col after rv"><span class="kicker">Version 2 · Approval sheet</span>
+        <span data-phone="approve" data-s=".72"></span>
+        <ul><li>"Approve", with a clear "nothing is spent until…"</li><li>Every fee on its own line</li><li>A visible buffer for price changes, which you control</li><li>Hold to approve, so it's never accidental</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROTOTYPE ============ -->
+<section class="cs-sec dark" id="prototype">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">13 · Prototype</span><div><h2>Try it</h2><p>Tap the highlighted parts of the phone, or jump to any step.</p></div></div>
+    <div class="proto">
+      <div>
+        <ol class="proto-steps">
+          <li><button type="button" data-step="home"><span class="k">01</span><span><b>Home</b><span>Tap the next run, or the green Ask button</span></span></button></li>
+          <li><button type="button" data-step="ask"><span class="k">02</span><span><b>Ask Ọjà</b><span>Tap "Review list"</span></span></button></li>
+          <li><button type="button" data-step="list"><span class="k">03</span><span><b>Review the list</b><span>Tap "Continue to approve"</span></span></button></li>
+          <li><button type="button" data-step="approve"><span class="k">04</span><span><b>Approve once</b><span>Tap "Hold to approve"</span></span></button></li>
+          <li><button type="button" data-step="live"><span class="k">05</span><span><b>Live run</b><span>Tap "Looks good" on the photo check</span></span></button></li>
+          <li><button type="button" data-step="done"><span class="k">06</span><span><b>Delivered</b><span>Tap "Done" to go home</span></span></button></li>
+          <li><button type="button" data-step="settings"><span class="k">07</span><span><b>Agent rules</b><span>From your initial on Home</span></span></button></li>
+        </ol>
+        <div class="proto-ctrl"><button type="button" id="proto-prev">← Back</button><button type="button" id="proto-next">Next →</button><button type="button" id="proto-reset">Start again</button></div>
+        <p class="sr-only" id="proto-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+      </div>
+      <div><div class="proto-phone" id="proto-phone"></div><p class="proto-hint">Tapping anywhere else highlights what you can tap.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTCOMES ============ -->
+<section class="cs-sec" id="outcomes">
+  <div class="wrap">
+    <div class="cs-head rv"><span class="num">14 · Outcomes</span><div><h2>How I would measure it</h2><p>Targets for a three-month pilot with 50 Lagos households. These are goals to test, not results.</p></div></div>
+    <div class="cs-body">
+      <div class="out">
+        <div class="out-card rv"><b>4 hrs</b><h3>Time back each week</h3><p>Measured against a diary of the household's last four market runs.</p></div>
+        <div class="out-card rv"><b>90%</b><h3>Runs approved first time</h3><p>A sign the plan was right. Edits before approval show where the agent misread the request.</p></div>
+        <div class="out-card rv"><b>10%+</b><h3>Saved against supermarkets</h3><p>Same basket, priced at a nearby supermarket on the same day.</p></div>
+      </div>
+      <div class="reflect" style="margin-top:72px">
+        <div class="rv"><h3 class="h3">What I learned</h3><div class="prose" style="margin-top:14px"><p>Designing for an agent is mostly designing for the moments it should stop. The best screens in Ọjà are the ones where it asks: the approval, the photo check, the swap.</p><p>Control works best as a few plain levels people can understand, not a long list of switches.</p></div></div>
+        <div class="rv"><h3 class="h3">What I would do next</h3><div class="prose" style="margin-top:14px"><p><strong>Test with real families:</strong> run the survey, then five moderated sessions with the prototype.</p><p><strong>Design the shopper's side:</strong> Bisi's app for runs, payments and photo checks.</p><p><strong>WhatsApp first:</strong> test whether the whole flow works inside WhatsApp for people who won't install another app.</p></div></div>
+      </div>
+      <div class="rv" style="margin-top:72px"><span class="kicker">Sources</span>
+        <ol class="sources" style="margin-top:16px">
+          <li><a href="https://allafrica.com/stories/202611180364.html" target="_blank" rel="noopener">Nigeria: Inflation Falls to 14.06 Percent Amid Moderation in Food, Energy Prices</a> · ThisDay via AllAfrica, November 2026 (NBS CPI, October 2026)</li>
+          <li><a href="https://guardian.ng/business-services/business/half-of-nigerians-spend-almost-100-of-incomes-on-food-says-report/" target="_blank" rel="noopener">Half of Nigerians spend almost 100% of incomes on food, says report</a> · The Guardian Nigeria, April 2025 (Nigerian Consumer Outlook Report 2025)</li>
+          <li><a href="https://techcabal.com/2026/04/24/glovo-names-nigeria-fastest-growing-market/" target="_blank" rel="noopener">Glovo says Nigeria is its fastest-growing market after expansion push</a> · TechCabal, April 2026</li>
+          <li><a href="https://techcabal.com/2025/12/03/chowdeck-hits-nearly-1-million-in-black-friday-food-delivery-sales/" target="_blank" rel="noopener">Chowdeck hits nearly $1 million in Black Friday food delivery sales</a> · TechCabal, December 2025</li>
+        </ol>
+        <p style="margin-top:16px;font-size:13px;color:var(--muted)">Prices in the app screens are illustrative.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <span class="mono" style="opacity:.6">Case study by MANNORR</span>
+    <h2 style="margin-top:20px">Work with MANNORR</h2>
+    <p style="margin-top:20px;font-size:19px;line-height:1.5;color:rgba(247,243,234,.72);max-width:48ch">Product design, brand identity and strategy. Tell me what you are building and a proposal arrives in your inbox.</p>
+    <div class="row"><a class="btn-c solid" href="/work-with-me">Work with me →</a><a class="btn-c" href="/works">More work</a></div>
+    <small><span>© 2026 Adeniran Oluwanifemi (MANNORR)</span><span>Ọjà is a concept project. Not a real company.</span></small>
+  </div>
+</footer>
+</body>
+</html>
