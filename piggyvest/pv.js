@@ -24,7 +24,7 @@
   var TAB = function (on) {
     return '<div class="p-tab"><span class="' + (on === 'home' ? 'on' : '') + '" data-go="home">' + I.home + 'Home</span><span class="' + (on === 'goal' ? 'on' : '') + '" data-go="goal">' + I.target + 'Goals</span><span class="plus" data-go="new">' + I.plus + '</span><span>' + I.chart + 'Invest</span><span>' + I.user + 'Me</span></div>';
   };
-  var C = { now: '#12a37a', soon: '#7aa5ff', rent: '#2563eb', locked: '#e8a317', goal: '#e8a317' };
+  var C = { now: '#7ef0c9', soon: '#a9c4ff', rent: '#ffffff', locked: '#ffc58a', goal: '#ffc58a' };
 
   var S = {};
   S.home = function () {
@@ -38,8 +38,8 @@
     return SB + '<div class="p-app"><div class="p-scroll">' +
       '<div class="p-top"><div><span class="hi">Good evening</span><b>Chidi</b></div><div style="display:flex;gap:8px"><span class="p-ic">' + I.bell + '</span><span class="p-me">C</span></div></div>' +
       '<div class="p-total"><div class="l">All your savings</div><div class="v">₦2,184,500</div><span class="e">+ ₦212,340 interest this year</span>' +
-      '<div class="p-stack"><i style="width:3%;background:' + C.now + '"></i><i style="width:6%;background:' + C.soon + '"></i><i style="width:64%;background:#5b8cff"></i><i style="width:27%;background:' + C.locked + '"></i></div>' +
-      '<div class="p-leg"><span><i style="background:' + C.now + '"></i>Now ₦62k</span><span><i style="background:' + C.soon + '"></i>14 Jan ₦122.5k</span><span><i style="background:#5b8cff"></i>Mar 2027 ₦1.4m</span><span><i style="background:' + C.locked + '"></i>Apr–Jun ₦600k</span></div></div>' +
+      '<div class="p-stack"><i style="width:3%;background:' + C.now + '"></i><i style="width:6%;background:' + C.soon + '"></i><i style="width:64%;background:#ffffff"></i><i style="width:27%;background:' + C.locked + '"></i></div>' +
+      '<div class="p-leg"><span><i style="background:' + C.now + '"></i>Now ₦62k</span><span><i style="background:' + C.soon + '"></i>14 Jan ₦122.5k</span><span><i style="background:#ffffff"></i>Mar 2027 ₦1.4m</span><span><i style="background:' + C.locked + '"></i>Apr–Jun ₦600k</span></div></div>' +
       '<div class="p-h"><b>When you can use it</b><span>By date</span></div>' +
       '<div class="acc">' + rows.map(function (r) { return '<div' + (r[0] === 'goal' ? ' data-go="goal"' : '') + '><span class="ico" style="background:' + C[r[0]] + '1f;color:' + C[r[0]] + '">' + r[1] + '</span><div class="m"><b>' + r[2] + '</b><span>' + r[3] + '</span></div><div class="r"><b>' + r[4] + '</b><span>' + r[5] + '</span></div></div>'; }).join('') + '</div>' +
       '<div style="display:flex;gap:8px;margin-top:12px"><span class="p-btn sec" style="flex:1">Add money</span><span class="p-btn pri" style="flex:1" data-go="goal">' + I.out + 'Take money out</span></div>' +
@@ -50,7 +50,7 @@
     return SB + '<div class="p-app"><div class="p-scroll">' +
       '<div class="p-top"><span class="p-back" data-go="home">' + I.back + '</span><span style="font-size:13px;color:var(--muted)">Target Savings</span><span style="width:36px"></span></div>' +
       '<div class="p-title">New business</div><div class="p-sub">For the bakery. Ends 30 June 2027.</div>' +
-      '<div class="goal"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e8ecf2" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#2563eb" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (c * .4).toFixed(1) + ' ' + c.toFixed(1) + '"/></svg><div><span><b>40%</b>of ₦1,000,000</span></div></div>' +
+      '<div class="goal"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (c * .4).toFixed(1) + ' ' + c.toFixed(1) + '"/></svg><div><span><b>40%</b>of ₦1,000,000</span></div></div>' +
       '<div class="kv"><div><span>Saved</span><b>₦400,000</b></div><div><span>Interest so far</span><b>₦21,800</b></div><div><span>Next autosave</span><b>₦100,000 · 1 Jan</b></div><div><span>Interest rate</span><b>About 12% a year</b></div></div></div>' +
       '<div class="rule">' + I.info + '<span><b>The rule, in plain words:</b> this money is yours on 30 June 2027. Taking it out before then costs 1% and the interest it has earned.</span></div>' +
       '<div style="display:flex;gap:8px;margin-top:14px"><span class="p-btn sec" style="flex:1">Edit goal</span><span class="p-btn dk" style="flex:1" data-go="break">Take money out</span></div>' +
