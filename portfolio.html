@@ -277,6 +277,38 @@ body{font-family:var(--f-sans);font-weight:400}
 .lb{z-index:60}
 .foot .cols div{display:grid}
 form{display:revert;margin-top:0}
+
+/* ── VISUAL DESIGN ARCHIVE: slow sliding gallery that expands ── */
+.arch{padding:clamp(8px,2vw,24px) 0 clamp(48px,7vw,96px);border-top:1px solid var(--border)}
+.arch[hidden]{display:none}
+.arch-head{padding:clamp(28px,4vw,48px) 5vw clamp(24px,3vw,36px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.arch-eye{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--accent);margin-bottom:14px}
+.arch-eye::before{content:'// '}
+.arch h2{font-family:var(--display);font-weight:500;letter-spacing:-.05em;line-height:.92;font-size:clamp(40px,6.4vw,96px)}
+.arch-sub{margin-top:14px;font-family:var(--display);font-size:clamp(16px,1.5vw,19px);letter-spacing:-.01em;color:var(--text-secondary);max-width:46ch}
+.arch-btn{font-family:var(--display);font-size:14px;font-weight:500;padding:13px 22px;border-radius:999px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s,color .25s}
+.arch-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.arch-btn.ghost{background:transparent;color:var(--fg);border-color:var(--border-2)}
+.arch-btn.ghost:hover{border-color:var(--fg);background:transparent;color:var(--fg)}
+.arch-rows{display:grid;gap:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.arch-track{display:flex;gap:14px;width:max-content;animation:archL var(--dur,120s) linear infinite}
+.arch-track.r{animation-name:archR}
+.arch-rows:hover .arch-track,.arch-rows:focus-within .arch-track{animation-play-state:paused}
+@keyframes archL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes archR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.arch-item{flex:0 0 auto;height:clamp(200px,24vw,330px);border-radius:14px;overflow:hidden;background:var(--card);padding:0;border:0;cursor:pointer;position:relative}
+.arch-item img{height:100%;width:auto;display:block;transition:transform .7s var(--eout),filter .4s}
+.arch-item:hover img{transform:scale(1.04);filter:brightness(1.06)}
+.arch-item:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.arch-all{padding:0 5vw}
+.arch-all[hidden]{display:none}
+.arch-grid{columns:4 240px;column-gap:14px}
+.arch-grid .arch-item{display:block;width:100%;height:auto;margin:0 0 14px;break-inside:avoid;opacity:0;transform:translateY(12px);transition:opacity .6s var(--eout),transform .6s var(--eout)}
+.arch-grid .arch-item.in{opacity:1;transform:none}
+.arch-grid .arch-item img{width:100%;height:auto}
+.arch-foot{display:flex;justify-content:center;gap:10px;margin-top:28px;flex-wrap:wrap}
+@media (max-width:600px){.arch-head{padding-inline:1.2rem}.arch-all{padding:0 1.2rem}.arch-grid{columns:2;column-gap:10px}.arch-grid .arch-item{margin-bottom:10px}.arch-rows,.arch-track{gap:10px}}
+@media (prefers-reduced-motion:reduce){.arch-track{animation:none}.arch-rows{overflow-x:auto}}
 </style>
 </head>
 <body data-page="portfolio">
@@ -322,6 +354,22 @@ form{display:revert;margin-top:0}
     <span class="line"><span>Design</span></span>
   </h1>
   <p class="lede">Brand identity and creative direction for teams that care how they look <span class="red">and what they mean.</span></p>
+</section>
+
+<section class="arch" id="arch" hidden aria-labelledby="archTitle">
+  <div class="arch-head">
+    <div>
+      <p class="arch-eye">Visual design archive</p>
+      <h2 id="archTitle">Design archive</h2>
+      <p class="arch-sub" id="archSub">Posters, campaigns, social designs and type, 2019 to 2026.</p>
+    </div>
+    <button class="arch-btn" id="archToggle" type="button" aria-expanded="false" aria-controls="archAll">View the full archive</button>
+  </div>
+  <div class="arch-rows" id="archRows"></div>
+  <div class="arch-all" id="archAll" hidden>
+    <div class="arch-grid" id="archGrid"></div>
+    <div class="arch-foot"><button class="arch-btn" id="archMore" type="button">Show more</button><button class="arch-btn ghost" id="archClose" type="button">Close the archive</button></div>
+  </div>
 </section>
 
 <div class="fbar" id="fbar"></div>
@@ -453,6 +501,7 @@ async function loadAll(){
       ...ARCHIVE,
       media: shuffled.map((img,i)=>({
         type:'image',
+        raw:  img.url,
         url:  cld(img.url,'q_auto,f_auto'),
         thumb:cld(img.url,'w_400,h_300,c_fill,q_auto,f_auto'),
         title:img.title&&img.title!=='portfolio'?img.title:'Untitled '+String(i+1).padStart(3,'0')
@@ -464,6 +513,9 @@ async function loadAll(){
 
   loading.style.display='none';
   allProjects=projects;
+  const arch=projects.find(p=>p.archive);
+  if(arch) buildArchive(arch);
+  projects=projects.filter(p=>!p.archive);
 
   if(!projects.length){
     noproj.classList.add('show');
@@ -474,6 +526,57 @@ async function loadAll(){
   buildFilters(projects);
   grid.style.display='';
   renderGrid();
+}
+
+/* ── DESIGN ARCHIVE: two slow rows sliding opposite ways, then the full archive on demand ── */
+function buildArchive(p){
+  const sec=document.getElementById('arch'),rows=document.getElementById('archRows');
+  const all=document.getElementById('archAll'),gridEl=document.getElementById('archGrid');
+  const toggle=document.getElementById('archToggle'),more=document.getElementById('archMore'),close=document.getElementById('archClose');
+  const media=p.media,n=media.length;
+  document.getElementById('archSub').textContent=n+' pieces · posters, campaigns, social designs and type, 2019 to 2026.';
+  const item=(m,i,size)=>'<button class="arch-item" type="button" data-i="'+i+'" aria-label="Open '+esc(m.title)+'"><img src="'+esc(cld(m.raw,size))+'" alt="'+esc(m.title)+'" loading="lazy" decoding="async"></button>';
+  // Marquee: up to 40 pieces across two rows; each row is repeated once so the loop is seamless
+  const pick=media.map((m,i)=>[m,i]).slice(0,40);
+  const half=Math.ceil(pick.length/2);
+  [pick.slice(0,half),pick.slice(half)].forEach((set,r)=>{
+    if(!set.length)return;
+    const html=set.map(([m,i])=>item(m,i,'h_660,c_limit,q_auto,f_auto')).join('');
+    const tr=document.createElement('div');
+    tr.className='arch-track'+(r?' r':'');
+    tr.style.setProperty('--dur',Math.max(60,set.length*9)+'s');
+    tr.innerHTML=html+html.replace(/class="arch-item"/g,'class="arch-item" tabindex="-1" aria-hidden="true"');
+    rows.appendChild(tr);
+  });
+  // Expanded view: everything, 24 at a time
+  const PAGE=24;let shown=0;
+  function addMore(){
+    const next=media.slice(shown,shown+PAGE).map((m,k)=>item(m,shown+k,'w_700,c_limit,q_auto,f_auto')).join('');
+    const tmp=document.createElement('div');tmp.innerHTML=next;
+    const added=[...tmp.children];added.forEach(el=>gridEl.appendChild(el));
+    added.forEach((el,k)=>setTimeout(()=>el.classList.add('in'),30+k*35));
+    shown+=added.length;
+    more.hidden=shown>=n;
+  }
+  function open(){
+    if(!shown)addMore();
+    all.hidden=false;rows.hidden=true;
+    toggle.setAttribute('aria-expanded','true');toggle.textContent='Close the archive';
+  }
+  function shut(){
+    all.hidden=true;rows.hidden=false;
+    toggle.setAttribute('aria-expanded','false');toggle.textContent='View the full archive';
+    const top=sec.getBoundingClientRect().top+window.scrollY-80;
+    if(window.scrollY>top)window.scrollTo({top,behavior:'smooth'});
+  }
+  toggle.addEventListener('click',()=>all.hidden?open():shut());
+  close.addEventListener('click',shut);
+  more.addEventListener('click',addMore);
+  sec.addEventListener('click',e=>{
+    const b=e.target.closest('.arch-item');if(!b)return;
+    openLB(p.id);goLB(Number(b.dataset.i));
+  });
+  sec.hidden=false;
 }
 
 /* ── FILTER TABS (only categories that have work) ── */
@@ -508,7 +611,7 @@ function buildFilters(projects){
 /* ── GRID ──────────────────────────────── */
 function renderGrid(){
   grid.innerHTML='';allCards=[];
-  allProjects.forEach((p,i)=>{
+  allProjects.filter(p=>!p.archive).forEach((p,i)=>{
     const media=p.media||[],mc=media.length;
     const card=document.createElement('div');
     card.className='card'+(p.featured?' feat':'')+(p.archive?' archive':'');
