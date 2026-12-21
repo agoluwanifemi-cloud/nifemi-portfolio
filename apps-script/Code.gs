@@ -6,7 +6,7 @@
  *  - Receives every form on mannorr.com (POST) and adds one row to the right tab:
  *      Design    design project enquiries (each one can get an automatic proposal PDF, see PROPOSALS below)
  *      Ministry  bookings to minister in song or teach
- *      Students  people applying to learn design with you
+ *      Students  registrations for the Design Master Class (mannorr.com/learn)
  *      Updates   people asking to hear when In You is out
  *  - Gives each row a reference (DE-0001, MB-0001, ST-0001, UP-0001) and a Status you update.
  *  - Emails NOTIFY_EMAIL for each new enquiry, booking or student, with a one-tap WhatsApp button.
@@ -26,6 +26,25 @@ const CONFIG = {
   CONFIRM_ONCE_PER_EMAIL_HOURS: 6,  // an address gets at most one confirmation per 6 hours
   RESERVE_EMAIL_QUOTA: 10           // keep this many daily emails for your own notifications
 };
+
+/* Design Master Class (mannorr.com/learn).
+   The bank details are NOT written here, so they never sit in the website's code.
+   Add them once in Apps Script: Project Settings (gear) → Script properties:
+     CLASS_ACCOUNT_NAME    the account name
+     CLASS_ACCOUNT_NUMBER  the 10-digit UBA account number
+   Until both are set, the registration email says the details will come on WhatsApp. */
+const CLASS = {
+  name: "Design Master Class",
+  fee: "₦200,000",
+  bank: "United Bank for Africa (UBA)",
+  narration: "DESIGN CLASS + your full name",
+  dates: "Saturdays, 6 pm WAT · 6 February to 29 May 2027"
+};
+function classAccount() {
+  const p = PropertiesService.getScriptProperties();
+  const name = (p.getProperty("CLASS_ACCOUNT_NAME") || "").trim(), number = (p.getProperty("CLASS_ACCOUNT_NUMBER") || "").trim();
+  return name && number ? { name: name, number: number } : null;
+}
 
 /* Each form: tab name, reference prefix, statuses, columns [Header, field], required fields. */
 const FORMS = {
@@ -48,11 +67,12 @@ const FORMS = {
   },
   learn: {
     sheet: "Students", prefix: "ST-", label: "Student application", notify: true,
-    statuses: ["New", "Contacted", "Accepted", "Paid", "In progress", "Completed", "Declined"],
+    statuses: ["New", "Contacted", "Accepted", "Paid", "In progress", "Completed", "Declined"],   // New = registered, not yet paid
     required: ["name", "email", "phone"],
     columns: [["Reference","ref"],["Received","received"],["Status","status"],["Name","name"],["Email","email"],
               ["Phone","phone"],["WhatsApp","wa"],["City","city"],["Level","level"],["Focus","focus"],
-              ["Format","format"],["Laptop","laptop"],["Start","start"],["Goals","message"],["Page","page"],["Notes","notes"],["Source","source"]]
+              ["Format","format"],["Laptop","laptop"],["Start","start"],["Goals","message"],["Page","page"],["Notes","notes"],["Source","source"],
+              ["Cohort","cohort"],["Heard about","heard"]]
   },
   updates: {
     sheet: "Updates", prefix: "UP-", label: "Waitlist sign-up", notify: true,
@@ -233,11 +253,13 @@ const COPY = {
     alert: "New ministry booking"
   },
   learn: {
-    kicker: "Student application",
-    title: "Your application is in.",
-    intro: "Thank you for wanting to learn design with me. I'll go through your application and reach out on WhatsApp about the next steps.",
-    steps: ["I review your application", "A short call on WhatsApp", "We confirm your place and schedule"],
-    alert: "New student application"
+    kicker: "Design Master Class",
+    title: "You're registered.",
+    intro: "Thank you for registering for the Design Master Class: Saturdays at 6 pm WAT, from 6 February to 29 May 2027. To confirm your place, pay the ₦200,000 fee by bank transfer using the details below.",
+    steps: ["Pay ₦200,000 to the account below, with DESIGN CLASS and your full name as the narration",
+            "Reply to this email with your proof of payment (a screenshot or receipt)",
+            "You're confirmed and added to the closed WhatsApp community, with your onboarding pack"],
+    alert: "New class registration"
   },
   updates: {
     kicker: "In You · Waitlist",
@@ -384,6 +406,7 @@ function confirmPerson(form, d) {
 <div style="font:12px ${BRAND.mono};color:${BRAND.red};padding-bottom:10px">// What happens next</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${steps}</table>
 </td></tr>
+${key === "learn" ? paymentBox() : ""}
 <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:28px 32px 4px">
 <div style="font:12px ${BRAND.mono};color:${BRAND.red};padding-bottom:10px">// What you sent</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -399,10 +422,28 @@ ${detailRows(form, d, ["ref", "received", "status", "wa", "notes", "page", "phon
     to: d.email,
     subject: `${c.title.replace(/\.$/, "")} · ${d.ref}`,
     htmlBody: shell(`${c.title} Reference ${d.ref}.`, inner),
-    body: `Thank you${d.name ? ", " + firstName(d.name) : ""}. ${c.title}\n\n${c.intro}\n\nWhat happens next:\n${c.steps.map((s, i) => (i + 1) + ". " + s).join("\n")}\n\nReference: ${d.ref}\n\nMANNORR\nmannorr.com`,
+    body: `Thank you${d.name ? ", " + firstName(d.name) : ""}. ${c.title}\n\n${c.intro}\n\nWhat happens next:\n${c.steps.map((s, i) => (i + 1) + ". " + s).join("\n")}\n\n${key === "learn" ? paymentText() + "\n\n" : ""}Reference: ${d.ref}\n\nMANNORR\nmannorr.com`,
     replyTo: CONFIG.NOTIFY_EMAIL,
     name: CONFIG.OWNER_NAME
   });
+}
+
+/* Payment details for the Design Master Class email. */
+function paymentBox() {
+  const a = classAccount();
+  const row = (k, v) => `<tr><td valign="top" style="padding:10px 16px 10px 0;border-top:1px solid ${BRAND.line};font:12px ${BRAND.mono};color:${BRAND.muted};white-space:nowrap;width:120px">${esc(k)}</td>
+<td valign="top" style="padding:10px 0;border-top:1px solid ${BRAND.line};font:600 16px/1.4 ${BRAND.font};color:${BRAND.ink}">${esc(v)}</td></tr>`;
+  const body = a
+    ? row("Bank", CLASS.bank) + row("Account name", a.name) + row("Account number", a.number) + row("Amount", CLASS.fee) + row("Narration", CLASS.narration)
+    : `<tr><td style="padding:12px 0;border-top:1px solid ${BRAND.line};font:15px/1.6 ${BRAND.font};color:${BRAND.ink}">I'll send you the account details on WhatsApp shortly. The fee is ${esc(CLASS.fee)}.</td></tr>`;
+  return `<tr><td bgcolor="#ffffff" style="background:#ffffff;padding:28px 32px 4px">
+<div style="font:12px ${BRAND.mono};color:${BRAND.red};padding-bottom:10px">// Payment details</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${body}</table></td></tr>`;
+}
+function paymentText() {
+  const a = classAccount();
+  return a ? `Payment details\nBank: ${CLASS.bank}\nAccount name: ${a.name}\nAccount number: ${a.number}\nAmount: ${CLASS.fee}\nNarration: ${CLASS.narration}`
+           : `Payment details: I'll send you the account details on WhatsApp shortly. The fee is ${CLASS.fee}.`;
 }
 
 /* ---------- helpers ---------- */
@@ -453,8 +494,8 @@ function json(obj) {
 function testStudent() {
   const res = doPost({ parameter: {
     form: "learn", name: "Test Student", email: "test@example.com", phone: "08030000000", city: "Lagos",
-    level: "Complete beginner", focus: "Social and marketing graphics", format: "In person, Lagos",
-    laptop: "Yes, with Photoshop", start: "As soon as possible", message: "This is a test from the script editor.", page: "editor"
+    level: "Complete beginner", laptop: "Windows laptop", heard: "Instagram", cohort: "Design Master Class · Feb to May 2027",
+    message: "This is a test from the script editor.", page: "editor"
   }});
   console.log(res.getContent());
 }

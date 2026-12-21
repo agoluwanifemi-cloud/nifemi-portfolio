@@ -54,7 +54,6 @@
   }
   function markNav() {
     var here = page;
-    if (page === 'work-with-me' && location.hash === '#learn') here = 'learn';
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       var on = a.getAttribute('data-nav').split(' ').indexOf(here) > -1;
       a.classList.toggle('on', on);
@@ -92,18 +91,16 @@
     ministry: { lede: 'Worship and teaching <span class="red">for your congregation.</span>',
       offer: [['Worship ministration', 'Song'], ['Teaching and apologetics talks', 'Word'], ['Design in ministry training', 'Workshop']],
       steps: ['Send a request', 'Confirm the date and brief', 'Logistics and travel', 'Ministration'] },
-    learn: { lede: 'Learn design <span class="red">with me.</span>',
-      offer: [['Two-month programme', '8 weeks'], ['Weekly hands-on session', '1:1 or small group'], ['Assignments between sessions', 'Real briefs'], ['Social and marketing graphics in Photoshop', 'Beginner friendly']],
-      steps: ['Apply', 'A short call', 'Confirm your place and schedule', 'Weekly sessions and assignments'] }
+    learn: { href: '/learn' }   /* the design class has its own page */
   };
   function setLane(l, push) {
     var d = LANES[l]; if (!d) return;
+    if (d.href) { location.replace(d.href); return; }
     Object.keys(LANES).forEach(function (k) { var b = $('lane-' + k); if (b) b.setAttribute('aria-pressed', k === l); });
     $('lane-lede').innerHTML = d.lede;
     $('lane-offer').innerHTML = d.offer.map(function (o) { return '<li>' + o[0] + ' <span class="mono">' + o[1] + '</span></li>'; }).join('');
     $('lane-steps').innerHTML = d.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('');
     $('lane-pkg').hidden = (l !== 'design');
-    $('lane-note').hidden = (l !== 'learn');
     if ($('lane-photo')) $('lane-photo').hidden = (l !== 'ministry');
     document.querySelectorAll('.lane-form').forEach(function (f) { f.hidden = (f.getAttribute('data-form') !== l); });
     if (push && history.replaceState) history.replaceState(null, '', l === 'design' ? location.pathname : '#' + l);
@@ -210,7 +207,7 @@
     'book-paperback': { kicker: 'Our Space · Paperback', title: 'Your copy is on its way.', intro: 'Thank you for ordering Our Space. Your payment is confirmed and your paperback will be delivered to the address you gave.', steps: ['We pack your copy', 'We send it to your address', "You'll get a message when it's on its way"] },
     'book-pending': { kicker: 'Our Space', title: "Your payment is being confirmed.", intro: "Thank you for your payment. We're confirming it with Flutterwave, and you'll get an email as soon as it's done.", steps: ['Watch your inbox (and spam) for an email from MANNORR', 'Nothing within a few hours? Email hellomannorr@gmail.com with your reference'] },
     'book-cancelled': { kicker: 'Our Space', title: "Your payment wasn't completed.", intro: "No money was taken for this order. If something went wrong, you can try again, or pay by bank transfer and email hellomannorr@gmail.com.", steps: ['Go back to the book page', 'Choose your edition and pay again'] },
-    learn: { kicker: 'Student application', title: 'Your application is in.', intro: "Thank you for wanting to learn design with me. I'll go through your application and reach out on WhatsApp about the next steps.", steps: ['I review your application', 'A short call on WhatsApp', 'We confirm your place and schedule'] }
+    learn: { kicker: 'Design Master Class', title: "You're registered.", intro: 'Thank you for registering for the Design Master Class, Saturdays at 6 pm WAT from 6 February to 29 May 2027. The payment details are in your email. Your place is confirmed once the ₦200,000 fee is received.', steps: ['Open the email and pay ₦200,000 to the UBA account in it', 'Reply to the email with your proof of payment', "You're confirmed and added to the closed WhatsApp community"] }
   };
   if (page === 'thank-you' && !/[?&](status|transaction_id)=/.test(location.search)) {
     var q = new URLSearchParams(location.search), sent = store('mn_sent') || {};

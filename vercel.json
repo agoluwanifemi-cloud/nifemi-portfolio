@@ -2,11 +2,6 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/learn",
-      "destination": "/work-with-me#learn",
-      "permanent": false
-    },
-    {
       "source": "/in-you",
       "destination": "/music",
       "permanent": false
