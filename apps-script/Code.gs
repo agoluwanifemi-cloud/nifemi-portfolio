@@ -28,21 +28,21 @@ const CONFIG = {
 };
 
 /* Design Master Class (mannorr.com/learn).
-   The bank details are NOT written here, so they never sit in the website's code.
-   Add them once in Apps Script: Project Settings (gear) → Script properties:
-     CLASS_ACCOUNT_NAME    the account name
-     CLASS_ACCOUNT_NUMBER  the 10-digit UBA account number
-   Until both are set, the registration email says the details will come on WhatsApp. */
+   The payment details below go in the registration email. They are never shown on the website.
+   To change them without editing code, add Script properties CLASS_ACCOUNT_NAME and CLASS_ACCOUNT_NUMBER
+   (Project Settings → Script properties); those win over the values here. */
 const CLASS = {
   name: "Design Master Class",
   fee: "₦200,000",
-  bank: "United Bank for Africa (UBA)",
+  bank: "Guaranty Trust Bank (GTBank)",
+  accountName: "TETRADOTH CREATIVES",
+  accountNumber: "0674423467",
   narration: "DESIGN CLASS + your full name",
   dates: "Saturdays, 6 pm WAT · 6 February to 29 May 2027"
 };
 function classAccount() {
   const p = PropertiesService.getScriptProperties();
-  const name = (p.getProperty("CLASS_ACCOUNT_NAME") || "").trim(), number = (p.getProperty("CLASS_ACCOUNT_NUMBER") || "").trim();
+  const name = (p.getProperty("CLASS_ACCOUNT_NAME") || CLASS.accountName || "").trim(), number = (p.getProperty("CLASS_ACCOUNT_NUMBER") || CLASS.accountNumber || "").trim();
   return name && number ? { name: name, number: number } : null;
 }
 

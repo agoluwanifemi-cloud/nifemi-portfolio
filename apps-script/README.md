@@ -111,14 +111,8 @@ To send one again after changing prices: run `resendProposal("DE-0012")`.
 Registrations from mannorr.com/learn land in the **Students** tab (ST-0001 …), with Cohort and Heard about columns.
 Each person gets an email with the payment details, and you get a notification with a WhatsApp button.
 
-Bank details are kept out of the website's code. Add them once in Apps Script → Project Settings (gear) → Script properties:
-
-| Property | Value |
-| --- | --- |
-| `CLASS_ACCOUNT_NAME` | the UBA account name |
-| `CLASS_ACCOUNT_NUMBER` | the 10-digit UBA account number |
-
-Until both are set, the email tells the person the details will come on WhatsApp.
+The payment details (GTBank, account name and number) are in the `CLASS` block at the top of Code.gs and only appear in the registration email, never on the website.
+To change them without editing code, add Script properties `CLASS_ACCOUNT_NAME` and `CLASS_ACCOUNT_NUMBER`; they take priority.
 After pasting a new Code.gs, run `setup` once so the two new columns get their headers, then Deploy → Manage deployments → edit → New version.
 Run `testStudent` to send yourself a test registration.
 When someone pays, change their Status to **Paid** and add them to the WhatsApp community.
