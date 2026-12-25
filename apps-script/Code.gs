@@ -33,7 +33,8 @@ const CONFIG = {
    (Project Settings → Script properties); those win over the values here. */
 const CLASS = {
   name: "Design Master Class",
-  fee: "₦200,000",
+  fee: "₦100,000",
+  slots: 20,                       // registrations close once this many students are marked Paid
   bank: "Guaranty Trust Bank (GTBank)",
   accountName: "TETRADOTH CREATIVES",
   accountNumber: "0674423467",
@@ -179,6 +180,11 @@ function doPost(e) {
     if (wantsProposal && !d.services) return json({ ok: false, error: "Please choose at least one thing you need." });
   }
 
+  // The class is full once CLASS.slots students are marked Paid in the Students tab.
+  if (formKey === "learn" && classFull()) {
+    return json({ ok: false, error: "The Design Master Class is full. Email " + CONFIG.NOTIFY_EMAIL + " to join the waiting list." });
+  }
+
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -255,8 +261,8 @@ const COPY = {
   learn: {
     kicker: "Design Master Class",
     title: "You're registered.",
-    intro: "Thank you for registering for the Design Master Class: Saturdays at 6 pm WAT, from 6 February to 29 May 2027. To confirm your place, pay the ₦200,000 fee by bank transfer using the details below.",
-    steps: ["Pay ₦200,000 to the account below, with DESIGN CLASS and your full name as the narration",
+    intro: "Thank you for registering for the Design Master Class: Saturdays at 6 pm WAT, from 6 February to 29 May 2027. To confirm your place, pay the ₦100,000 fee. The class has 20 places, confirmed in the order payments come in by bank transfer using the details below.",
+    steps: ["Pay ₦100,000 to the account below, with DESIGN CLASS and your full name as the narration",
             "Reply to this email with your proof of payment (a screenshot or receipt)",
             "You're confirmed and added to the closed WhatsApp community, with your onboarding pack"],
     alert: "New class registration"
@@ -426,6 +432,16 @@ ${detailRows(form, d, ["ref", "received", "status", "wa", "notes", "page", "phon
     replyTo: CONFIG.NOTIFY_EMAIL,
     name: CONFIG.OWNER_NAME
   });
+}
+
+/* True once CLASS.slots students in the Students tab have Status Paid, In progress or Completed. */
+function classFull() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(FORMS.learn.sheet);
+  if (!sh || sh.getLastRow() < 2) return false;
+  const col = FORMS.learn.columns.findIndex(c => c[1] === "status") + 1;
+  const paid = sh.getRange(2, col, sh.getLastRow() - 1, 1).getValues()
+    .filter(r => ["Paid", "In progress", "Completed"].indexOf(String(r[0])) > -1).length;
+  return paid >= CLASS.slots;
 }
 
 /* Payment details for the Design Master Class email. */
