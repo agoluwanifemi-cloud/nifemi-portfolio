@@ -261,7 +261,7 @@ const COPY = {
   learn: {
     kicker: "Design Master Class",
     title: "You're registered.",
-    intro: "Thank you for registering for the Design Master Class: Saturdays at 6 pm WAT, from 6 February to 29 May 2027. To confirm your place, pay the ₦100,000 fee. The class has 20 places, confirmed in the order payments come in by bank transfer using the details below.",
+    intro: "Thank you for registering for the Design Master Class: Saturdays at 6 pm WAT, from 6 February to 29 May 2027. To confirm your place, pay the ₦100,000 fee by bank transfer using the details below. The class has 20 places, confirmed in the order payments come in.",
     steps: ["Pay ₦100,000 to the account below, with DESIGN CLASS and your full name as the narration",
             "Reply to this email with your proof of payment (a screenshot or receipt)",
             "You're confirmed and added to the closed WhatsApp community, with your onboarding pack"],
