@@ -39,6 +39,7 @@ const CLASS = {
   part1Due: "Friday 5 February 2027",
   part2Due: "Sunday 28 February 2027",
   firstClass: "Saturday 6 February 2027",
+  closes: "2027-01-31T00:00:00+01:00",   // registration closes at the end of Saturday 30 January 2027 (one week before the first class)
   bank: "Guaranty Trust Bank (GTBank)",
   accountName: "TETRADOTH CREATIVES",
   accountNumber: "0674423467",
@@ -188,6 +189,9 @@ function doPost(e) {
   }
 
   // The class is full once CLASS.slots students are marked Paid in the Students tab.
+  if (formKey === "learn" && Date.now() >= Date.parse(CLASS.closes)) {
+    return json({ ok: false, error: "Registration for the Design Master Class closed on Saturday 30 January 2027. Email " + CONFIG.NOTIFY_EMAIL + " to hear about the next class." });
+  }
   if (formKey === "learn" && classFull()) {
     return json({ ok: false, error: "The Design Master Class is full. Email " + CONFIG.NOTIFY_EMAIL + " to join the waiting list." });
   }

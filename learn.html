@@ -90,10 +90,10 @@
     <div class="lc-hero"><img src="/images/learn/design-master-class.jpg" width="1920" height="1080" alt="MANNORR Design Master Class, February to May. A split portrait, half inverted, torn by a glitch of light."></div>
     <div class="lc-facts">
       <div><small>Starts</small><b>Sat 6 Feb 2027</b></div>
+      <div><small>Registration closes</small><b>Sat 30 Jan 2027</b></div>
       <div><small>Classes</small><b>Saturdays, 6 to 8 pm WAT</b></div>
       <div><small>Length</small><b>4 months · 17 Saturdays</b></div>
       <div><small>Fee</small><b>₦100,000, or two parts of ₦50,000</b></div>
-      <div><small>Format</small><b>Live online</b></div>
       <div><small>Missed a class?</small><b>Every class is recorded</b></div>
       <div><small>Community</small><b>Closed WhatsApp group</b></div>
       <div><small>Class size</small><b>20 places only</b></div>
@@ -145,7 +145,7 @@
             <li>Pay ₦100,000 by bank transfer to the GTBank account in your email, and send your proof of payment. Paying in two parts? Pay ₦50,000 before the first class, sign the payment agreement in your email and send it back</li>
             <li>You're confirmed and added to the closed WhatsApp community, with your onboarding pack</li>
           </ol></div>
-        <div class="lc-pay"><p><strong>Only 20 places.</strong> Your place is confirmed once payment is received, in the order payments come in. If you pay in two parts, the first ₦50,000 is due before the first class on Saturday 6 February and the second ₦50,000 by Sunday 28 February 2027, or your place is released. Registration closes Friday 29 January 2027, or earlier if the class fills. Questions? Email <a href="mailto:hellomannorr@gmail.com">hellomannorr@gmail.com</a>.</p></div>
+        <div class="lc-pay"><p><strong>Only 20 places.</strong> Your place is confirmed once payment is received, in the order payments come in. If you pay in two parts, the first ₦50,000 is due before the first class on Saturday 6 February and the second ₦50,000 by Sunday 28 February 2027, or your place is released. Registration closes Saturday 30 January 2027, one week before the first class, or earlier if the class fills. Questions? Email <a href="mailto:hellomannorr@gmail.com">hellomannorr@gmail.com</a>.</p></div>
       </div>
       <div>
         <form class="lane-form" data-form="learn" id="form-learn" novalidate>
@@ -165,6 +165,9 @@
           <p class="mono dim full">The payment details arrive in your email straight after you register.</p>
           <p class="formnote" aria-live="polite"></p>
         </form>
+        <div class="lc-pay" id="lc-closed" hidden><p><strong>Registration for this class has closed.</strong> Email <a href="mailto:hellomannorr@gmail.com">hellomannorr@gmail.com</a> to hear about the next one.</p></div>
+        <script>/* registration closes at the end of Saturday 30 January 2027, Lagos time */
+        if (Date.now() > Date.parse('2027-01-31T00:00:00+01:00')) { document.getElementById('form-learn').hidden = true; document.getElementById('lc-closed').hidden = false; }</script>
       </div>
     </div>
   </div></section>
