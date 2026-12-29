@@ -116,3 +116,12 @@ To change them without editing code, add Script properties `CLASS_ACCOUNT_NAME` 
 After pasting a new Code.gs, run `setup` once so the two new columns get their headers, then Deploy → Manage deployments → edit → New version.
 Run `testStudent` to send yourself a test registration.
 When someone pays, change their Status to **Paid** and add them to the WhatsApp community.
+
+### Paying the class fee in two parts
+
+Students can choose to pay ₦100,000 in full or in two parts of ₦50,000 on the registration form.
+Two-part students get the payment agreement as a PDF attached to their registration email, and reply with it signed (a typed "I agree…" with their full name also counts).
+Part 1 is due by Friday 5 February 2027, before the first class; Part 2 by Sunday 28 February 2027, or the place is released.
+
+In the Students tab, set Status to **Part 1 paid** when the first ₦50,000 arrives, **Paid** when the rest does, and **Released** if Part 2 doesn't come. Set Agreement to "Signed" when the signed copy comes back.
+`setup` creates a daily trigger for `classReminders`, which emails every student still on "Part 1 paid" on 21 and 27 February. Run `testStudentTwoPart` to send yourself the two-part email.

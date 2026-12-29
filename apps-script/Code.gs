@@ -34,7 +34,11 @@ const CONFIG = {
 const CLASS = {
   name: "Design Master Class",
   fee: "₦100,000",
-  slots: 20,                       // registrations close once this many students are marked Paid
+  slots: 20,                       // registrations close once this many students have paid (in full or part 1)
+  part: "₦50,000",                 // each part, for students paying in two parts
+  part1Due: "Friday 5 February 2027",
+  part2Due: "Sunday 28 February 2027",
+  firstClass: "Saturday 6 February 2027",
   bank: "Guaranty Trust Bank (GTBank)",
   accountName: "TETRADOTH CREATIVES",
   accountNumber: "0674423467",
@@ -68,12 +72,12 @@ const FORMS = {
   },
   learn: {
     sheet: "Students", prefix: "ST-", label: "Student application", notify: true,
-    statuses: ["New", "Contacted", "Accepted", "Paid", "In progress", "Completed", "Declined"],   // New = registered, not yet paid
+    statuses: ["New", "Contacted", "Accepted", "Part 1 paid", "Paid", "In progress", "Completed", "Declined", "Released"],   // New = registered, not yet paid
     required: ["name", "email", "phone"],
     columns: [["Reference","ref"],["Received","received"],["Status","status"],["Name","name"],["Email","email"],
               ["Phone","phone"],["WhatsApp","wa"],["City","city"],["Level","level"],["Focus","focus"],
               ["Format","format"],["Laptop","laptop"],["Start","start"],["Goals","message"],["Page","page"],["Notes","notes"],["Source","source"],
-              ["Cohort","cohort"],["Heard about","heard"]]
+              ["Cohort","cohort"],["Heard about","heard"],["Payment plan","plan"],["Agreement","agreement"]]
   },
   updates: {
     sheet: "Updates", prefix: "UP-", label: "Waitlist sign-up", notify: true,
@@ -86,7 +90,7 @@ const FORMS = {
 
 const STATUS_COLOURS = {
   "New": "#FAD4CF", "Replied": "#D9E7F5", "Contacted": "#D9E7F5", "Call booked": "#E9DDF4",
-  "Proposal sent": "#FCEBC4", "Approved": "#D3EBD9", "Confirmed": "#FCEBC4", "Accepted": "#E9DDF4", "Paid": "#FCEBC4",
+  "Proposal sent": "#FCEBC4", "Approved": "#D3EBD9", "Part 1 paid": "#E9DDF4", "Released": "#E4E4E4", "Confirmed": "#FCEBC4", "Accepted": "#E9DDF4", "Paid": "#FCEBC4",
   "In progress": "#FCEBC4", "Won": "#D3EBD9", "Done": "#D3EBD9", "Completed": "#D3EBD9",
   "Subscribed": "#D3EBD9", "Lost": "#E4E4E4", "Declined": "#E4E4E4", "Unsubscribed": "#E4E4E4"
 };
@@ -123,6 +127,9 @@ function setup() {
   const def = ss.getSheetByName("Sheet1");
   if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
   setupOrders();
+  // Daily check that emails the two-part payment reminders (see classReminders)
+  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "classReminders"))
+    ScriptApp.newTrigger("classReminders").timeBased().everyDays(1).atHour(9).inTimezone("Africa/Lagos").create();
   ss.toast("Design, Ministry, Students, Updates and Orders tabs are ready.", "MANNORR");
 }
 
@@ -206,6 +213,7 @@ function doPost(e) {
     d.status = form.statuses[0];
     d.notes = "";
     if (wantsProposal) { d.token = Utilities.getUuid().replace(/-/g, ""); d.proposal = "Queued"; }
+    if (formKey === "learn") { d.plan = twoPart(d) ? "Two parts" : "In full"; d.agreement = twoPart(d) ? "Sent, awaiting signature" : ""; }
     const waText = `Hello ${firstName(d.name)}, this is MANNORR. Thank you for your ${form.label.toLowerCase()} (${d.ref}).`;
     const waUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(waText)}` : "";
     d.wa = waUrl ? `=HYPERLINK("${waUrl}","WhatsApp")` : "";
@@ -397,7 +405,7 @@ ${sheetUrl ? `<a href="${sheetUrl}" style="color:${BRAND.ink};font-weight:600">O
 }
 
 function confirmPerson(form, d) {
-  const key = formKeyOf(form), c = copyFor(key, d);
+  const key = formKeyOf(form), split = key === "learn" && twoPart(d), c = split ? COPY_TWO_PART : copyFor(key, d);
   if (!c) return;
   const steps = c.steps.map((s, i) => `<tr>
 <td valign="top" style="padding:12px 14px 12px 0;border-top:1px solid ${BRAND.line};font:12px ${BRAND.mono};color:${BRAND.red};width:28px">0${i + 1}</td>
@@ -412,7 +420,7 @@ function confirmPerson(form, d) {
 <div style="font:12px ${BRAND.mono};color:${BRAND.red};padding-bottom:10px">// What happens next</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${steps}</table>
 </td></tr>
-${key === "learn" ? paymentBox() : ""}
+${key === "learn" ? paymentBox(split) : ""}
 <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:28px 32px 4px">
 <div style="font:12px ${BRAND.mono};color:${BRAND.red};padding-bottom:10px">// What you sent</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -428,38 +436,139 @@ ${detailRows(form, d, ["ref", "received", "status", "wa", "notes", "page", "phon
     to: d.email,
     subject: `${c.title.replace(/\.$/, "")} · ${d.ref}`,
     htmlBody: shell(`${c.title} Reference ${d.ref}.`, inner),
-    body: `Thank you${d.name ? ", " + firstName(d.name) : ""}. ${c.title}\n\n${c.intro}\n\nWhat happens next:\n${c.steps.map((s, i) => (i + 1) + ". " + s).join("\n")}\n\n${key === "learn" ? paymentText() + "\n\n" : ""}Reference: ${d.ref}\n\nMANNORR\nmannorr.com`,
+    body: `Thank you${d.name ? ", " + firstName(d.name) : ""}. ${c.title}\n\n${c.intro}\n\nWhat happens next:\n${c.steps.map((s, i) => (i + 1) + ". " + s).join("\n")}\n\n${key === "learn" ? paymentText(split) + "\n\n" : ""}Reference: ${d.ref}\n\nMANNORR\nmannorr.com`,
+    attachments: split ? [agreementPdf(d)] : [],
     replyTo: CONFIG.NOTIFY_EMAIL,
     name: CONFIG.OWNER_NAME
   });
 }
 
-/* True once CLASS.slots students in the Students tab have Status Paid, In progress or Completed. */
+/* True once CLASS.slots students in the Students tab have Status Part 1 paid, Paid, In progress or Completed. */
 function classFull() {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(FORMS.learn.sheet);
   if (!sh || sh.getLastRow() < 2) return false;
   const col = FORMS.learn.columns.findIndex(c => c[1] === "status") + 1;
   const paid = sh.getRange(2, col, sh.getLastRow() - 1, 1).getValues()
-    .filter(r => ["Paid", "In progress", "Completed"].indexOf(String(r[0])) > -1).length;
+    .filter(r => ["Part 1 paid", "Paid", "In progress", "Completed"].indexOf(String(r[0])) > -1).length;
   return paid >= CLASS.slots;
 }
 
 /* Payment details for the Design Master Class email. */
-function paymentBox() {
+function paymentBox(split) {
   const a = classAccount();
   const row = (k, v) => `<tr><td valign="top" style="padding:10px 16px 10px 0;border-top:1px solid ${BRAND.line};font:12px ${BRAND.mono};color:${BRAND.muted};white-space:nowrap;width:120px">${esc(k)}</td>
 <td valign="top" style="padding:10px 0;border-top:1px solid ${BRAND.line};font:600 16px/1.4 ${BRAND.font};color:${BRAND.ink}">${esc(v)}</td></tr>`;
   const body = a
-    ? row("Bank", CLASS.bank) + row("Account name", a.name) + row("Account number", a.number) + row("Amount", CLASS.fee) + row("Narration", CLASS.narration)
+    ? row("Bank", CLASS.bank) + row("Account name", a.name) + row("Account number", a.number) +
+      (split ? row("Part 1", CLASS.part + " by " + CLASS.part1Due) + row("Part 2", CLASS.part + " by " + CLASS.part2Due) : row("Amount", CLASS.fee)) +
+      row("Narration", CLASS.narration)
     : `<tr><td style="padding:12px 0;border-top:1px solid ${BRAND.line};font:15px/1.6 ${BRAND.font};color:${BRAND.ink}">I'll send you the account details on WhatsApp shortly. The fee is ${esc(CLASS.fee)}.</td></tr>`;
   return `<tr><td bgcolor="#ffffff" style="background:#ffffff;padding:28px 32px 4px">
 <div style="font:12px ${BRAND.mono};color:${BRAND.red};padding-bottom:10px">// Payment details</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${body}</table></td></tr>`;
 }
-function paymentText() {
+function paymentText(split) {
   const a = classAccount();
-  return a ? `Payment details\nBank: ${CLASS.bank}\nAccount name: ${a.name}\nAccount number: ${a.number}\nAmount: ${CLASS.fee}\nNarration: ${CLASS.narration}`
+  const amount = split ? `Part 1: ${CLASS.part} by ${CLASS.part1Due}\nPart 2: ${CLASS.part} by ${CLASS.part2Due}` : `Amount: ${CLASS.fee}`;
+  return a ? `Payment details\nBank: ${CLASS.bank}\nAccount name: ${a.name}\nAccount number: ${a.number}\n${amount}\nNarration: ${CLASS.narration}`
            : `Payment details: I'll send you the account details on WhatsApp shortly. The fee is ${CLASS.fee}.`;
+}
+
+/* ---------- Design Master Class: paying in two parts ---------- */
+function twoPart(d) { return /two/i.test(String((d && d.plan) || "")); }
+
+const COPY_TWO_PART = {
+  kicker: "Design Master Class",
+  title: "You're registered.",
+  intro: "Thank you for registering for the Design Master Class: Saturdays at 6 pm WAT, from 6 February to 29 May 2027. You chose to pay in two parts of ₦50,000. Your payment agreement is attached to this email. The class has 20 places, confirmed in the order payments come in.",
+  steps: ["Sign the attached payment agreement (print and sign, or sign it on your phone) and reply to this email with the signed copy",
+          "Pay the first ₦50,000 by Friday 5 February 2027, before the first class, and reply with your proof of payment",
+          "Pay the second ₦50,000 by Sunday 28 February 2027. If it isn't received by then, your place is released"],
+  alert: "New class registration (two parts)"
+};
+
+// The payment agreement, made as a PDF for each student who chooses two parts.
+function agreementPdf(d) {
+  const a = classAccount() || { name: "(sent on WhatsApp)", number: "" };
+  const today = Utilities.formatDate(new Date(), "Africa/Lagos", "d MMMM yyyy");
+  const li = t => `<li style="margin:0 0 9px">${t}</li>`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+  @page{size:A4;margin:22mm 20mm}
+  body{font-family:Helvetica,Arial,sans-serif;color:#111;font-size:11.5pt;line-height:1.55}
+  h1{font-size:22pt;letter-spacing:-.5px;margin:0 0 4px}
+  .k{font:9pt monospace;color:#e4291c;letter-spacing:1px;text-transform:uppercase}
+  table{border-collapse:collapse;width:100%;margin:10px 0 18px}
+  td{border-top:1px solid #ddd;padding:7px 10px 7px 0;vertical-align:top}
+  td:first-child{color:#666;width:34%}
+  h2{font-size:12pt;margin:20px 0 8px}
+  ol{padding-left:18px;margin:0}
+  .sig td{border:0;padding:26px 20px 0 0}
+  .line{border-top:1px solid #111;padding-top:6px;color:#666;font-size:9.5pt}
+  </style></head><body>
+  <div class="k">MANNORR · Design Master Class</div>
+  <h1>Payment agreement</h1>
+  <div style="color:#666">Reference ${esc(d.ref)} · ${today}</div>
+  <table>
+    <tr><td>Student</td><td>${esc(d.name)}</td></tr>
+    <tr><td>Email</td><td>${esc(d.email)}</td></tr>
+    <tr><td>Phone</td><td>${esc(d.phone)}</td></tr>
+    <tr><td>Class</td><td>Design Master Class · ${esc(CLASS.dates)}</td></tr>
+    <tr><td>Total fee</td><td>${esc(CLASS.fee)}, paid in two parts of ${esc(CLASS.part)}</td></tr>
+    <tr><td>Part 1</td><td>${esc(CLASS.part)}, due by ${esc(CLASS.part1Due)}, before the first class on ${esc(CLASS.firstClass)}</td></tr>
+    <tr><td>Part 2</td><td>${esc(CLASS.part)}, due by ${esc(CLASS.part2Due)}</td></tr>
+    <tr><td>Pay to</td><td>${esc(CLASS.bank)} · ${esc(a.name)} · ${esc(a.number)}<br>Narration: DESIGN CLASS + your full name</td></tr>
+  </table>
+  <h2>Terms</h2>
+  <ol>
+    ${li("My place in the class is held only once Part 1 is received. Places are limited to " + CLASS.slots + " and are confirmed in the order payments come in.")}
+    ${li("I will pay Part 2 by " + esc(CLASS.part2Due) + ". If Part 2 is not received by that date, my place is released without further notice, and I lose access to the live classes, the recordings and the WhatsApp community.")}
+    ${li("Payments are not refundable once the class has started, including Part 1 if my place is released for late payment.")}
+    ${li("It is my responsibility to pay on time. MANNORR sends automatic email reminders before Part 2 is due, and is not required to follow up in any other way.")}
+    ${li("I will send proof of each payment by replying to the registration email.")}
+    ${li("The class recordings and materials are for my personal use only. I will not share or sell them.")}
+  </ol>
+  <h2>Signatures</h2>
+  <p style="margin:0">By signing, I agree to pay the fee as set out above and to these terms.</p>
+  <table class="sig"><tr>
+    <td style="width:50%"><div style="height:34px"></div><div class="line">Student signature</div></td>
+    <td><div style="height:34px"></div><div class="line">Date</div></td></tr>
+    <tr><td><div style="height:20px">${esc(d.name)}</div><div class="line">Student name</div></td>
+    <td><div style="height:20px">MANNORR</div><div class="line">For MANNORR</div></td></tr>
+  </table>
+  <p style="color:#666;font-size:9.5pt;margin-top:26px">Sign this agreement and send it back by replying to your registration email. A typed reply that says "I agree to the payment agreement for ${esc(d.ref)}" with your full name is also accepted as your signature.</p>
+  </body></html>`;
+  return Utilities.newBlob(html, "text/html", "agreement.html").getAs("application/pdf")
+    .setName("MANNORR Design Class - Payment agreement - " + String(d.name).replace(/[^\w .-]+/g, "").trim() + ".pdf");
+}
+
+// Runs every morning (setup creates the trigger). Sends each two-part student who has paid Part 1
+// one reminder a week before Part 2 is due, and a last one the day before. No one has to chase anyone.
+const CLASS_REMINDER_DATES = ["2027-02-21", "2027-02-27"];
+function classReminders() {
+  const today = Utilities.formatDate(new Date(), "Africa/Lagos", "yyyy-MM-dd");
+  if (CLASS_REMINDER_DATES.indexOf(today) < 0) return;
+  const f = FORMS.learn, sh = sheetFor(f), last = sh.getLastRow();
+  if (last < 2) return;
+  const rows = sh.getRange(2, 1, last - 1, f.columns.length).getValues();
+  const props = PropertiesService.getScriptProperties();
+  rows.forEach(r => {
+    const o = {}; f.columns.forEach((c, j) => { o[c[1]] = r[j]; });
+    if (!twoPart(o) || String(o.status) !== "Part 1 paid" || !o.email) return;
+    const k = "remind_" + o.ref + "_" + today;
+    if (props.getProperty(k)) return;
+    const final = today === CLASS_REMINDER_DATES[CLASS_REMINDER_DATES.length - 1];
+    const a = classAccount();
+    MailApp.sendEmail({
+      to: String(o.email),
+      subject: (final ? "Last reminder: " : "Reminder: ") + "second payment for the Design Master Class · " + o.ref,
+      body: `Hello ${firstName(o.name)},\n\nThis is ${final ? "a last" : "a"} reminder that the second payment of ${CLASS.part} for the Design Master Class is due by ${CLASS.part2Due}.\n\n` +
+            (a ? `Bank: ${CLASS.bank}\nAccount name: ${a.name}\nAccount number: ${a.number}\nNarration: ${CLASS.narration}\n\n` : "") +
+            `Reply to this email with your proof of payment. As agreed, if the payment isn't received by ${CLASS.part2Due}, your place is released.\n\nReference: ${o.ref}\n\nMANNORR\nmannorr.com`,
+      replyTo: CONFIG.NOTIFY_EMAIL,
+      name: CONFIG.OWNER_NAME
+    });
+    props.setProperty(k, "1");
+  });
 }
 
 /* ---------- helpers ---------- */
@@ -512,6 +621,16 @@ function testStudent() {
     form: "learn", name: "Test Student", email: "test@example.com", phone: "08030000000", city: "Lagos",
     level: "Complete beginner", laptop: "Windows laptop", heard: "Instagram", cohort: "Design Master Class · Feb to May 2027",
     message: "This is a test from the script editor.", page: "editor"
+  }});
+  console.log(res.getContent());
+}
+
+// Sends you the two-part registration email with the agreement PDF attached.
+function testStudentTwoPart() {
+  const res = doPost({ parameter: {
+    form: "learn", name: "Test Student", email: CONFIG.NOTIFY_EMAIL, phone: "08030000001", city: "Lagos",
+    level: "Complete beginner", laptop: "Windows laptop", heard: "Instagram", cohort: "Design Master Class · Feb to May 2027",
+    plan: "In two parts: ₦50,000 now, ₦50,000 by 28 February", message: "This is a test from the script editor.", page: "editor"
   }});
   console.log(res.getContent());
 }
